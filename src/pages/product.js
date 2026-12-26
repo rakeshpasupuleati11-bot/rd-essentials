@@ -960,6 +960,7 @@ export function renderProduct({ params = {} } = {}) {
   const unsubscribeGarage = subscribe((type) => {
     if (type === 'bike') renderGarageStatus();
   });
+  let buyObserver = null;
 
   return {
     element: root,
@@ -968,8 +969,17 @@ export function renderProduct({ params = {} } = {}) {
     init() {
       pushRecentlyViewed(product.slug);
       mainFrame.querySelector('img').addEventListener('error', () => {}, { once: true });
+      if (typeof IntersectionObserver === 'function') {
+        mobileBar.hidden = true;
+        buyObserver = new IntersectionObserver((entries) => {
+          const inlineVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          mobileBar.hidden = inlineVisible;
+        }, { threshold: 0.01 });
+        buyObserver.observe(buyEl);
+      }
     },
     destroy() {
+      buyObserver?.disconnect();
       unsubscribeGarage();
       if (mobileInfoMq) {
         if (typeof mobileInfoMq.removeEventListener === 'function') mobileInfoMq.removeEventListener('change', layoutProductInfo);

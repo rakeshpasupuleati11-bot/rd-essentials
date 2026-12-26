@@ -697,7 +697,12 @@ def run(base_url: str, headed: bool) -> int:
             page.screenshot(path=str(OUT / f"mobile-{slug}.png"), full_page=True)
 
         page.goto(base_url + "/product/flashx-for-hero-xpulse-200", wait_until="networkidle")
-        expect(page.locator(".product-mobile-bar").is_visible(), "Mobile: product sticky buy bar not visible")
+        page.locator(".product-hero__buy").scroll_into_view_if_needed()
+        page.wait_for_timeout(400)
+        expect(not page.locator(".product-mobile-bar").is_visible(), "Mobile: sticky buy bar should hide while inline purchase CTA is visible")
+        page.locator(".product-tabs").scroll_into_view_if_needed()
+        page.wait_for_timeout(400)
+        expect(page.locator(".product-mobile-bar").is_visible(), "Mobile: product sticky buy bar should appear after inline CTA scrolls out of view")
         page.goto(base_url + "/", wait_until="networkidle")
         page.locator(".site-header__burger").click()
         page.wait_for_timeout(350)

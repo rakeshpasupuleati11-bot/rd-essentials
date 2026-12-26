@@ -336,7 +336,7 @@ export function createSiteHeader() {
 
   const announcement = el('div', { class: 'announce-bar' }, el('div', { class: 'container announce-bar__inner' }, el('a', { class: 'announce-bar__link', href: '/installation' }, [
     icon('tool', { size: 15 }),
-    el('span', {}, 'Professional doorstep installation now available in Bengaluru — book your slot'),
+    el('span', {}, 'Doorstep installation in Bengaluru — book now'),
     icon('arrowRight', { size: 15 }),
   ])));
 

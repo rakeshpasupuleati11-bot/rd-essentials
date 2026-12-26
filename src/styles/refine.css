@@ -3093,7 +3093,23 @@ html {
 
   /* Header + mobile menu */
   .announce-bar__inner {
-    padding-block: 5px;
+    padding-block: 4px;
+  }
+  .announce-bar__link {
+    gap: 5px;
+    padding-block: 0;
+    font-size: 0.66rem;
+    line-height: 1.2;
+  }
+  .announce-bar__link span {
+    min-width: 0;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    text-align: center;
+  }
+  .site-header.is-scrolled {
+    box-shadow: none;
   }
   .site-header__bar {
     height: 56px;
@@ -3545,6 +3561,51 @@ html {
   .find-bike__foot {
     margin-top: 12px;
     gap: 6px 14px;
+  }
+  .find-bike__how-panel {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-card);
+  }
+  .find-bike__how-panel ol {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: howstep;
+  }
+  .find-bike__how-panel li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 8px;
+    counter-increment: howstep;
+  }
+  .find-bike__how-panel li::before {
+    content: counter(howstep);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--red-soft);
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.68rem;
+  }
+  .find-bike__how-panel strong {
+    display: block;
+    color: var(--charcoal);
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  .find-bike__how-panel span {
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.4;
   }
   .find-bike__grid,
   .find-bike__panel,
@@ -4013,23 +4074,38 @@ html {
     border-radius: var(--r-control);
     font-size: 0.75rem !important;
   }
+  /* Purchase controls: qty row, primary Add to Cart, then Wishlist / Buy Now */
   .product-hero__buy {
-    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    margin-top: 10px;
   }
-  .product-hero__buy .btn {
-    min-height: 44px !important;
-    border-radius: var(--r-control) !important;
+  .product-hero__qty {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
   .product-hero__qty .qty {
     min-height: 44px;
   }
-  /* Sticky bar owns Add to Cart on mobile; hide the duplicate inline button */
+  .product-hero__buy .btn {
+    min-height: 46px !important;
+    border-radius: var(--r-control) !important;
+    width: 100%;
+  }
   .product-hero__add {
-    display: none !important;
+    display: inline-flex !important;
+    grid-column: 1 / -1;
+  }
+  .product-hero__wish {
+    grid-column: 1;
+    flex: none;
   }
   .product-hero__buy > .btn--dark {
-    flex: 1 1 100%;
+    grid-column: 2;
   }
   .trust-list {
     gap: 8px 10px;
@@ -4076,6 +4152,9 @@ html {
     background: #fff;
     border-top: 1px solid var(--line-soft);
     box-shadow: 0 -6px 18px rgba(11, 11, 12, 0.08);
+  }
+  .product-mobile-bar[hidden] {
+    display: none !important;
   }
   .product-mobile-bar__add,
   .config-mobile-bar__add,
@@ -4351,6 +4430,93 @@ html {
     display: none !important;
   }
 
+  /* Merchandise: clean ivory copy block + separate red studio stage */
+  .merch-final {
+    padding-block: 16px 20px !important;
+    background: var(--cream) !important;
+    color: var(--charcoal) !important;
+  }
+  .merch-final::before,
+  .merch-final::after {
+    content: none !important;
+    display: none !important;
+  }
+  .merch-final__grid {
+    gap: 12px !important;
+  }
+  .merch-final .crumbs {
+    margin-bottom: 10px;
+    font-size: 0.68rem;
+  }
+  .merch-final .eyebrow {
+    margin-bottom: 4px;
+    color: var(--red);
+    font-size: 0.62rem;
+  }
+  .merch-final .page-hero__title {
+    margin-top: 4px;
+    color: var(--charcoal);
+    font-size: clamp(1.9rem, 9vw, 2.4rem);
+  }
+  .merch-final .page-hero__title .accent {
+    color: var(--red) !important;
+  }
+  .merch-final .page-hero__text {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  .merch-final .merch-hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .merch-final .merch-hero__actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+  .merch-final .merch-hero__actions .btn--outline {
+    background: #fff;
+    border-color: var(--red);
+    color: var(--red-dark);
+  }
+  .merch-final .merch-hero__note {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  .merch-final__media {
+    margin: 0;
+    padding: 14px 12px 6px;
+    min-height: 0;
+    border-radius: var(--r-card);
+    background: var(--red);
+    overflow: hidden;
+  }
+  .merch-final__media img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 196px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+    animation: none !important;
+    transform: none !important;
+  }
+  .merch-page.section {
+    padding-block: 24px;
+  }
+  .merch-page__head {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .merch-page__policy {
+    font-size: 0.74rem;
+  }
+
   /* Cart / wishlist / checkout: consistent cards, single primary action */
   .cart-page.section,
   .checkout-page.section {
@@ -4435,12 +4601,30 @@ html {
     height: 44px;
   }
   .footer-warranty {
-    padding: 12px;
+    padding: 0;
     margin-top: 4px;
-    border-radius: var(--r-card);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .footer-warranty strong {
+    display: block;
+    font-size: 0.78rem;
+  }
+  .footer-warranty p {
+    display: none;
+  }
+  .footer-warranty a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 0.78rem;
   }
   .footer-cols {
-    gap: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
   }
   .footer-col {
     border-top: 1px solid var(--dark-line);

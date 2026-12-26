@@ -1,7 +1,7 @@
 // Homepage — recreated in HTML/CSS from the approved performance-riding homepage reference.
 import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
-import { accent, sectionHead, button, openModal } from '../components/ui.js';
+import { accent, sectionHead, button } from '../components/ui.js';
 import { BLOG_POSTS } from '../data/blog.js';
 import { createBikePicker } from '../components/bike-picker.js';
 import { getProductBySlug, listCategories } from '../data/index.js';
@@ -59,18 +59,17 @@ function findBikeSection() {
     },
   });
 
-  const howBtn = el('button', { type: 'button', class: 'link-arrow find-bike__how' }, [icon('info', { size: 16 }), el('span', {}, 'How It Works?')]);
+  const howBtn = el('button', { type: 'button', class: 'link-arrow find-bike__how', 'aria-expanded': 'false' }, [icon('info', { size: 16 }), el('span', {}, 'How It Works?')]);
+  const howPanel = el('div', { class: 'find-bike__how-panel', hidden: true }, el('ol', {}, [
+    el('li', {}, [el('strong', {}, 'Choose your brand and model'), el('span', {}, 'Pick your motorcycle brand, model and model year.')]),
+    el('li', {}, [el('strong', {}, 'We check real fitment'), el('span', {}, 'Matching uses the fitment data published with each RD Essentials product.')]),
+    el('li', {}, [el('strong', {}, 'See compatible products'), el('span', {}, 'You get a list of compatible products for your bike, plus universal-fit accessories.')]),
+  ]));
   howBtn.addEventListener('click', () => {
-    const content = el('div', { class: 'how-list' }, [
-      el('ol', {}, [
-        el('li', {}, [el('strong', {}, 'Choose your brand and model'), el('span', {}, 'Pick your motorcycle brand, model and model year.')]),
-        el('li', {}, [el('strong', {}, 'We check real fitment'), el('span', {}, 'Matching uses the fitment data published with each RD Essentials product.')]),
-        el('li', {}, [el('strong', {}, 'See compatible products'), el('span', {}, 'You get a list of compatible products for your bike, plus universal-fit accessories.')]),
-      ]),
-      el('div', { class: 'modal__actions' }, [button('Start Find My Bike', { href: '/find-my-bike', variant: 'primary', size: 'sm', iconName: 'arrowRight', attrs: { 'data-modal-close': 'true' } })]),
-    ]);
-    content.querySelectorAll('[data-modal-close]').forEach((b) => b.addEventListener('click', () => document.querySelector('.modal__close')?.click()));
-    openModal({ title: 'How It Works?', content, size: 'sm' });
+    const open = howPanel.hidden;
+    howPanel.hidden = !open;
+    howBtn.setAttribute('aria-expanded', String(open));
+    howBtn.querySelector('span').textContent = open ? 'Hide How It Works' : 'How It Works?';
   });
 
   return el('section', { class: 'section section--dark find-bike theme-dark', id: 'find-your-bike' }, [
@@ -86,6 +85,7 @@ function findBikeSection() {
           }),
           picker.element,
           el('div', { class: 'find-bike__foot' }, [howBtn, el('p', { class: 'find-bike__note' }, 'Every match comes from published fitment data.')]),
+          howPanel,
         ]),
       ]),
     ]),

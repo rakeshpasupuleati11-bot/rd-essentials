@@ -498,3 +498,16 @@ Verification:
 - Zero overflow at 320/360/390/414/430 and 768/1024/1280/1440/1920.
 - Screenshots reviewed at 320/390 for home, find-my-bike, configure, shop, product, support; home 390px 3686px.
 
+
+## 2026-12-26 - Presentation-ready final pass
+Done:
+- Merchandise mobile hero rebuilt: clean ivory copy block, readable title/body/CTAs/note, separate red studio stage with full cutouts; desktop preserves editorial split.
+- Header announcement shortened to one readable mobile line; reduced header scroll shadow.
+- Home How It Works converted to inline expandable disclosure; Bike Finder/Configurator cohesive cards preserved.
+- Product purchase controls: inline qty + Add to Cart + Wishlist/Buy Now; sticky bar now appears only when inline CTA leaves viewport (IntersectionObserver in product.js), safe-area padded.
+- Footer mobile simplified: single-column accordions, compact warranty link, inline newsletter, 44px rows.
+Verification:
+- npm run build passed; python tests/smoke.py passed (31 routes, journey, mobile; updated sticky-bar assertion).
+- Zero overflow at 320/360/375/390/430/768/1024/1366/1440 across key routes.
+- Screenshots inspected: merchandise 390, product 390 buy controls, home 390/320, announcement one-line at 320/390.
+
