@@ -1,0 +1,192 @@
+npm notice run rd-site@0.1.0 dev
+npm notice run vite --port 5173 --strictPort --host ::
+
+  [32m[1mVITE[22m v8.4.4[39m  [2mready in [0m[1m343[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.21.160.1:[1m5173[22m/[39m   [2mvEthernet (WSL (Hyp…[22m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.158.1:[1m5173[22m/[39m  [2mVMware Network Adap…[22m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.109.1:[1m5173[22m/[39m  [2mVMware Network Adap…[22m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.3:[1m5173[22m/[39m    [2mWi-Fi[22m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m6:05:57 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/home.js[22m
+[2m6:05:57 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/home.js[22m
+[2m6:05:59 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/home.js[22m
+[2m6:06:00 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/home.js[22m
+[2m6:06:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/home.js[22m
+[2m6:06:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/home.js[22m
+[2m6:06:35 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m6:06:35 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:06:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m6:06:36 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:06:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m6:06:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m6:06:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m6:06:37 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:07:00 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m6:07:00 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:07:05 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m6:07:05 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:07:27 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:07:49 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:07:51 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension.[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/rakes/Desktop/RD Site/src/pages/product.js[39m:165:0
+[33m  163 |      ]),
+  164 |    ]))));
+  165 |  }
+      |  ^
+  166 |  
+  167 |  function accordion(items, { openFirst = false } = {}) {[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8859:39)
+      at TransformPluginContext.error (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8856:14)
+      at TransformPluginContext.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:28025:10)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:8625:14)
+      at async loadAndTransform (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19367:26)
+      at async viteTransformMiddleware (file:///C:/Users/rakes/Desktop/RD%20Site/node_modules/vite/dist/node/chunks/node.js:19590:20)
+[2m6:08:40 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m6:10:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m6:33:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m7:10:31 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m7:10:31 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m7:11:04 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m7:12:16 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m7:12:17 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m7:15:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/product.js[22m
+[2m7:15:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/configure.js[22m
+[2m7:15:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/configure.js[22m
+[2m7:15:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/wishlist.js[22m
+[2m7:15:12 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/wishlist.js[22m
+[2m7:15:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/site-footer.js[22m
+[2m7:15:29 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/site-footer.js[22m
+[2m7:15:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/site-footer.js[22m
+[2m7:16:03 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m7:16:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/site-footer.js[22m
+[2m7:57:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.js[22m
+[2m7:57:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.js[22m
+[2m7:57:41 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/data/catalogue-dp.json[22m
+[2m7:58:53 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/find-my-bike.js[22m
+[2m7:58:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/find-my-bike.js[22m
+[2m7:58:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m8:03:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.js[22m
+[2m8:03:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.js[22m
+[2m8:13:41 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/cart.js[22m
+[2m8:13:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m8:38:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[2m12:17:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.js[22m
+[2m12:21:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/data/catalogue-dp.json[22m
+[2m12:22:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdist-gh-test/index.html[22m
+[2m12:23:20 PM[22m [36m[1m[vite][22m[39m [32mvite.config.js changed, restarting server...[39m
+[2m12:23:21 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+[2m12:23:21 PM[22m [36m[1m[vite][22m[39m server restarted.
+[2m12:23:22 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] scanning dependencies...
+[2m12:23:24 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] bundling dependencies...
+[2m12:23:31 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/dom.js[22m
+[2m12:23:32 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/router.js[22m
+[2m12:23:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/router.js[22m
+[2m12:23:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/router.js[22m
+[2m12:23:35 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/seo.js[22m
+[2m12:23:40 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/seo.js[22m
+[2m12:23:40 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/seo.js[22m
+[2m12:23:40 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/utils/seo.js[22m
+[2m12:23:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdist-gh-test/index.html[22m
+[2m12:23:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdist-gh-test/index.html[22m
+[2m12:24:08 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdist-gh-test/index.html[22m

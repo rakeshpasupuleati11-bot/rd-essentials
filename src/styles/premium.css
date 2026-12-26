@@ -1,0 +1,4500 @@
+/* Premium refinement layer — imported last; holds Phase 1 controls, Phase 2 backgrounds, Phase 3 motion */
+
+/* =====================================================================
+   PHASE 1 — Find My Bike, My Garage, fitment status
+   ===================================================================== */
+
+.bike-picker__step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.7rem;
+}
+.bike-picker__step-row .bike-picker__step {
+  margin: 0;
+}
+
+.bike-picker .make-chips {
+  gap: 0.45rem;
+}
+.make-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.42rem 0.8rem 0.42rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  line-height: 1.1;
+  cursor: pointer;
+  position: relative;
+}
+.make-chip__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.make-chip__label {
+  white-space: nowrap;
+}
+.make-chip:hover .make-chip__mark {
+  background: rgba(255, 255, 255, 0.18);
+}
+.make-chip.is-active .make-chip__mark {
+  background: rgba(255, 255, 255, 0.24);
+}
+.make-chip:focus-visible,
+.brand-tile:focus-visible,
+.brand-panel__close:focus-visible,
+.garage-toggle:focus-visible,
+.shop-garage__apply:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.make-chip--all {
+  padding: 0.34rem 0.65rem;
+  min-height: 36px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--dark-text);
+  font-size: 0.78rem;
+  gap: 0.4rem;
+}
+.make-chip--all:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #fff;
+}
+.make-chip--all.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.make-chip__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.64rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.make-chip--all.is-active .make-chip__count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+.make-chip__count[hidden] {
+  display: none;
+}
+
+/* Expandable all-brands panel */
+.brand-panel {
+  margin-top: 0.7rem;
+  padding: 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+.brand-panel[hidden] {
+  display: none;
+}
+.brand-panel.is-open {
+  animation: rdPanelIn 0.22s var(--ease) both;
+}
+.brand-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand-panel__title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 236, 0.72);
+}
+.brand-panel__close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: rgba(245, 241, 236, 0.8);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.brand-panel__close:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #fff;
+}
+.brand-panel__search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 44px;
+  padding: 0 0.7rem;
+  margin-block: 0.6rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(245, 241, 236, 0.6);
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.brand-panel__search:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(227, 34, 45, 0.2);
+}
+.brand-panel__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--dark-text);
+  font-size: 0.86rem;
+  outline: none;
+  padding: 0;
+  border-radius: 0;
+}
+.brand-panel__input::placeholder {
+  color: rgba(245, 241, 236, 0.48);
+}
+.brand-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 0 0.2rem 0.1rem 0;
+  margin: 0;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+@media (max-width: 899px) {
+  .brand-panel__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.brand-tile {
+  width: 100%;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--dark-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.brand-tile:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.07);
+}
+.brand-tile__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.brand-tile__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.brand-tile__state {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: rgba(245, 241, 236, 0.4);
+}
+.brand-tile.is-active {
+  border-color: var(--red);
+  background: rgba(227, 34, 45, 0.16);
+  color: #fff;
+}
+.brand-tile.is-active .brand-tile__mark {
+  background: var(--red);
+  color: #fff;
+}
+.brand-tile.is-active .brand-tile__state {
+  color: #fff;
+}
+.brand-panel__empty {
+  padding: 0.85rem 0.25rem;
+  font-size: 0.8rem;
+  color: rgba(245, 241, 236, 0.68);
+  text-align: center;
+}
+
+/* Searchable model combobox + aligned 52px controls */
+.bike-picker__selects {
+  align-items: start;
+}
+.bike-picker__selects .field,
+.bike-field {
+  display: grid;
+  grid-template-rows: auto 52px minmax(30px, auto);
+  gap: 0.35rem;
+  align-content: start;
+  min-width: 0;
+}
+.bike-picker__selects .field__label {
+  min-height: 1.2em;
+}
+.bike-combo {
+  position: relative;
+  height: 52px;
+}
+.bike-combo__control {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: text;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.bike-combo__control:focus-within,
+.bike-combo.is-open .bike-combo__control {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(227, 34, 45, 0.22);
+}
+.bike-combo__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-left: 0.8rem;
+  color: rgba(245, 241, 236, 0.55);
+}
+.bike-combo__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0.5rem;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--dark-text);
+  -webkit-text-fill-color: var(--dark-text);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  outline: none;
+  cursor: text;
+}
+.bike-combo__input::placeholder {
+  color: rgba(245, 241, 236, 0.5);
+  -webkit-text-fill-color: rgba(245, 241, 236, 0.5);
+}
+.bike-combo__input:disabled {
+  color: rgba(245, 241, 236, 0.62);
+  -webkit-text-fill-color: rgba(245, 241, 236, 0.62);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.bike-combo:has(.bike-combo__input:disabled) .bike-combo__control {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+  cursor: not-allowed;
+}
+.bike-combo:has(.bike-combo__input:disabled) .bike-combo__icon,
+.bike-combo:has(.bike-combo__input:disabled) .bike-combo__chev {
+  color: rgba(245, 241, 236, 0.38);
+}
+.bike-combo__chev {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 100%;
+  color: rgba(245, 241, 236, 0.65);
+  pointer-events: none;
+  transition: transform 0.2s var(--ease);
+}
+.bike-combo.is-open .bike-combo__chev {
+  transform: rotate(180deg);
+}
+.bike-combo__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow: hidden;
+  background: #fbfaf8;
+  border: 1px solid #d9d3cb;
+  border-radius: 6px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+  animation: rdPanelIn 0.18s var(--ease) both;
+}
+.bike-combo__panel[hidden] {
+  display: none;
+}
+.bike-combo__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem;
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.bike-combo__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 0.6rem;
+  border-radius: 4px;
+  color: #171717;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.bike-combo__option.is-active {
+  background: #ece7e1;
+}
+.bike-combo__option.is-selected {
+  color: var(--red-dark);
+  background: rgba(227, 34, 45, 0.06);
+}
+.bike-combo__option.is-selected.is-active {
+  background: rgba(227, 34, 45, 0.11);
+}
+.bike-combo__option-name {
+  flex: 1;
+  min-width: 0;
+}
+.bike-combo__option-meta {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6b655f;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bike-combo__option-meta.is-empty {
+  color: #8a5a00;
+}
+.bike-combo__option-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+}
+.bike-combo__empty {
+  padding: 0.9rem 0.75rem;
+  margin: 0;
+  font-size: 0.82rem;
+  color: #5d5852;
+  text-align: center;
+  background: #fff;
+}
+.bike-combo__empty[hidden] {
+  display: none;
+}
+
+.bike-picker .bike-picker__hint {
+  min-height: 30px;
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgba(245, 241, 236, 0.66);
+}
+.bike-picker .bike-picker__hint.is-error {
+  color: #ffb0b4;
+  font-weight: 600;
+}
+.bike-picker__selects .field.has-error .bike-combo__control {
+  border-color: #ff7b82;
+  box-shadow: 0 0 0 3px rgba(255, 123, 130, 0.16);
+}
+.bike-picker select {
+  height: 52px;
+  min-height: 52px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--dark-text);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  padding: 0 0.85rem;
+}
+.bike-picker select:disabled {
+  opacity: 1;
+  color: rgba(245, 241, 236, 0.62);
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+  cursor: not-allowed;
+}
+.bike-picker select:focus-visible {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(227, 34, 45, 0.22);
+}
+.bike-picker select option {
+  color: #171717;
+  background: #fff;
+}
+.bike-picker select option:disabled {
+  color: #8a837b;
+}
+.bike-picker__year-hint {
+  min-height: 30px;
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgba(245, 241, 236, 0.62);
+}
+.bike-picker__year-hint[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+.bike-picker__actions {
+  margin-top: 0.45rem;
+}
+.bike-picker__submit {
+  width: 100%;
+  min-height: 50px;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.bike-picker__submit .icon {
+  transition: transform 0.2s var(--ease);
+}
+.bike-picker__submit:hover .icon:last-child {
+  transform: translateX(3px);
+}
+@media (max-width: 479px) {
+  .bike-picker__selects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* My Garage — header control and popover */
+.garage-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.garage-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 38px;
+  padding: 0 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.garage-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.09);
+}
+.garage-toggle.has-bike {
+  border-color: rgba(227, 34, 45, 0.55);
+}
+.garage-toggle.is-open {
+  border-color: var(--red);
+  background: rgba(227, 34, 45, 0.14);
+}
+.garage-toggle__label {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.garage-toggle__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  flex: none;
+}
+.garage-toggle__dot.is-on {
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgba(227, 34, 45, 0.22);
+}
+@media (max-width: 1279px) {
+  .garage-toggle__label {
+    display: none;
+  }
+  .garage-toggle {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: transparent;
+  }
+  .garage-toggle__dot {
+    position: absolute;
+    top: 7px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+  }
+}
+@media (max-width: 899px) {
+  .site-header__actions .garage-wrap {
+    display: none;
+  }
+}
+.garage-pop {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -6px;
+  width: 304px;
+  max-width: calc(100vw - 24px);
+  padding: 0.95rem;
+  background: #fff;
+  color: #171717;
+  border: 1px solid #ded6cc;
+  border-radius: 8px;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.26);
+  z-index: 75;
+  animation: rdPanelIn 0.18s var(--ease) both;
+}
+.garage-pop[hidden] {
+  display: none;
+}
+.garage-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+.garage-pop__eyebrow {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.garage-pop__close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #5d5852;
+  cursor: pointer;
+}
+.garage-pop__close:hover {
+  background: #f1ede7;
+  color: #171717;
+}
+.garage-pop__bike {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: #f7f5f2;
+  margin-bottom: 0.65rem;
+}
+.garage-pop__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--red);
+}
+.garage-pop__bike-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.garage-pop__bike-copy strong {
+  font-size: 0.92rem;
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+.garage-pop__bike-copy span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.garage-pop .btn {
+  justify-content: center;
+  border-radius: 6px;
+  min-height: 38px;
+  font-size: 0.8rem;
+}
+.garage-pop__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+.garage-pop__remove {
+  color: var(--charcoal);
+}
+.garage-pop__empty {
+  display: grid;
+  gap: 0.55rem;
+}
+.garage-pop__empty strong {
+  font-size: 0.94rem;
+  color: var(--charcoal);
+}
+.garage-pop__empty p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.garage-pop__note {
+  margin: 0.7rem 0 0;
+  font-size: 0.68rem;
+  color: var(--muted-2);
+  text-align: center;
+}
+
+/* My Garage — mobile drawer block */
+.drawer-garage {
+  margin: 0 1rem;
+  padding: 0.85rem 0.25rem;
+  border-top: 1px solid var(--dark-line);
+  color: var(--dark-text);
+}
+.drawer-garage__title {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.drawer-garage__bike {
+  margin: 0.3rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+.drawer-garage__meta,
+.drawer-garage__empty {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--dark-muted);
+}
+.drawer-garage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.55rem;
+}
+.drawer-garage__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.drawer-garage__link .icon {
+  color: var(--red);
+}
+.drawer-garage__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.drawer-garage__remove:hover {
+  color: #fff;
+}
+
+/* Shop — garage filter connection */
+.shop-garage {
+  margin-top: 0.6rem;
+}
+.shop-garage__empty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.shop-garage__empty a {
+  color: var(--red-dark);
+  font-weight: 600;
+}
+.shop-garage__apply {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--charcoal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.shop-garage__apply .icon {
+  flex: none;
+  color: var(--red);
+}
+.shop-garage__apply:hover {
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+.shop-garage__apply.is-active {
+  border-color: var(--red);
+  background: rgba(227, 34, 45, 0.08);
+  color: var(--red-dark);
+}
+
+/* Product page — fitment status for the saved motorcycle */
+.product-fit-slot:empty {
+  display: none;
+}
+.product-fit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-block: 0.45rem;
+  padding: 0.58rem 0.7rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: #f7f5f2;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.product-fit__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 0.1rem;
+  color: var(--muted);
+}
+.product-fit__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+.product-fit__copy strong {
+  font-size: 0.8rem;
+  color: var(--charcoal);
+}
+.product-fit__copy span {
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+.product-fit__link {
+  flex: none;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--red-dark);
+  white-space: nowrap;
+}
+.product-fit__link:hover {
+  text-decoration: underline;
+}
+.product-fit--compatible,
+.product-fit--universal {
+  border-color: rgba(29, 138, 78, 0.32);
+  background: #eef7f1;
+}
+.product-fit--compatible .product-fit__icon,
+.product-fit--universal .product-fit__icon {
+  color: var(--green);
+}
+.product-fit--incompatible {
+  border-color: rgba(154, 91, 0, 0.32);
+  background: #fbf3e5;
+}
+.product-fit--incompatible .product-fit__icon {
+  color: var(--amber);
+}
+@media (max-width: 420px) {
+  .product-fit {
+    flex-wrap: wrap;
+  }
+  .product-fit__link {
+    margin-left: 1.6rem;
+  }
+}
+
+/* Find My Bike results banner */
+.fmb-banner__main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.fmb-banner__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.fmb-banner__sep {
+  color: rgba(255, 255, 255, 0.4);
+}
+.fmb-banner__submeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  margin-top: 0.35rem;
+  font-size: 0.74rem;
+  color: rgba(245, 241, 236, 0.62);
+  line-height: 1.45;
+}
+.fmb-banner__submeta .icon {
+  flex: none;
+  color: rgba(245, 241, 236, 0.5);
+}
+@media (max-width: 520px) {
+  .fmb-banner__mark {
+    width: 46px;
+    height: 46px;
+    font-size: 0.8rem;
+  }
+  .fmb-banner__actions {
+    width: 100%;
+  }
+  .fmb-banner__actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* =====================================================================
+   PHASE 2 — Premium background design system
+   ===================================================================== */
+
+:root {
+  --bg-warm-white: #f6f3ee;
+  --bg-warm-white-deep: #eeebe5;
+  --bg-off-white: #fbf9f6;
+  --bg-studio-grey: #eceae6;
+  --bg-studio-grey-deep: #e1ded9;
+  --bg-metallic-light: #f1f3f5;
+  --bg-metallic: #dfe3e6;
+  --bg-metallic-deep: #cfd4d9;
+  --bg-graphite: #1d1e21;
+  --bg-graphite-deep: #111214;
+  --bg-charcoal: #141416;
+  --surface-white: #ffffff;
+  --studio-shadow: 0 26px 44px -24px rgba(18, 19, 22, 0.42);
+}
+
+body {
+  background: var(--bg-off-white);
+}
+
+/* Retain approved homepage hero photography — only deepen the edges subtly */
+.home-hero--static {
+  background-color: #0d0d0f;
+}
+
+/* Find My Bike — matte graphite studio */
+.find-bike,
+.page-hero--picker {
+  overflow: visible !important;
+  background:
+    radial-gradient(90% 82% at 50% 0%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #232427 0%, #191a1d 50%, #111214 100%) !important;
+}
+.find-bike {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.find-bike::before,
+.find-bike::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Find My Bike image stage — studio light, contact shadow, realistic presence */
+.bike-picker__figure {
+  background: #141517 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 26px 48px rgba(0, 0, 0, 0.34);
+}
+.bike-picker__figure .bike-picker__stage {
+  background:
+    radial-gradient(62% 56% at 50% 36%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #26282c 0%, #1a1b1e 56%, #121315 100%) !important;
+}
+.bike-picker__figure .bike-picker__stage::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 7%;
+  height: 26%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.22) 42%, rgba(0, 0, 0, 0) 72%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.bike-picker__figure .bike-picker__img {
+  z-index: 1;
+  padding: clamp(0.85rem, 2.8vw, 2rem) clamp(1rem, 3.4vw, 2.5rem) clamp(1rem, 3vw, 2.2rem);
+  filter: drop-shadow(0 22px 20px rgba(0, 0, 0, 0.42)) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.3));
+  transform: translateY(8px) scale(1.025);
+  transform-origin: 50% 82%;
+  transition: opacity 0.34s ease, transform 0.45s var(--ease);
+}
+.bike-picker__figure .bike-picker__img.is-active {
+  transform: translateY(0) scale(1);
+}
+.bike-picker__figure:not(.has-bike) .bike-picker__img {
+  filter: none;
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+  transform: none;
+}
+.bike-picker__caption {
+  background: #101113;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+.bike-picker__caption .bike-picker__rep {
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* Shop by Category — warm-grey product photography studio */
+.shop-cats {
+  background:
+    radial-gradient(72% 64% at 78% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #f4f2ef 0%, #ebe8e3 100%) !important;
+}
+.shop-cats::before,
+.shop-cats::after {
+  content: none !important;
+  display: none !important;
+}
+.cat-tile {
+  background: #f4f2ef;
+  border-color: #e5e1db;
+}
+.cat-tile__link {
+  background: linear-gradient(180deg, #f3f1ee 0%, #eae7e2 100%);
+  border-color: #e2ded8;
+}
+.cat-tile--dark {
+  background: #1b1c1e;
+}
+.cat-tile--dark .cat-tile__link {
+  background:
+    radial-gradient(70% 70% at 50% 30%, rgba(255, 255, 255, 0.1), transparent 70%),
+    linear-gradient(180deg, #232427 0%, #161719 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.cat-tile__stage {
+  background: radial-gradient(64% 62% at 50% 42%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 72%);
+}
+.cat-tile__img {
+  object-fit: contain;
+}
+.cat-tile--dark .cat-tile__stage {
+  background: radial-gradient(64% 62% at 50% 42%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+/* Best Sellers & New Arrivals — refined off-white surface */
+.best-sellers {
+  background:
+    radial-gradient(68% 58% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #fbfaf8 0%, #f2f0ec 100%) !important;
+}
+.product-card {
+  background: #fff;
+  border-color: #e9e5df;
+}
+.product-card__media,
+.product-card__media.is-alpha,
+.product-card__media.is-photo {
+  background: radial-gradient(66% 64% at 50% 42%, #fbfaf8 0%, #f0eeea 100%);
+  border-color: #e9e5df;
+}
+
+/* Merchandise — premium editorial red + warm white */
+.merch-editorial {
+  background: var(--bg-warm-white) !important;
+}
+.merch-editorial__top {
+  background:
+    radial-gradient(74% 96% at 18% 24%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(90deg, #e3222d 0 50%, #f1eee9 50% 100%) !important;
+}
+.merch-editorial__top::before {
+  content: none !important;
+  display: none !important;
+}
+.merch-editorial__strip {
+  background: #f5f2ed !important;
+  border-top-color: rgba(23, 23, 23, 0.07);
+}
+.merch-preview__media {
+  background: radial-gradient(64% 64% at 50% 44%, #ffffff 0%, #f0eeea 100%) !important;
+  border-color: #e8e4de !important;
+}
+
+/* FlashX — metallic silver-grey studio showcase */
+.flashx-feature {
+  padding-block: clamp(2rem, 3.8vw, 3.5rem) clamp(1.75rem, 3vw, 2.75rem);
+  background:
+    radial-gradient(62% 58% at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(180deg, #eef0f2 0%, #e1e4e7 48%, #d3d7db 100%) !important;
+}
+.flashx-feature::before,
+.flashx-feature::after,
+.flashx-feature__corner,
+.flashx-feature__watermark {
+  content: none !important;
+  display: none !important;
+}
+.flashx-diagram {
+  max-width: 1040px;
+}
+.flashx-diagram__product {
+  width: 46%;
+}
+.flashx-diagram__product img {
+  filter: drop-shadow(0 28px 24px rgba(20, 22, 26, 0.26)) drop-shadow(0 8px 6px rgba(20, 22, 26, 0.16));
+}
+.flashx-diagram__art .fx-arc,
+.flashx-diagram__art .fx-ring {
+  display: none !important;
+}
+.fx-line {
+  stroke: rgba(23, 23, 23, 0.42);
+  stroke-width: 1.4;
+}
+.fx-hotspot {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.fx-hotspot circle:first-child {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.22));
+  transition: transform 0.2s var(--ease), fill 0.2s var(--ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.flashx-call {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  border: 1px solid #d2d6da;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--charcoal);
+  box-shadow: 0 8px 18px rgba(23, 25, 28, 0.08);
+  transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.flashx-call:hover,
+.flashx-call:focus-visible {
+  border-color: rgba(227, 34, 45, 0.55);
+  outline: none;
+}
+.flashx-call:focus-visible {
+  box-shadow: 0 0 0 3px rgba(227, 34, 45, 0.25), 0 8px 18px rgba(23, 25, 28, 0.08);
+}
+.flashx-call.is-active {
+  border-color: rgba(227, 34, 45, 0.72);
+  background: #fff;
+  box-shadow: 0 12px 26px rgba(20, 22, 26, 0.14);
+}
+.flashx-feature__cta {
+  border-radius: 6px !important;
+}
+
+/* Configure Your Ride — realistic showroom / garage environment */
+.config-showcase {
+  background:
+    radial-gradient(72% 62% at 50% 100%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(60% 55% at 76% 22%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #edeae5 0%, #e2dfda 100%) !important;
+}
+.config-showcase::before {
+  content: none !important;
+  display: none !important;
+}
+.config-showcase__accent {
+  top: auto !important;
+  bottom: 4% !important;
+  right: 6% !important;
+  width: 46% !important;
+  height: 16% !important;
+  border-radius: 50% !important;
+  clip-path: none !important;
+  background: radial-gradient(ellipse at 50% 50%, rgba(227, 34, 45, 0.16) 0%, rgba(227, 34, 45, 0) 72%) !important;
+  opacity: 1 !important;
+  filter: blur(4px);
+}
+.config-showcase__media {
+  position: relative;
+  isolation: isolate;
+}
+.config-showcase__media::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 3%;
+  height: 20%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(18, 19, 22, 0.3) 0%, rgba(18, 19, 22, 0.1) 42%, rgba(18, 19, 22, 0) 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.config-showcase__media img {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 22px 20px rgba(23, 23, 23, 0.18)) !important;
+}
+.config-step {
+  background: #fbfaf8;
+  border-color: #e2ded8;
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.04);
+}
+
+/* Rider Journal — warm neutral editorial surface */
+.home-blog {
+  background: linear-gradient(180deg, #f8f5f0 0%, #f0ece6 100%) !important;
+}
+.home-blog::before,
+.home-blog::after {
+  content: none !important;
+  display: none !important;
+}
+.home-blog .blog-card__media,
+.home-blog .blog-card__media img {
+  background: #f1ede7 !important;
+}
+.blog-card {
+  background: #fff;
+  border-color: #e8e4de;
+}
+
+/* Trust & Support — compact light-grey surface */
+.support-strip {
+  background: #edeae6 !important;
+  border-top: 1px solid #e1ddd7;
+}
+.support-strip__item {
+  background: #f9f8f6;
+  border-color: #e1ddd7;
+}
+.support-strip__item:hover {
+  background: #fff;
+  border-color: rgba(227, 34, 45, 0.45);
+}
+
+/* Footer — premium charcoal */
+.site-footer {
+  background:
+    radial-gradient(72% 88% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #18191b 0%, #0d0e10 100%) !important;
+}
+
+/* Inner pages — cohesive studio surfaces */
+.page-hero {
+  background:
+    radial-gradient(88% 92% at 50% 0%, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #202124 0%, #17181a 58%, #131416 100%) !important;
+}
+.page-hero::before,
+.page-hero::after {
+  content: none !important;
+  display: none !important;
+}
+.product-hero {
+  background:
+    radial-gradient(72% 72% at 50% 16%, #fbfaf8 0%, rgba(251, 250, 248, 0) 68%),
+    linear-gradient(180deg, #f1efeb 0%, #e8e5e0 100%) !important;
+}
+.section--cream {
+  background: linear-gradient(180deg, #f8f5f1 0%, #f1ede7 100%);
+}
+.section--paper {
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf8 100%);
+}
+.product-gallery .product-hero__stage,
+.product-hero__stage {
+  background: radial-gradient(66% 66% at 50% 42%, #ffffff 0%, #f0eeea 100%);
+  border-color: #e5e1db;
+}
+.blog-view .page-hero,
+.about-view .page-hero,
+.support-view .page-hero,
+.install-view .page-hero {
+  background:
+    radial-gradient(88% 92% at 50% 0%, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #202124 0%, #17181a 58%, #131416 100%) !important;
+}
+
+/* Find My Bike results banner — matte charcoal, controlled red detail */
+.fmb-banner {
+  background:
+    radial-gradient(84% 120% at 12% 0%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(135deg, #1e2023 0%, #121315 100%) !important;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 44px rgba(11, 11, 12, 0.18);
+}
+.fmb-banner__mark {
+  background: rgba(255, 255, 255, 0.06);
+}
+.fmb-prompt {
+  background: #fff;
+  border-color: #e8e4de;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px -22px rgba(18, 19, 22, 0.35);
+}
+.fmb-prompt__icon {
+  background: rgba(227, 34, 45, 0.08);
+}
+.support-card {
+  border-radius: 8px;
+  border-color: #e8e4de;
+  box-shadow: 0 10px 24px -22px rgba(18, 19, 22, 0.35);
+}
+@media (max-width: 900px) {
+  .flashx-diagram__product {
+    width: 100%;
+  }
+  .flashx-call {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(23, 25, 28, 0.07);
+    cursor: default;
+  }
+}
+
+/* =====================================================================
+   PHASE 3 — Premium section-specific motion & micro-interactions
+   ===================================================================== */
+
+/* Hero copy is animated by GSAP on capable devices; avoid duplicate CSS animation */
+.home-hero--static .home-hero__copy > * {
+  animation: none !important;
+}
+.best-grid.is-refreshing .product-card {
+  animation: none !important;
+}
+
+/* Fast, lightweight route transition (content never goes blank) */
+@keyframes rdRouteIn {
+  /* Opacity only: a transform here would make the page root a containing block
+     for fixed mobile bars and bottom sheets. */
+  from { opacity: 0.86; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-main > * {
+    animation: rdRouteIn 0.24s var(--ease) both;
+  }
+}
+
+/* Find My Bike / brand selection indicator */
+@keyframes rdIndicatorIn {
+  0% { transform: scale(0.82); opacity: 0.5; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.make-chip.is-active .make-chip__mark,
+.brand-tile.is-active .brand-tile__mark,
+.shop-garage__apply.is-active .icon {
+  animation: rdIndicatorIn 0.26s var(--ease);
+}
+.make-chip__mark,
+.brand-tile__mark {
+  will-change: transform;
+}
+
+/* Category cards: gentle hover zoom (existing transform direction tuned) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shop-cats .cat-tile__link:hover .cat-tile__img {
+    transform: translate(1%, -5%) scale(1.04);
+  }
+}
+
+/* Merchandise editorial hover zoom independent of reveal */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .merch-editorial__stage:hover .merch-editorial__main {
+    transform: scale(1.015);
+  }
+}
+
+/* FlashX interactive hotspots + sequential highlight */
+.fx-hotspot circle:last-child {
+  transition: fill 0.22s var(--ease);
+}
+.fx-hotspot.is-active circle:first-child {
+  fill: var(--red);
+  stroke: #fff;
+}
+.fx-hotspot.is-active circle:last-child {
+  fill: #fff;
+}
+.flashx-call.is-active .flashx-call__divider {
+  background: var(--red);
+}
+.flashx-call.is-active .flashx-call__icon {
+  color: var(--red);
+}
+@media (max-width: 900px) {
+  .fx-hotspot {
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
+/* Configure Your Ride: selection-based product highlighting */
+.config-tile {
+  transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease), opacity 0.22s var(--ease), transform 0.22s var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .config-tile:not(.is-disabled):hover {
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+  .config-tile.is-selected {
+    transform: translateY(-1px);
+  }
+}
+.config-tile__thumb {
+  transition: box-shadow 0.22s var(--ease);
+}
+.config-tile.is-selected .config-tile__thumb {
+  box-shadow: 0 0 0 2px var(--red);
+}
+.config-tile.is-selected .config-tile__toggle {
+  animation: rdChipPop 0.24s var(--ease);
+}
+
+/* Rider Journal hover feedback */
+.blog-card {
+  transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), transform 0.22s var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .blog-card:hover {
+    transform: translateY(-2px);
+    border-color: #ddd7cf;
+    box-shadow: 0 12px 26px -20px rgba(18, 19, 22, 0.36);
+  }
+}
+
+/* Cart / wishlist confirmation micro-interactions */
+.icon-pill,
+.wish-toggle {
+  transition: transform 0.16s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.wish-toggle.is-active {
+  color: var(--red);
+  border-color: rgba(227, 34, 45, 0.4);
+  background: rgba(227, 34, 45, 0.06);
+}
+.product-hero__add.is-added {
+  background: var(--green) !important;
+  border-color: var(--green) !important;
+  color: #fff !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wish-toggle.is-active .icon,
+  .product-hero__wish.is-active .icon,
+  .icon-pill.is-added .icon,
+  .product-hero__add.is-added .icon {
+    animation: rdWishPop 0.34s var(--ease);
+  }
+  .make-chip:active,
+  .brand-tile:active {
+    transform: scale(0.985);
+  }
+  .product-fit__link .icon,
+  .garage-toggle .icon {
+    transition: transform 0.18s var(--ease);
+  }
+  .garage-toggle.has-bike:hover .icon {
+    transform: translateY(-1px);
+  }
+}
+
+/* Reduced motion: disable all Phase 3 transforms/animations */
+@media (prefers-reduced-motion: reduce) {
+  .site-main > *,
+  .make-chip.is-active .make-chip__mark,
+  .brand-tile.is-active .brand-tile__mark,
+  .shop-garage__apply.is-active .icon,
+  .config-tile.is-selected .config-tile__toggle,
+  .wish-toggle.is-active .icon,
+  .product-hero__wish.is-active .icon,
+  .icon-pill.is-added .icon,
+  .product-hero__add.is-added .icon {
+    animation: none !important;
+  }
+  .merch-editorial__stage:hover .merch-editorial__main,
+  .blog-card:hover,
+  .config-tile.is-selected,
+  .make-chip:active,
+  .brand-tile:active {
+    transform: none !important;
+  }
+  .shop-cats .cat-tile__link:hover .cat-tile__img {
+    transform: translate(4%, -6%) !important;
+  }
+  .config-tile,
+  .config-tile__thumb,
+  .blog-card,
+  .flashx-call,
+  .fx-hotspot circle:first-child,
+  .fx-hotspot circle:last-child {
+    transition: none !important;
+  }
+}
+
+/* FlashX hotspots sit above the product figure so they are interactive */
+.flashx-diagram__art {
+  z-index: 3;
+  pointer-events: none;
+}
+.flashx-diagram__art svg {
+  pointer-events: none;
+}
+.flashx-diagram__art .fx-hotspot {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+/* =====================================================================
+   Final targeted fixes ? Bike Finder controls, FlashX, cards, transitions
+   ===================================================================== */
+/* Bike Finder: no abbreviation chips, aligned custom arrows */
+.make-chip__mark,
+.brand-tile__mark {
+  display: none !important;
+}
+.make-chip {
+  padding: 0.5rem 0.9rem;
+  gap: 0.35rem;
+}
+.brand-tile {
+  padding: 0 0.75rem;
+  gap: 0.45rem;
+}
+.bike-picker select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 2.5rem 0 0.85rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f1ec' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 16px 16px;
+}
+.bike-picker select:disabled {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f1ec' stroke-opacity='0.45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+.bike-combo__chev {
+  width: 44px;
+}
+.bike-combo__icon {
+  display: none;
+}
+.bike-combo__input {
+  padding-left: 0.85rem;
+}
+.bike-picker__hint,
+.bike-picker__year-hint {
+  min-height: 20px;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+.fmb-banner__mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+}
+.fmb-banner__mark .icon {
+  color: #fff;
+}
+
+/* Product and category media consistency */
+.product-card__media .product-img,
+.product-card__media.is-photo .product-img,
+.product-card__media.is-alpha .product-img,
+.product-grid .product-img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  padding: 0;
+}
+.cat-tile__stage {
+  overflow: hidden;
+}
+.cat-tile__img {
+  width: auto !important;
+  height: 86% !important;
+  max-width: 84%;
+  object-fit: contain;
+}
+.product-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+.product-card__body {
+  min-height: 0;
+}
+.product-card__price {
+  margin-top: auto;
+}
+.merch-editorial__stage {
+  overflow: visible;
+}
+.merch-editorial__main {
+  max-width: 360px !important;
+  max-height: 440px;
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+}
+@media (max-width: 899px) {
+  .merch-editorial__main {
+    max-width: 320px !important;
+    max-height: 360px;
+  }
+}
+.merch-page .product-card__media .product-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+/* FlashX: clean cutout blending, smaller precise hotspots */
+.flashx-diagram__product img {
+  filter: drop-shadow(0 18px 16px rgba(20, 22, 26, 0.22)) drop-shadow(0 5px 4px rgba(20, 22, 26, 0.14));
+}
+.flashx-diagram__art .fx-line {
+  stroke: rgba(23, 23, 23, 0.5);
+}
+.fx-hotspot circle:first-child {
+  stroke-width: 1.6;
+}
+@media (max-width: 900px) {
+  .flashx-diagram__art {
+    display: none !important;
+  }
+  .flashx-diagram__product {
+    order: -1;
+  }
+}
+
+/* Section-specific subtle backgrounds retained; ensure no plain flat white shells */
+.section--paper {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfaf8 100%);
+}
+.section--cream {
+  background: linear-gradient(180deg, #f8f5f1 0%, #f1ede7 100%);
+}
+
+/* Keep hero copy visible if JS/GSAP is unavailable */
+.home-hero--static .home-hero__copy > * {
+  opacity: 1;
+}
+
+
+/* =====================================================================
+   FINAL VISUAL REFINEMENT + TYPOGRAPHY & CONTENT LOCK
+   Approved font assets only: Big Shoulders (automotive headings),
+   Bebas Neue (accent/watermark), system UI sans (commercial text).
+   ===================================================================== */
+
+/* ---------- Typography lock ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-product);
+  font-weight: var(--weight-black);
+  font-style: normal;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* Approved expressive racing typography — hero only */
+.home-hero--static .hero__title,
+.home-hero--static .hero__title .accent {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: var(--heading-tracking);
+  line-height: 0.9;
+}
+
+/* Approved FlashX wordmark */
+.flashx-feature__wordmark {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  line-height: 0.82;
+}
+
+/* Restored automotive heading family for marketing/page headings */
+.section-title,
+.page-hero__title,
+.product-hero__title,
+.fmb-banner__title,
+.merch-editorial__title {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-style: var(--heading-style);
+  text-transform: var(--heading-transform);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-tracking);
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 2.8vw, 2.35rem);
+}
+.page-hero__title {
+  font-size: clamp(2rem, 3.1vw, 2.75rem);
+}
+.product-hero__title {
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+}
+.merch-editorial__title {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 0.98;
+}
+.fmb-banner__title {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1;
+}
+
+/* Fewer repetitive red italic headings: accents stay red, upright */
+.accent {
+  font-style: normal;
+}
+.section-title .accent,
+.page-hero__title .accent,
+.product-hero__title .accent,
+.merch-editorial__title .accent,
+.fmb-banner__title .accent {
+  color: var(--red);
+  font-style: normal;
+}
+.home-hero--static .hero__title .accent {
+  font-style: italic;
+}
+
+/* Functional / commercial typography stays on the UI sans */
+.eyebrow,
+.site-nav__link,
+.drawer-link,
+.btn,
+.tab,
+.variant-pill,
+.chip,
+.field__label,
+.field__hint,
+input,
+select,
+textarea,
+.product-card__title,
+.product-card__cat,
+.product-card__fit,
+.product-tabs__h,
+.product-tabs__sub,
+.quick-view__title,
+.product-features__item strong,
+.merch-preview__name,
+.config-step strong,
+.blog-card__title,
+.kit__item-title,
+.review__title,
+.footer-col h3,
+.price,
+.price--lg,
+.product-hero__price-value,
+.product-hero__sub,
+.product-fit,
+.shop-filters__head h2 {
+  font-family: var(--font-product);
+}
+
+/* ---------- Clean solid surfaces on inner pages / shopping interfaces ---------- */
+.page-hero:not(.page-hero--picker) {
+  background: #17181b !important;
+}
+.product-hero {
+  background: #f7f5f2 !important;
+}
+.fmb-banner {
+  background: #16171a !important;
+}
+:is(
+  .shop-view,
+  .product-view,
+  .fmb-view,
+  .config-view,
+  .search-view,
+  .wishlist-view,
+  .cart-view,
+  .checkout-view,
+  .confirmation-view,
+  .auth-view,
+  .account-view,
+  .support-view,
+  .contact-view,
+  .faq-view,
+  .installation-view,
+  .about-view,
+  .blog-view,
+  .policy-view,
+  .warranty-view,
+  .merch-view,
+  .notfound-view
+) .section--cream {
+  background: #f7f4ef;
+}
+:is(
+  .shop-view,
+  .product-view,
+  .fmb-view,
+  .config-view,
+  .search-view,
+  .wishlist-view,
+  .cart-view,
+  .checkout-view,
+  .confirmation-view,
+  .auth-view,
+  .account-view,
+  .support-view,
+  .contact-view,
+  .faq-view,
+  .installation-view,
+  .about-view,
+  .blog-view,
+  .policy-view,
+  .warranty-view,
+  .merch-view,
+  .notfound-view
+) .section--paper {
+  background: #ffffff;
+}
+.shop-view .shop-page {
+  background: #ffffff;
+}
+.product-view .product-hero__stage {
+  background: #f4f2ee;
+}
+.auth-side,
+.contact-info,
+.warranty-info__card--dark,
+.install-charges,
+.faq-help,
+.policy-side__card,
+.install-help__frame {
+  background: #17181b !important;
+}
+.product-top {
+  background: #17181b;
+}
+
+/* Configurator inner page: clean solid functional surfaces (no red/black gradient) */
+.config-view .config-page {
+  background: #141416 !important;
+}
+.config-panel {
+  background: #18191b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.config-left__card {
+  background: #1b1c1f !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: none !important;
+}
+.config-tile {
+  background: #1e2023 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.build-summary {
+  background: #1e2023 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ---------- Product & category photography: complete images, no cropping ---------- */
+.product-card__media,
+.quick-view__media,
+.product-hero__stage,
+.product-thumb,
+.kit__media,
+.cart-row__media,
+.summary-card__thumb,
+.confirm-item__thumb,
+.order-card__thumb,
+.cat-tile__stage,
+.merch-preview__media {
+  background: #f4f2ee;
+}
+.product-card__media.is-alpha,
+.quick-view__media.is-alpha,
+.kit__media.is-alpha,
+.cart-row__media.is-alpha,
+.product-hero__main.is-alpha {
+  background: #f4f2ee;
+}
+.product-card__media .product-img,
+.product-card__media.is-photo .product-img,
+.product-card__media.is-alpha .product-img,
+.product-grid .product-img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  padding: 0;
+}
+.product-hero__main.is-photo {
+  background: #f4f2ee;
+}
+.product-hero__main.is-photo .product-hero__main-img,
+.quick-view__media.is-photo .product-img,
+.kit__media.is-photo .product-img,
+.cart-row__media.is-photo img,
+.product-thumb img {
+  object-fit: contain;
+  padding: 0.4rem;
+}
+.product-thumb {
+  background: #f4f2ee;
+}
+.product-thumb img {
+  padding: 0.2rem;
+}
+.product-hero__main.is-photo .product-hero__main-img {
+  padding: clamp(0.6rem, 2vw, 1.2rem);
+}
+.quick-view__media.is-photo .product-img,
+.kit__media.is-photo .product-img {
+  width: 88%;
+  height: 88%;
+  padding: 0;
+}
+.cart-row__media.is-photo img {
+  padding: 0.35rem;
+}
+.cat-tile__stage {
+  display: grid;
+  place-items: center;
+}
+.shop-cats .cat-tile__img,
+.cat-tile__img {
+  width: auto !important;
+  height: 86% !important;
+  max-width: 84%;
+  object-fit: contain;
+  margin: 0 auto !important;
+  transform: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shop-cats .cat-tile__link:hover .cat-tile__img {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-cats .cat-tile__img,
+  .shop-cats .cat-tile__link:hover .cat-tile__img {
+    transform: none !important;
+  }
+}
+.blog-card__media img {
+  object-fit: contain;
+  padding: 0.5rem;
+  background: #f4f2ee;
+}
+.merch-editorial__main,
+.merch-final__media img,
+.config-showcase__media img,
+.flashx-diagram__product img,
+.bike-picker__figure .bike-picker__img {
+  object-fit: contain;
+}
+img {
+  max-width: 100%;
+}
+
+/* ---------- FlashX connector precision ---------- */
+.flashx-call--left1,
+.flashx-call--left2 {
+  width: 22.67%;
+}
+
+/* ---------- Lightweight page-specific loading placeholders (no generic skeleton) ---------- */
+.page-placeholder {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 0 3rem;
+}
+.ph-dark {
+  background: #17181b;
+}
+.ph-hero {
+  min-height: clamp(210px, 30vw, 320px);
+  display: flex;
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 3rem) var(--gutter);
+}
+.ph-hero--compact {
+  min-height: 150px;
+}
+.ph-hero__copy {
+  display: grid;
+  gap: 0.75rem;
+  width: min(640px, 100%);
+}
+.ph-line {
+  display: block;
+  height: 12px;
+  width: 42%;
+  border-radius: 3px;
+  background: #e7e3dd;
+}
+.ph-dark .ph-line {
+  background: rgba(255, 255, 255, 0.14);
+}
+.ph-line--sm { width: 24%; height: 10px; }
+.ph-line--md { width: 54%; }
+.ph-line--lg { width: 40%; height: 22px; }
+.ph-line--xl { width: 76%; height: clamp(30px, 4vw, 48px); }
+.ph-body {
+  padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter);
+  display: grid;
+  gap: 1.25rem;
+}
+.ph-grid {
+  display: grid;
+  gap: 1rem;
+}
+.ph-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ph-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ph-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ph-card {
+  display: block;
+  min-height: 190px;
+  border-radius: 8px;
+  border: 1px solid #e9e5df;
+  background: #f2efea;
+}
+.ph-card--media {
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  background: #f4f2ee;
+}
+.ph-card--line { min-height: 92px; background: #fff; }
+.ph-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  gap: 1.25rem;
+  align-items: start;
+}
+.ph-panel {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #e9e5df;
+  background: #fff;
+}
+.ph-form-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #e9e5df;
+  background: #fff;
+}
+.ph-field {
+  display: block;
+  height: 48px;
+  border-radius: 6px;
+  background: #f2efea;
+}
+.ph-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.25rem;
+  padding: 1.1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+.ph-picker .ph-field { background: rgba(255, 255, 255, 0.1); }
+.ph-stage {
+  display: block;
+  min-height: 250px;
+  border-radius: 8px;
+  background: #101113;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ph-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: start;
+}
+.ph-product__gallery {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.ph-thumbs { display: grid; gap: 0.5rem; }
+.ph-thumb { display: block; aspect-ratio: 1 / 1; border-radius: 6px; background: #f2efea; }
+.ph-product__stage { display: block; aspect-ratio: 1 / 0.94; border-radius: 8px; background: #f4f2ee; }
+.ph-product__info { display: grid; gap: 0.8rem; }
+.ph-tabs { display: block; height: 48px; width: min(520px, 100%); border-radius: 6px; background: #f2efea; }
+@media (max-width: 899px) {
+  .ph-grid--3, .ph-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ph-split, .ph-product, .ph-picker { grid-template-columns: minmax(0, 1fr); }
+  .ph-product__gallery { grid-template-columns: minmax(0, 1fr); }
+  .ph-thumbs { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-placeholder * { animation: none !important; }
+}
+
+/* Configurator: compact functional headings, single demo note row */
+.config-left__title,
+.config-panel__title {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+.build-summary__title {
+  font-size: 1rem;
+}
+.config-demo-note {
+  padding-block: 0.85rem 1.2rem;
+  background: #ffffff;
+}
+
+/* =====================================================================
+   PHASE 4 ? Distinct architectural background environments
+   One art-directed background per major section/page; no reused template.
+   ===================================================================== */
+:root {
+  --rd-env-ivory: #f7f2e9;
+  --rd-env-ivory-deep: #efe8dc;
+  --rd-env-stone: #e7e1d6;
+  --rd-env-silver: #f1f4f6;
+  --rd-env-silver-deep: #dde3e8;
+  --rd-env-metal: #d3d9de;
+  --rd-env-graphite: #1b1d20;
+  --rd-env-graphite-deep: #111316;
+  --rd-env-red: #e3222d;
+  --rd-env-red-deep: #b51923;
+}
+
+/* 02. FIND MY BIKE ? graphite showroom architecture */
+.find-bike,
+.page-hero--picker {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(62% 48% at 66% 8%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(165deg, #26292e 0%, #1c1f23 48%, #121417 100%) !important;
+}
+.find-bike::before,
+.page-hero--picker::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(128deg, #32363c 0%, #24272c 48%, #191b1f 100%) !important;
+  clip-path: polygon(0 0, 61% 0, 46% 100%, 0 100%);
+  opacity: 0.85;
+}
+.find-bike::after,
+.page-hero--picker::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.42) 100%) !important;
+  clip-path: polygon(58% 0, 100% 0, 100% 100%, 44% 100%);
+}
+.find-bike > .container,
+.page-hero--picker > .container,
+.page-hero--picker > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* 03. SHOP BY CATEGORY ? warm ivory, staggered layered architecture */
+.shop-cats {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(158deg, #faf6ee 0%, #f2ebdf 58%, #ebe2d4 100%) !important;
+}
+.shop-cats::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(148deg, #f4ecdf 0%, #e7dccb 72%, #ded2bf 100%) !important;
+  clip-path: polygon(100% 4%, 100% 100%, 46% 100%, 68% 18%);
+}
+.shop-cats::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(312deg, rgba(227, 34, 45, 0.06) 0%, rgba(227, 34, 45, 0) 30%);
+  clip-path: polygon(0 0, 46% 0, 34% 58%, 0 74%);
+}
+.shop-cats > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 04. BEST SELLERS ? bright silver-white exhibition with sculptural daylight */
+.best-sellers {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(162deg, #ffffff 0%, #f1f4f7 54%, #e5ebf0 100%) !important;
+}
+.best-sellers::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(145deg, #ffffff 0%, #eef2f5 48%, #dde5eb 100%) !important;
+  clip-path: polygon(0 0, 64% 0, 44% 100%, 0 100%);
+  opacity: 0.9;
+}
+.best-sellers::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(62% 54% at 72% 14%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 68%);
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 36% 100%);
+}
+.best-sellers > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 05. MERCHANDISE ? bold fashion editorial studio */
+.merch-editorial {
+  position: relative;
+  isolation: isolate;
+  background: #f5f0e8 !important;
+}
+.merch-editorial__top {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(76% 88% at 76% 26%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(90deg, #e3222d 0 50%, #f0ebe3 50% 100%) !important;
+}
+.merch-editorial__top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 38%), linear-gradient(180deg, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.06) 100%);
+}
+.merch-editorial__grid,
+.merch-editorial__strip {
+  position: relative;
+  z-index: 1;
+}
+.merch-editorial__strip {
+  background: linear-gradient(180deg, #f3eee6 0%, #eae4da 100%) !important;
+}
+/* Merchandise page hero ? mirrored editorial studio (ivory field, red architectural panel) */
+.merch-final {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(64% 84% at 18% 18%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(120deg, #f7f2e9 0%, #eee7dc 100%) !important;
+}
+.merch-final::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: -1;
+  background: radial-gradient(70% 90% at 22% 20%, #ef4a52 0%, #e3222d 38%, #b31822 100%) !important;
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 36% 100%) !important;
+  opacity: 0.97 !important;
+  pointer-events: none;
+}
+.merch-final > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 06. FEATURED FLASHX ? brushed-metal engineering studio */
+.flashx-feature {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(66% 62% at 48% 42%, #fcfdfd 0%, rgba(252, 253, 253, 0) 72%),
+    linear-gradient(155deg, #f2f4f6 0%, #e4e8ec 48%, #d3d9df 100%) !important;
+}
+.flashx-feature::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 34%),
+    linear-gradient(296deg, rgba(140, 152, 163, 0.38) 0%, rgba(140, 152, 163, 0) 42%),
+    linear-gradient(90deg, #e8ecef 0%, #cfd6dc 100%) !important;
+  background-size: 140% 140%, 140% 140%, 100% 100%;
+}
+.flashx-feature::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(140deg, #c4ccd3 0%, #dfe4e8 52%, #b9c2ca 100%);
+  clip-path: polygon(0 74%, 100% 42%, 100% 100%, 0 100%);
+  opacity: 0.42;
+}
+.flashx-feature > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 07. CONFIGURE YOUR RIDE ? approved reference: ivory copy + angular silver walls + red surface + showroom floor */
+.config-showcase {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(90deg, #f8f4ed 0 47%, #edeff1 47% 100%) !important;
+}
+.config-showcase::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(146deg, #f5f6f7 0%, #dbe0e4 42%, #c2c9cf 100%) !important;
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 28% 100%);
+}
+.config-showcase::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 38%, rgba(162, 170, 178, 0.42) 100%);
+  clip-path: polygon(34% 68%, 100% 54%, 100% 100%, 22% 100%);
+}
+.config-showcase > .container {
+  position: relative;
+  z-index: 1;
+}
+.config-showcase__accent {
+  top: 11% !important;
+  left: 25% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 43% !important;
+  height: 62% !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 16% 100%) !important;
+  background: linear-gradient(152deg, #ef4a52 0%, #e3222d 42%, #b31822 100%) !important;
+  opacity: 0.94 !important;
+  filter: none !important;
+  z-index: 0 !important;
+}
+.config-showcase__media::after {
+  left: 2% !important;
+  right: 2% !important;
+  bottom: 1% !important;
+  height: 24% !important;
+  background: radial-gradient(ellipse at 50% 50%, rgba(18, 19, 22, 0.34) 0%, rgba(18, 19, 22, 0.12) 44%, rgba(18, 19, 22, 0) 74%) !important;
+  z-index: 0;
+}
+.config-showcase__media img {
+  z-index: 2 !important;
+}
+/* Dedicated configurator page ? automotive workshop */
+.config-view .config-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 50% at 78% 0%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(155deg, #26292e 0%, #181a1d 56%, #101214 100%) !important;
+}
+.config-view .config-page::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(150deg, rgba(190, 197, 204, 0.26) 0%, rgba(190, 197, 204, 0.06) 44%, rgba(190, 197, 204, 0) 44.5%);
+  clip-path: polygon(36% 0, 100% 0, 100% 72%, 66% 100%, 22% 100%);
+}
+.config-view .config-page::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.32) 100%), radial-gradient(46% 34% at 84% 88%, rgba(227, 34, 45, 0.16) 0%, rgba(227, 34, 45, 0) 70%);
+}
+.config-view .config-page > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 08. RIDER JOURNAL ? warm-white editorial relief + soft daylight */
+.home-blog {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(66% 72% at 86% 8%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(140deg, #fbf8f2 0%, #f3ede4 58%, #ece5db 100%) !important;
+}
+.home-blog::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(136deg, #f8f3eb 0%, #e9e1d5 76%, #e2d8ca 100%) !important;
+  clip-path: polygon(58% 0, 100% 0, 100% 100%, 38% 100%);
+  opacity: 0.8;
+}
+.home-blog::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(136deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 44%);
+  clip-path: polygon(0 0, 46% 0, 36% 100%, 0 100%);
+}
+.home-blog > .container {
+  position: relative;
+  z-index: 1;
+}
+.blog-view .page-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(64% 72% at 78% 10%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(140deg, #2a2825 0%, #1c1b19 60%, #141312 100%) !important;
+}
+.blog-view .section--cream,
+.blog-view .blog-article-page {
+  background: linear-gradient(142deg, #faf7f1 0%, #f2ece3 58%, #ebe4d9 100%) !important;
+}
+
+/* 09. TRUST & SUPPORT ? compact light-grey metallic strip */
+.support-strip {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(118deg, #f2f3f4 0%, #e4e7ea 46%, #dcdfe3 72%, #eceef0 100%) !important;
+  border-top-color: rgba(23, 23, 23, 0.08) !important;
+}
+.support-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(62% 120% at 50% 0%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0) 68%);
+}
+.support-strip > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 10. FOOTER ? matte charcoal architecture + embossed RD */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(72% 86% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(158deg, #1d1e20 0%, #141516 56%, #0c0d0e 100%) !important;
+}
+.site-footer::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: -2;
+  background: linear-gradient(126deg, #202225 0%, #151618 58%, #0f1011 100%) !important;
+  clip-path: polygon(0 0, 34% 0, 22% 100%, 0 100%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.site-footer::after {
+  content: "RD";
+  position: absolute;
+  right: 2vw;
+  bottom: -8%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(10rem, 20vw, 20rem);
+  line-height: 0.72;
+  color: rgba(255, 255, 255, 0.026);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+}
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner page environments */
+/* Shop listing ? ivory retail architecture with understated metallic side */
+.shop-view .shop-page,
+[data-template="shop"] .shop-page,
+[data-template="category"] .shop-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(58% 64% at 88% 4%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(148deg, #f9f5ee 0%, #f0e9df 60%, #e8e0d4 100%) !important;
+}
+.shop-view .shop-page::before,
+[data-template="shop"] .shop-page::before,
+[data-template="category"] .shop-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(160deg, #e9edf0 0%, #d5dbe0 100%);
+  clip-path: polygon(100% 0, 100% 100%, 78% 100%, 90% 0);
+  opacity: 0.5;
+}
+.shop-view .shop-page > .container,
+[data-template="shop"] .shop-page > .container,
+[data-template="category"] .shop-page > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shop / category page hero variants */
+.shop-hero {
+  position: relative;
+  isolation: isolate;
+}
+.shop-hero::before,
+.shop-hero::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.shop-hero > * { position: relative; z-index: 1; }
+.shop-hero--all {
+  background: linear-gradient(118deg, #202327 0%, #17191c 56%, #101214 100%) !important;
+}
+.shop-hero--all::before {
+  background: linear-gradient(145deg, #d9dde1 0%, #b9c1c8 60%, #9da7b0 100%) !important;
+  clip-path: polygon(76% 0, 100% 0, 100% 100%, 62% 100%);
+  opacity: 0.5;
+}
+.shop-hero--flashx {
+  background: linear-gradient(120deg, #191a1d 0%, #121315 55%, #1c0c0e 100%) !important;
+}
+.shop-hero--flashx::before {
+  background: linear-gradient(152deg, #ef4a52 0%, #e3222d 48%, #9f131b 100%) !important;
+  clip-path: polygon(72% 0, 100% 0, 100% 100%, 56% 100%);
+  opacity: 0.9;
+}
+.shop-hero--dp-brake-pads {
+  background: linear-gradient(125deg, #24282d 0%, #171a1d 58%, #101214 100%) !important;
+}
+.shop-hero--dp-brake-pads::before {
+  background: linear-gradient(135deg, #7f8890 0%, #4c545c 46%, #2c3238 100%) !important;
+  clip-path: polygon(68% 0, 100% 0, 100% 100%, 52% 100%);
+  opacity: 0.55;
+}
+.shop-hero--dp-brake-pads::after {
+  background: radial-gradient(46% 72% at 84% 44%, rgba(227, 34, 45, 0.22) 0%, rgba(227, 34, 45, 0) 70%) !important;
+}
+.shop-hero--the-switch {
+  background: linear-gradient(132deg, #121315 0%, #1b1d20 62%, #0e0f11 100%) !important;
+}
+.shop-hero--the-switch::before {
+  background: linear-gradient(150deg, #2e3237 0%, #1e2125 60%, #17191c 100%) !important;
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 46% 100%);
+  opacity: 0.9;
+}
+.shop-hero--the-switch::after {
+  background: linear-gradient(135deg, rgba(227, 34, 45, 0.24) 0%, rgba(227, 34, 45, 0) 26%) !important;
+  clip-path: polygon(0 100%, 0 72%, 30% 100%);
+}
+.shop-hero--the-harness {
+  background: linear-gradient(116deg, #282623 0%, #1b1a18 58%, #131211 100%) !important;
+}
+.shop-hero--the-harness::before {
+  background: linear-gradient(145deg, #cfd3d6 0%, #9ca4ab 52%, #6c747c 100%) !important;
+  clip-path: polygon(70% 0, 100% 0, 100% 100%, 54% 100%);
+  opacity: 0.42;
+}
+.shop-hero--idle-control-valve {
+  background: linear-gradient(126deg, #1d2125 0%, #14171a 60%, #0e1012 100%) !important;
+}
+.shop-hero--idle-control-valve::before {
+  background: linear-gradient(160deg, #6f7a85 0%, #3e464e 54%, #242a30 100%) !important;
+  clip-path: polygon(66% 0, 100% 0, 100% 100%, 50% 100%);
+  opacity: 0.52;
+}
+.shop-hero--fuelx-powertronic {
+  background: linear-gradient(124deg, #1b1c1f 0%, #151618 56%, #190d0f 100%) !important;
+}
+.shop-hero--fuelx-powertronic::before {
+  background: linear-gradient(150deg, #f0565d 0%, #e3222d 44%, #991219 100%) !important;
+  clip-path: polygon(76% 0, 100% 0, 100% 100%, 62% 100%);
+  opacity: 0.55;
+}
+.shop-hero--merchandise {
+  background: linear-gradient(118deg, #1d1e21 0%, #151618 52%, #190c0e 100%) !important;
+}
+.shop-hero--merchandise::before {
+  background: linear-gradient(152deg, #ef4a52 0%, #e3222d 44%, #a6151e 100%) !important;
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 44% 100%);
+  opacity: 0.92;
+}
+@media (max-width: 767px) {
+  .shop-hero::before,
+  .shop-hero::after {
+    clip-path: none;
+    opacity: 0.16;
+  }
+}
+
+/* Product details ? category-specific photography studio surfaces */
+.product-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(130deg, #fbfaf8 0%, #f3f0eb 58%, #ece7e0 100%) !important;
+}
+.product-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 56%);
+  clip-path: polygon(0 0, 58% 0, 40% 100%, 0 100%);
+}
+.product-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+.product-hero--flashx {
+  background: linear-gradient(135deg, #fcfaf6 0%, #f5efe5 58%, #ede5d8 100%) !important;
+}
+.product-hero--flashx::before {
+  background: linear-gradient(300deg, rgba(227, 34, 45, 0.08) 0%, rgba(227, 34, 45, 0) 38%), linear-gradient(145deg, #ffffff 0%, rgba(255, 255, 255, 0) 58%);
+}
+.product-hero--dp-brake-pads {
+  background: linear-gradient(140deg, #f8fafb 0%, #e8edf1 58%, #dbe1e7 100%) !important;
+}
+.product-hero--dp-brake-pads::before {
+  background: linear-gradient(150deg, #ffffff 0%, rgba(255, 255, 255, 0) 54%), linear-gradient(310deg, rgba(106, 119, 130, 0.16) 0%, rgba(106, 119, 130, 0) 42%);
+}
+.product-hero--the-switch {
+  background: linear-gradient(136deg, #fafafa 0%, #efeff0 58%, #e3e4e6 100%) !important;
+}
+.product-hero--the-switch::before {
+  background: linear-gradient(150deg, #ffffff 0%, rgba(255, 255, 255, 0) 52%), linear-gradient(315deg, rgba(24, 26, 29, 0.1) 0%, rgba(24, 26, 29, 0) 40%);
+}
+.product-hero--the-harness {
+  background: linear-gradient(138deg, #fcfaf6 0%, #f2ede4 58%, #e8e1d5 100%) !important;
+}
+.product-hero--the-harness::before {
+  background: linear-gradient(150deg, #ffffff 0%, rgba(255, 255, 255, 0) 54%), linear-gradient(312deg, rgba(227, 34, 45, 0.07) 0%, rgba(227, 34, 45, 0) 36%);
+}
+.product-hero--idle-control-valve {
+  background: linear-gradient(140deg, #f8f9fa 0%, #e9ecef 58%, #dce1e5 100%) !important;
+}
+.product-hero--idle-control-valve::before {
+  background: linear-gradient(150deg, #ffffff 0%, rgba(255, 255, 255, 0) 52%), linear-gradient(312deg, rgba(96, 108, 119, 0.16) 0%, rgba(96, 108, 119, 0) 42%);
+}
+.product-hero--fuelx-powertronic {
+  background: linear-gradient(136deg, #fcfaf8 0%, #f4eee7 58%, #ece4da 100%) !important;
+}
+.product-hero--fuelx-powertronic::before {
+  background: linear-gradient(150deg, #ffffff 0%, rgba(255, 255, 255, 0) 52%), linear-gradient(312deg, rgba(227, 34, 45, 0.09) 0%, rgba(227, 34, 45, 0) 38%);
+}
+.product-hero--merchandise {
+  background: linear-gradient(132deg, #fbf8f4 0%, #f4efe8 56%, #ece4da 100%) !important;
+}
+.product-hero--merchandise::before {
+  background: linear-gradient(145deg, #ffffff 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(310deg, rgba(227, 34, 45, 0.1) 0%, rgba(227, 34, 45, 0) 36%);
+}
+.product-view .product-tabs {
+  background: linear-gradient(160deg, #faf8f4 0%, #f2eee8 100%) !important;
+}
+.product-view .product-related {
+  background: linear-gradient(155deg, #f7f8f9 0%, #eceff1 100%) !important;
+}
+
+/* Find My Bike results ? soft graphite-grey studio light */
+.fmb-results {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(62% 64% at 82% 0%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(150deg, #f1f2f3 0%, #e6e8ea 60%, #dde0e3 100%) !important;
+}
+.fmb-results::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(155deg, #eef0f1 0%, #d9dde0 100%);
+  clip-path: polygon(66% 0, 100% 0, 100% 100%, 48% 100%);
+  opacity: 0.72;
+}
+.fmb-results > .container { position: relative; z-index: 1; }
+
+/* Warranty ? clean architectural service environment */
+.warranty-view .warranty-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(66% 72% at 80% 4%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(150deg, #f8f5ef 0%, #efeae2 58%, #e4ded5 100%) !important;
+}
+.warranty-view .warranty-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(150deg, #eef0f1 0%, #d8dde1 100%);
+  clip-path: polygon(72% 0, 100% 0, 100% 100%, 58% 100%);
+  opacity: 0.42;
+}
+.warranty-view .warranty-page > .container { position: relative; z-index: 1; }
+
+/* Installation ? professional workshop atmosphere */
+.installation-view .section--cream {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(64% 60% at 78% 0%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(148deg, #f2f3f4 0%, #e5e8ea 58%, #d8dcdf 100%) !important;
+}
+.installation-view .section--cream::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(150deg, #e9ecee 0%, #cfd5d9 100%);
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 46% 100%);
+  opacity: 0.5;
+}
+.installation-view .section--cream > .container { position: relative; z-index: 1; }
+.installation-view .install-booking {
+  background: linear-gradient(155deg, #f8f6f2 0%, #edeae4 100%) !important;
+}
+
+/* Contact ? calm brand architectural composition */
+.contact-view .contact-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 68% at 84% 6%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(145deg, #f7f4ee 0%, #ede7de 60%, #e5ded3 100%) !important;
+}
+.contact-view .contact-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(140deg, rgba(227, 34, 45, 0.08) 0%, rgba(227, 34, 45, 0) 36%);
+  clip-path: polygon(0 0, 34% 0, 20% 100%, 0 100%);
+}
+.contact-view .contact-page > .container { position: relative; z-index: 1; }
+
+/* About ? brand-led mixed architecture */
+.about-view .about-intro {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(60% 70% at 82% 10%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 68%), linear-gradient(135deg, #f8f4ed 0%, #ede6db 100%) !important;
+}
+.about-view .about-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(150deg, #e8ecef 0%, #d5dbe0 100%);
+  clip-path: polygon(72% 0, 100% 0, 100% 100%, 56% 100%);
+  opacity: 0.5;
+}
+.about-view .about-intro > .container { position: relative; z-index: 1; }
+.about-view .about-families {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(140deg, #24262a 0%, #16181b 58%, #101214 100%) !important;
+}
+.about-view .about-families::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(140deg, rgba(227, 34, 45, 0.22) 0%, rgba(227, 34, 45, 0) 34%);
+  clip-path: polygon(0 0, 40% 0, 22% 100%, 0 100%);
+}
+.about-view .about-values {
+  background: linear-gradient(155deg, #f6f8f9 0%, #e8ecef 100%) !important;
+}
+.about-view .about-contact {
+  background: linear-gradient(145deg, #f8f4ee 0%, #ece5da 100%) !important;
+}
+
+/* Blogs inner content naturally editorial */
+.blog-view .blog-page,
+.blog-view .blog-article-page {
+  position: relative;
+  isolation: isolate;
+}
+.blog-view .blog-page::before,
+.blog-view .blog-article-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 52%);
+  clip-path: polygon(0 0, 56% 0, 42% 100%, 0 100%);
+}
+.blog-view .blog-page > .container,
+.blog-view .blog-article-page > .container { position: relative; z-index: 1; }
+
+/* Cart / Wishlist / Account / Checkout ? calm neutral studio surfaces */
+:is(.cart-view, .wishlist-view, .checkout-view, .confirmation-view, .auth-view, .account-view, .search-view) .section--cream,
+:is(.cart-view, .wishlist-view, .checkout-view, .confirmation-view, .auth-view, .account-view, .search-view) .section--paper {
+  background:
+    radial-gradient(64% 60% at 82% 0%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(150deg, #fbfaf8 0%, #f3f1ed 58%, #ebe8e3 100%) !important;
+}
+
+/* Policy pages ? clean neutral editorial service surface */
+.policy-view .policy-page {
+  background: linear-gradient(150deg, #f8f6f1 0%, #efebe4 100%) !important;
+}
+
+/* Background-specific restrained motion (only two environments) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rdArchReveal {
+    from { opacity: 0.55; transform: translate3d(20px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rdMetalSheen {
+    from { background-position: 0% 0%, 100% 0%, 0 0; }
+    to { background-position: 24% 0%, 76% 0%, 0 0; }
+  }
+  .config-showcase::before {
+    animation: rdArchReveal 0.9s var(--ease) both;
+  }
+  .flashx-feature::before {
+    animation: rdMetalSheen 12s ease-in-out infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .config-showcase::before,
+  .flashx-feature::before {
+    animation: none !important;
+  }
+}
+@media (max-width: 899px) {
+  .config-showcase {
+    background: linear-gradient(180deg, #f8f4ed 0%, #f2ede5 56%, #e7eaec 100%) !important;
+  }
+  .config-showcase::before {
+    clip-path: polygon(18% 42%, 100% 30%, 100% 100%, 8% 100%);
+  }
+  .config-showcase::after {
+    clip-path: polygon(12% 76%, 100% 66%, 100% 100%, 6% 100%);
+  }
+  .config-showcase__accent {
+    top: auto !important;
+    bottom: 7% !important;
+    left: 24% !important;
+    width: 52% !important;
+    height: 34% !important;
+  }
+  .shop-cats::before,
+  .best-sellers::before,
+  .home-blog::before,
+  .warranty-view .warranty-page::before,
+  .installation-view .section--cream::before,
+  .about-view .about-intro::before,
+  .fmb-results::before {
+    opacity: 0.42;
+  }
+  .merch-final::after {
+    clip-path: polygon(26% 0, 100% 0, 100% 100%, 6% 100%) !important;
+  }
+}
+
+/* =====================================================================
+   PHASE 5 — Supplied architectural background assets + RD brand graphics
+   Real assets live in /assets/images/backgrounds/*.webp (optimized from
+   approved PNGs; originals untouched). Text/controls stay above all art.
+   ===================================================================== */
+
+/* ---------- 1. Homepage Find My Bike: graphite showroom ---------- */
+.find-bike {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, rgba(11, 12, 14, 0.78) 0%, rgba(11, 12, 14, 0.6) 42%, rgba(11, 12, 14, 0.18) 74%, rgba(11, 12, 14, 0.34) 100%),
+    url("/assets/images/backgrounds/graphite-showroom.webp") center center / cover no-repeat !important;
+}
+.find-bike::before,
+.find-bike::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+.find-bike > .container { position: relative; z-index: 1; }
+
+/* ---------- 2. Homepage Configure Your Ride: supplied ivory/charcoal/red studio ---------- */
+.config-showcase {
+  position: relative;
+  isolation: isolate;
+  background:
+    url("/assets/images/backgrounds/ivory-architectural.webp") center center / cover no-repeat !important;
+  animation: none !important;
+}
+.config-showcase::before,
+.config-showcase::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+}
+.config-showcase > .container { position: relative; z-index: 1; }
+.config-showcase__watermark,
+.config-showcase__accent { display: none !important; }
+.config-showcase__media { position: relative; z-index: 1; min-height: 430px; }
+.config-showcase__media img {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  z-index: 2 !important;
+}
+.config-showcase__media::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 8% !important;
+  right: 8% !important;
+  bottom: 2% !important;
+  height: 17% !important;
+  z-index: 1 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at 50% 50%, rgba(18, 19, 22, 0.32) 0%, rgba(18, 19, 22, 0.12) 42%, rgba(18, 19, 22, 0) 72%) !important;
+  filter: blur(7px) !important;
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .config-showcase {
+    background: #f7f2ea !important;
+  }
+  .config-showcase::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 38%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, #f7f2ea 0%, rgba(247, 242, 234, 0.55) 22%, rgba(247, 242, 234, 0) 54%),
+      url("/assets/images/backgrounds/ivory-architectural.webp") center bottom / cover no-repeat !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .config-showcase::after { content: none !important; display: none !important; }
+  .config-showcase__media { min-height: 300px; margin-top: 1.1rem; }
+}
+
+/* ---------- 3. Dedicated Find My Bike hero: brushed chrome studio ---------- */
+.page-hero--picker {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, rgba(13, 15, 17, 0.9) 0%, rgba(13, 15, 17, 0.76) 40%, rgba(13, 15, 17, 0.3) 74%, rgba(13, 15, 17, 0.38) 100%),
+    url("/assets/images/backgrounds/brushed-chrome-studio.webp") center center / cover no-repeat !important;
+}
+.page-hero--picker::before,
+.page-hero--picker::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+.page-hero--picker > .container,
+.page-hero--picker > div { position: relative; z-index: 1; }
+
+/* ---------- 4. Dedicated Configure page: premium workshop interior ---------- */
+.config-view .config-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(12, 14, 16, 0.82) 0%, rgba(12, 14, 16, 0.68) 36%, rgba(12, 14, 16, 0.84) 100%),
+    url("/assets/images/backgrounds/premium-workshop.webp") center 30% / cover no-repeat !important;
+}
+.config-view .config-page::before,
+.config-view .config-page::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+.config-view .config-page > .container { position: relative; z-index: 1; }
+
+/* ---------- 5. Homepage Shop by Category: warm ivory + RD watermark + racing diagonal ---------- */
+.shop-cats {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(155deg, #fbf7f0 0%, #f2ebdf 58%, #eae2d5 100%) !important;
+}
+.shop-cats::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: 1.5vw;
+  top: -8%;
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12rem, 24vw, 24rem);
+  line-height: 0.72;
+  letter-spacing: -0.03em;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.09);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.shop-cats::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0 66%, rgba(227, 34, 45, 0.06) 66% 70%, transparent 70% 75%, rgba(23, 23, 23, 0.04) 75% 76.4%, transparent 76.4% 100%) !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.shop-cats > .container { position: relative; z-index: 1; }
+
+/* ---------- 6. Homepage Best Sellers: silver-white + angular RD graphics ---------- */
+.best-sellers {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffffff 0%, #eef1f4 55%, #e2e7ec 100%) !important;
+}
+.best-sellers::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  left: 0.5vw;
+  bottom: -22%;
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(13rem, 26vw, 26rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.055);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.best-sellers::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, transparent 0 77%, rgba(227, 34, 45, 0.07) 77% 79.4%, transparent 79.4% 84%, rgba(23, 23, 23, 0.035) 84% 85.2%, transparent 85.2% 100%) !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.best-sellers > .container { position: relative; z-index: 1; }
+
+/* ---------- 7. Homepage Merchandise: optional warm retail texture + RD watermark ---------- */
+.merch-editorial__top {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #e3222d 0 50%, rgba(248, 244, 237, 0.68) 50% 100%),
+    url("/assets/images/backgrounds/warm-ivory-retail.webp") center center / cover no-repeat !important;
+}
+.merch-editorial__top::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: 1%;
+  bottom: -30%;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12rem, 23vw, 23rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.1);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.merch-editorial__top::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%) !important;
+}
+.merch-editorial__grid,
+.merch-editorial__strip { position: relative; z-index: 1; }
+
+/* ---------- 8. Featured FlashX: light brushed metal + engineering arcs ---------- */
+.flashx-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(155deg, #fafcfd 0%, #ebeff2 48%, #dbe1e6 100%) !important;
+}
+.flashx-feature::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 14%, transparent 0 96px, rgba(255, 255, 255, 0.85) 97px 100px, transparent 101px 148px, rgba(104, 116, 126, 0.11) 149px 150px, transparent 151px),
+    linear-gradient(118deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 34%, rgba(148, 160, 171, 0.22) 68%, rgba(255, 255, 255, 0.35) 100%) !important;
+  clip-path: none !important;
+  animation: none !important;
+  background-size: 100% 100% !important;
+}
+.flashx-feature::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 92% 88%, transparent 0 130px, rgba(227, 34, 45, 0.09) 131px 134px, transparent 135px 200px, rgba(23, 23, 23, 0.055) 201px 202px, transparent 203px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%, rgba(148, 158, 168, 0.16) 100%) !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+.flashx-feature > .container { position: relative; z-index: 1; }
+
+/* ---------- 9. Homepage Rider Journal: warm ivory + RD outline ---------- */
+.home-blog {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(140deg, #fbf8f2 0%, #f3ede4 58%, #ebe4da 100%) !important;
+}
+.home-blog::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  top: -16%;
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(13rem, 26vw, 26rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.07);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.home-blog::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, transparent 0 73%, rgba(227, 34, 45, 0.05) 73% 76%, transparent 76% 100%) !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.home-blog > .container { position: relative; z-index: 1; }
+
+/* ---------- 10. Trust & Support: clean light grey + minimal brand accent ---------- */
+.support-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(118deg, #f2f3f4 0%, #e5e8ea 46%, #dcdfe3 72%, #eef0f1 100%) !important;
+}
+.support-strip::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(62% 120% at 50% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 68%) !important;
+}
+.support-strip::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  right: -2%;
+  top: 0;
+  bottom: 0;
+  width: 22%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 0 46%, rgba(227, 34, 45, 0.1) 46% 50%, transparent 50% 61%, rgba(23, 23, 23, 0.06) 61% 62%, transparent 62% 100%) !important;
+}
+.support-strip > .container { position: relative; z-index: 1; }
+
+/* ---------- 11. Inner Shop listing: warm white + actual ivory texture + RD watermark ---------- */
+.shop-view .shop-page,
+[data-template="shop"] .shop-page,
+[data-template="category"] .shop-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(250, 247, 242, 0.9) 0%, rgba(250, 247, 242, 0.95) 30%, #faf8f4 58%),
+    url("/assets/images/backgrounds/minimal-ivory-commerce.webp") center top / cover no-repeat !important;
+}
+.shop-view .shop-page::before,
+[data-template="shop"] .shop-page::before,
+[data-template="category"] .shop-page::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  top: 3rem;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(14rem, 30vw, 30rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.05);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.shop-view .shop-page::after,
+[data-template="shop"] .shop-page::after,
+[data-template="category"] .shop-page::after { content: none !important; display: none !important; }
+.shop-view .shop-page > .container,
+[data-template="shop"] .shop-page > .container,
+[data-template="category"] .shop-page > .container { position: relative; z-index: 1; }
+
+/* ---------- 12. Category shop heroes: context-specific compositions ---------- */
+.shop-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.shop-hero::before,
+.shop-hero::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  clip-path: none !important;
+}
+.shop-hero > * { position: relative; z-index: 1; }
+
+/* Shop all: warm white + RD watermark + restrained diagonal */
+.shop-hero--all {
+  background: linear-gradient(120deg, #fbf9f5 0%, #f1ece4 100%) !important;
+}
+.shop-hero--all::before {
+  content: "RD" !important;
+  right: 1vw;
+  top: -42%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.07);
+  background: none !important;
+}
+.shop-hero--all::after {
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0 68%, rgba(227, 34, 45, 0.07) 68% 72%, transparent 72% 100%) !important;
+}
+
+/* FlashX: silver engineering studio */
+.shop-hero--flashx {
+  background: linear-gradient(135deg, #f8fafb 0%, #e5e9ec 52%, #cfd5da 100%) !important;
+}
+.shop-hero--flashx::before {
+  inset: 0;
+  background:
+    radial-gradient(circle at 86% 52%, transparent 0 42px, rgba(255, 255, 255, 0.8) 43px 45px, transparent 46px 76px, rgba(96, 108, 118, 0.12) 77px 78px, transparent 79px),
+    linear-gradient(110deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 38%, rgba(122, 134, 144, 0.14) 72%, rgba(255, 255, 255, 0.4) 100%) !important;
+}
+.shop-hero--flashx::after {
+  inset: 0;
+  background: linear-gradient(118deg, transparent 0 72%, rgba(227, 34, 45, 0.1) 72% 75%, transparent 75% 100%) !important;
+}
+
+/* DP Brake Pads: industrial metallic */
+.shop-hero--dp-brake-pads {
+  background: linear-gradient(125deg, #1a1c1f 0%, #2d3237 50%, #131518 100%) !important;
+}
+.shop-hero--dp-brake-pads::before {
+  inset: 0;
+  background:
+    linear-gradient(112deg, transparent 0 58%, rgba(205, 213, 220, 0.18) 58% 72%, rgba(92, 100, 108, 0.32) 72% 76%, transparent 76% 100%) !important;
+}
+.shop-hero--dp-brake-pads::after {
+  inset: 0;
+  background: radial-gradient(48% 80% at 86% 40%, rgba(227, 34, 45, 0.22) 0%, rgba(227, 34, 45, 0) 70%) !important;
+}
+
+/* The Switch: minimal diagonal racing graphics */
+.shop-hero--the-switch {
+  background: linear-gradient(120deg, #151618 0%, #1f2226 100%) !important;
+}
+.shop-hero--the-switch::before {
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 0 62%, rgba(227, 34, 45, 0.85) 62% 66%, transparent 66% 72%, rgba(255, 255, 255, 0.13) 72% 73.5%, transparent 73.5% 100%) !important;
+}
+.shop-hero--the-switch::after {
+  content: "RD" !important;
+  right: 0;
+  top: -44%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+  background: none !important;
+}
+
+/* The Harness: subtle graphite graphics */
+.shop-hero--the-harness {
+  background: linear-gradient(135deg, #1e2023 0%, #15171a 60%, #101214 100%) !important;
+}
+.shop-hero--the-harness::before {
+  inset: 0;
+  background: radial-gradient(58% 120% at 84% 28%, rgba(167, 176, 184, 0.18) 0%, rgba(167, 176, 184, 0) 66%) !important;
+}
+.shop-hero--the-harness::after {
+  content: "RD" !important;
+  right: 1vw;
+  top: -42%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.055);
+  background: none !important;
+}
+
+/* Idle Control Valve: silver-white architectural */
+.shop-hero--idle-control-valve {
+  background: linear-gradient(120deg, #ffffff 0%, #f0f2f4 62%, #dfe4e8 100%) !important;
+}
+.shop-hero--idle-control-valve::before {
+  inset: 0;
+  background: linear-gradient(122deg, transparent 0 64%, rgba(255, 255, 255, 0.9) 64% 78%, rgba(162, 172, 181, 0.16) 78% 100%) !important;
+}
+.shop-hero--idle-control-valve::after {
+  content: "RD" !important;
+  right: 1vw;
+  top: -42%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.065);
+  background: none !important;
+}
+
+/* FuelX & PowerTRONIC: graphite with red accent */
+.shop-hero--fuelx-powertronic {
+  background: linear-gradient(124deg, #1b1c1f 0%, #151618 56%, #190d0f 100%) !important;
+}
+.shop-hero--fuelx-powertronic::before {
+  inset: 0;
+  background: linear-gradient(118deg, transparent 0 68%, rgba(227, 34, 45, 0.62) 68% 78%, rgba(120, 130, 140, 0.18) 78% 100%) !important;
+}
+.shop-hero--fuelx-powertronic::after {
+  content: "RD" !important;
+  right: 1vw;
+  top: -42%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.055);
+  background: none !important;
+}
+
+/* Merchandise: red + ivory editorial */
+.shop-hero--merchandise {
+  background: linear-gradient(100deg, #fbf7f0 0 58%, #e3222d 58% 100%) !important;
+}
+.shop-hero--merchandise::before {
+  inset: 0;
+  background: linear-gradient(118deg, transparent 0 74%, rgba(255, 255, 255, 0.16) 74% 77%, transparent 77% 100%) !important;
+}
+.shop-hero--merchandise::after {
+  content: "RD" !important;
+  right: 1vw;
+  top: -42%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.18);
+  background: none !important;
+}
+
+/* Light shop hero text overrides */
+:is(.shop-hero--all, .shop-hero--flashx, .shop-hero--idle-control-valve, .shop-hero--merchandise) .page-hero__title {
+  color: #141518 !important;
+}
+:is(.shop-hero--all, .shop-hero--flashx, .shop-hero--idle-control-valve, .shop-hero--merchandise) .page-hero__text {
+  color: #3d434a !important;
+}
+:is(.shop-hero--all, .shop-hero--flashx, .shop-hero--idle-control-valve, .shop-hero--merchandise) .eyebrow {
+  color: #3d434a !important;
+}
+:is(.shop-hero--all, .shop-hero--flashx, .shop-hero--idle-control-valve, .shop-hero--merchandise) .crumbs,
+:is(.shop-hero--all, .shop-hero--flashx, .shop-hero--idle-control-valve, .shop-hero--merchandise) .crumbs a,
+:is(.shop-hero--all, .shop-hero--flashx, .shop-hero--idle-control-valve, .shop-hero--merchandise) .crumbs [aria-current] {
+  color: #4b5158 !important;
+}
+:is(.shop-hero--all, .shop-hero--flashx, .shop-hero--idle-control-valve, .shop-hero--merchandise) .watermark {
+  opacity: 0.55 !important;
+}
+@media (max-width: 600px) {
+  .shop-hero--merchandise {
+    background: linear-gradient(102deg, #fbf7f0 0 72%, #e3222d 72% 100%) !important;
+  }
+  .shop-hero--flashx::before,
+  .shop-hero--dp-brake-pads::before,
+  .shop-hero--the-switch::before,
+  .shop-hero--fuelx-powertronic::before {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- 13. Product Details: clean studio + restrained architecture ---------- */
+.product-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(130deg, #fbfaf8 0%, #f3f0eb 58%, #ece7e0 100%) !important;
+}
+.product-hero::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  clip-path: none !important;
+  opacity: 1 !important;
+  background: linear-gradient(116deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 46%, rgba(128, 140, 152, 0.06) 100%) !important;
+}
+.product-hero::after {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  bottom: -18%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12rem, 28vw, 28rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.045);
+  background: none !important;
+}
+.product-hero > .container { position: relative; z-index: 1; }
+.product-hero--flashx { background: linear-gradient(135deg, #fcfaf6 0%, #f5efe5 58%, #ede5d8 100%) !important; }
+.product-hero--dp-brake-pads { background: linear-gradient(140deg, #f8fafb 0%, #e8edf1 58%, #dbe1e7 100%) !important; }
+.product-hero--the-switch { background: linear-gradient(136deg, #fafafa 0%, #efeff0 58%, #e3e4e6 100%) !important; }
+.product-hero--the-harness { background: linear-gradient(138deg, #fcfaf6 0%, #f2ede4 58%, #e8e1d5 100%) !important; }
+.product-hero--idle-control-valve { background: linear-gradient(140deg, #f8f9fa 0%, #e9ecef 58%, #dce1e5 100%) !important; }
+.product-hero--fuelx-powertronic { background: linear-gradient(136deg, #fcfaf8 0%, #f4eee7 58%, #ece4da 100%) !important; }
+.product-hero--merchandise { background: linear-gradient(132deg, #fbf8f4 0%, #f4efe8 56%, #ece4da 100%) !important; }
+.product-view .product-tabs { background: linear-gradient(160deg, #faf8f4 0%, #f2eee8 100%) !important; }
+.product-view .product-related { background: linear-gradient(155deg, #f7f8f9 0%, #eceff1 100%) !important; }
+
+/* ---------- 14. Inner Merchandise: optional warm retail texture + editorial red ---------- */
+.merch-final {
+  background:
+    linear-gradient(90deg, rgba(252, 248, 241, 0.88) 0 54%, rgba(252, 248, 241, 0) 54%),
+    url("/assets/images/backgrounds/warm-ivory-retail.webp") center center / cover no-repeat,
+    #f7f2e9 !important;
+}
+.merch-final::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  left: 1vw;
+  bottom: -34%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(10rem, 19vw, 19rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.11);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.merch-final::after { background: radial-gradient(70% 90% at 22% 20%, #ef4a52 0%, #e3222d 38%, #b31822 100%) !important; }
+.merch-final > .container { position: relative; z-index: 1; }
+
+/* ---------- 15. Blogs: warm ivory editorial + supplied gallery texture ---------- */
+.blog-view .page-hero {
+  background:
+    linear-gradient(90deg, rgba(250, 246, 239, 0.94) 0%, rgba(250, 246, 239, 0.82) 54%, rgba(250, 246, 239, 0.48) 100%),
+    url("/assets/images/backgrounds/warm-plaster-gallery.webp") center center / cover no-repeat !important;
+}
+.blog-view .page-hero .page-hero__title { color: #141518 !important; }
+.blog-view .page-hero .page-hero__text { color: #3d434a !important; }
+.blog-view .page-hero .eyebrow { color: #3d434a !important; }
+.blog-view .page-hero .crumbs,
+.blog-view .page-hero .crumbs a,
+.blog-view .page-hero .crumbs [aria-current] { color: #4b5158 !important; }
+.blog-view .page-hero .watermark { opacity: 0.5 !important; }
+.blog-view .section--cream,
+.blog-view .blog-page,
+.blog-view .blog-article-page {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(145deg, #fbf8f2 0%, #f3ede4 58%, #eae3d8 100%) !important;
+}
+.blog-view .blog-page::before,
+.blog-view .blog-article-page::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  bottom: -20%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(13rem, 26vw, 26rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.055);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.blog-view .blog-page > .container,
+.blog-view .blog-article-page > .container { position: relative; z-index: 1; }
+
+/* ---------- 16. About: limestone reception + graphite/red wall ---------- */
+.about-view .about-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(100deg, rgba(250, 247, 242, 0.93) 0%, rgba(250, 247, 242, 0.84) 52%, rgba(250, 247, 242, 0.54) 100%),
+    url("/assets/images/backgrounds/limestone-reception.webp") center center / cover no-repeat !important;
+}
+.about-view .about-intro::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  top: -14%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12rem, 24vw, 24rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.055);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.about-view .about-intro > .container { position: relative; z-index: 1; }
+.about-view .about-families {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(105deg, rgba(15, 16, 18, 0.88) 0%, rgba(15, 16, 18, 0.72) 56%, rgba(15, 16, 18, 0.5) 100%),
+    url("/assets/images/backgrounds/graphite-wall-red.webp") center center / cover no-repeat !important;
+}
+.about-view .about-families::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: 1vw;
+  bottom: -34%;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(11rem, 21vw, 21rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.about-view .about-families > .container { position: relative; z-index: 1; }
+.about-view .about-values { background: linear-gradient(155deg, #f8fafb 0%, #e9edf0 100%) !important; }
+.about-view .about-contact { background: linear-gradient(145deg, #fbf7f1 0%, #efe8de 100%) !important; }
+
+/* ---------- 17. Home Installation: airy service studio + RD watermark ---------- */
+.installation-view .section--cream {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fbfaf8 0%, #f1f1ef 100%) !important;
+}
+.installation-view .support-install {
+  background:
+    linear-gradient(180deg, rgba(250, 250, 249, 0.9) 0%, rgba(247, 248, 248, 0.9) 58%, rgba(244, 246, 247, 0.94) 100%),
+    url("/assets/images/backgrounds/airy-service-studio.webp") center top / cover no-repeat !important;
+}
+.installation-view .section--cream::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  bottom: -24%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12rem, 25vw, 25rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.055);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.installation-view .section--cream > .container { position: relative; z-index: 1; }
+.installation-view .install-booking { background: linear-gradient(155deg, #fdfbf8 0%, #f2eee7 100%) !important; }
+
+/* ---------- 18. Warranty / FAQ / Contact / Support: minimal RD brand surfaces ---------- */
+.warranty-view .warranty-page,
+.contact-view .contact-page,
+.faq-view .faq-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(150deg, #fbf9f5 0%, #f1ede6 100%) !important;
+}
+.warranty-view .warranty-page::before,
+.contact-view .contact-page::before,
+.faq-view .faq-page::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  bottom: -28%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(13rem, 27vw, 27rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.055);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.contact-view .contact-page::before { -webkit-text-stroke-color: rgba(23, 23, 23, 0.05); }
+.warranty-view .warranty-page > .container,
+.contact-view .contact-page > .container,
+.faq-view .faq-page > .container { position: relative; z-index: 1; }
+.support-view .section--cream {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(155deg, #fbfaf8 0%, #f1efec 100%) !important;
+}
+.support-view .section--cream::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  bottom: -28%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12rem, 25vw, 25rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(227, 34, 45, 0.05);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.support-view .section--cream > .container { position: relative; z-index: 1; }
+.policy-view .policy-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(150deg, #fbf9f5 0%, #efebe4 100%) !important;
+}
+.policy-view .policy-page::before {
+  content: "RD" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  bottom: -28%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12rem, 25vw, 25rem);
+  line-height: 0.72;
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.045);
+  background: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.policy-view .policy-page > .container { position: relative; z-index: 1; }
+
+/* ---------- 19. Transactional pages stay calm and distraction-free ---------- */
+:is(.cart-view, .wishlist-view, .checkout-view, .confirmation-view, .auth-view, .account-view, .search-view) .section--cream,
+:is(.cart-view, .wishlist-view, .checkout-view, .confirmation-view, .auth-view, .account-view, .search-view) .section--paper {
+  background: linear-gradient(150deg, #fbfaf8 0%, #f3f1ed 58%, #ebe8e3 100%) !important;
+}
+
+/* ---------- 20. Responsive asset positioning ---------- */
+@media (max-width: 767px) {
+  .find-bike {
+    background-position: 64% center !important;
+  }
+  .page-hero--picker {
+    background-position: 58% center !important;
+  }
+  .config-view .config-page {
+    background-position: center top !important;
+  }
+  .about-view .about-intro,
+  .blog-view .page-hero {
+    background-position: 62% center !important;
+  }
+  .shop-cats::before,
+  .home-blog::before,
+  .best-sellers::before {
+    font-size: clamp(9rem, 42vw, 15rem);
+  }
+}
+
+/* Reduced-motion safety for background decoration */
+@media (prefers-reduced-motion: reduce) {
+  .find-bike::before, .find-bike::after,
+  .config-showcase::before, .config-showcase::after,
+  .page-hero--picker::before, .page-hero--picker::after,
+  .config-view .config-page::before, .config-view .config-page::after,
+  .shop-cats::before, .shop-cats::after,
+  .best-sellers::before, .best-sellers::after,
+  .merch-editorial__top::before, .merch-editorial__top::after,
+  .flashx-feature::before, .flashx-feature::after,
+  .home-blog::before, .home-blog::after,
+  .support-strip::before, .support-strip::after,
+  .product-hero::before, .product-hero::after,
+  .about-view .about-intro::before, .about-view .about-families::before,
+  .installation-view .section--cream::before,
+  .warranty-view .warranty-page::before, .contact-view .contact-page::before,
+  .faq-view .faq-page::before, .support-view .section--cream::before,
+  .policy-view .policy-page::before {
+    animation: none !important;
+  }
+}
+
+/* =====================================================================
+   PHASE 5b — Cascade + overflow corrections
+   ===================================================================== */
+.page-hero.shop-hero--all {
+  background: linear-gradient(120deg, #fbf9f5 0%, #f1ece4 100%) !important;
+}
+.page-hero.shop-hero--flashx {
+  background: linear-gradient(135deg, #f8fafb 0%, #e5e9ec 52%, #cfd5da 100%) !important;
+}
+.page-hero.shop-hero--dp-brake-pads {
+  background: linear-gradient(125deg, #1a1c1f 0%, #2d3237 50%, #131518 100%) !important;
+}
+.page-hero.shop-hero--the-switch {
+  background: linear-gradient(120deg, #151618 0%, #1f2226 100%) !important;
+}
+.page-hero.shop-hero--the-harness {
+  background: linear-gradient(135deg, #1e2023 0%, #15171a 60%, #101214 100%) !important;
+}
+.page-hero.shop-hero--idle-control-valve {
+  background: linear-gradient(120deg, #ffffff 0%, #f0f2f4 62%, #dfe4e8 100%) !important;
+}
+.page-hero.shop-hero--fuelx-powertronic {
+  background: linear-gradient(124deg, #1b1c1f 0%, #151618 56%, #190d0f 100%) !important;
+}
+.page-hero.shop-hero--merchandise {
+  background: linear-gradient(100deg, #fbf7f0 0 58%, #e3222d 58% 100%) !important;
+}
+@media (max-width: 600px) {
+  .page-hero.shop-hero--merchandise {
+    background: linear-gradient(102deg, #fbf7f0 0 72%, #e3222d 72% 100%) !important;
+  }
+}
+.config-view .config-page {
+  background:
+    linear-gradient(180deg, rgba(10, 12, 14, 0.66) 0%, rgba(10, 12, 14, 0.5) 34%, rgba(10, 12, 14, 0.7) 100%),
+    url("/assets/images/backgrounds/premium-workshop.webp") center 28% / cover no-repeat !important;
+}
+.shop-view .shop-page::before,
+[data-template="shop"] .shop-page::before,
+[data-template="category"] .shop-page::before {
+  right: 0 !important;
+}
+.blog-view .blog-page::before,
+.blog-view .blog-article-page::before {
+  right: 0 !important;
+}
+
+/* =====================================================================
+   PHASE 6 — Final quality pass: Bike Finder accuracy, tyre-safe studio
+   imagery, FlashX annotations, authentic brand graphics, UI restraint
+   ===================================================================== */
+
+/* ---------- 1. Brand graphics cleanup: authentic RD logo silhouette only ---------- */
+.best-sellers::before,
+.merch-editorial__top::before,
+.shop-hero--all::before,
+.shop-hero--the-switch::after,
+.shop-hero--the-harness::after,
+.shop-hero--idle-control-valve::after,
+.shop-hero--fuelx-powertronic::after,
+.shop-hero--merchandise::after,
+.product-hero::after,
+.merch-final::before,
+.blog-view .blog-page::before,
+.blog-view .blog-article-page::before,
+.about-view .about-families::before,
+.installation-view .section--cream::before,
+.warranty-view .warranty-page::before,
+.faq-view .faq-page::before,
+.support-view .section--cream::before,
+.policy-view .policy-page::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+/* Authentic logo silhouette watermarks — limited surfaces, varied composition */
+.shop-cats::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  right: 2.5vw;
+  top: 9%;
+  width: min(36vw, 480px);
+  height: clamp(4.5rem, 10vw, 8.5rem);
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  background: url("/assets/images/brand/rd-logo-dark.png") center / contain no-repeat !important;
+  opacity: 0.06 !important;
+  transform: rotate(-3deg);
+  clip-path: none !important;
+}
+.home-blog::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  right: -1vw;
+  top: auto;
+  bottom: 2%;
+  width: min(28vw, 370px);
+  height: clamp(4rem, 8vw, 7rem);
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  background: url("/assets/images/brand/rd-logo-dark.png") center / contain no-repeat !important;
+  opacity: 0.05 !important;
+  transform: rotate(2deg);
+  clip-path: none !important;
+}
+.shop-view .shop-page::before,
+[data-template="shop"] .shop-page::before,
+[data-template="category"] .shop-page::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  right: 1vw;
+  top: 4rem;
+  width: min(30vw, 400px);
+  height: clamp(4rem, 8vw, 7rem);
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  background: url("/assets/images/brand/rd-logo-dark.png") center / contain no-repeat !important;
+  opacity: 0.05 !important;
+  transform: rotate(-2deg);
+  clip-path: none !important;
+}
+.about-view .about-intro::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  right: 2vw;
+  top: 8%;
+  width: min(32vw, 420px);
+  height: clamp(4rem, 8vw, 7rem);
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  background: url("/assets/images/brand/rd-logo-dark.png") center / contain no-repeat !important;
+  opacity: 0.06 !important;
+  transform: rotate(-2deg);
+  clip-path: none !important;
+}
+.contact-view .contact-page::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  right: 1.5vw;
+  bottom: 3%;
+  top: auto;
+  width: min(30vw, 360px);
+  height: clamp(3.5rem, 7vw, 6rem);
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  background: url("/assets/images/brand/rd-logo-dark.png") center / contain no-repeat !important;
+  opacity: 0.045 !important;
+  transform: rotate(1.5deg);
+  clip-path: none !important;
+}
+.site-footer::after {
+  content: "" !important;
+  width: min(34vw, 460px) !important;
+  height: clamp(7rem, 14vw, 12rem) !important;
+  right: 2vw !important;
+  bottom: 3% !important;
+  z-index: -1 !important;
+  background: url("/assets/images/brand/rd-logo-white.png") center / contain no-repeat !important;
+  opacity: 0.055 !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  pointer-events: none;
+}
+
+/* ---------- 2. Bike Finder preview blending, neutral placeholder, disabled fields ---------- */
+.bike-picker__figure {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.bike-picker__figure .bike-picker__stage {
+  background: transparent !important;
+  overflow: visible;
+  aspect-ratio: 4 / 3 !important;
+}
+.bike-picker__figure .bike-picker__stage::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 7% !important;
+  right: 7% !important;
+  bottom: 2% !important;
+  top: auto !important;
+  width: auto !important;
+  height: 16% !important;
+  z-index: 0;
+  border-radius: 50% !important;
+  background:
+    radial-gradient(ellipse 16% 36% at 27% 58%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.16) 52%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(ellipse 16% 36% at 73% 58%, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.15) 52%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(ellipse 44% 46% at 50% 62%, rgba(0, 0, 0, 0.26) 0%, rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0) 78%) !important;
+  filter: blur(5px) !important;
+  pointer-events: none;
+}
+.bike-picker__figure .bike-picker__img {
+  padding: clamp(0.1rem, 0.5vw, 0.3rem) !important;
+  filter: drop-shadow(0 9px 7px rgba(0, 0, 0, 0.22)) !important;
+  transform: translateY(2px) scale(1.01);
+  transition: opacity 0.24s ease, transform 0.3s var(--ease);
+  object-fit: contain !important;
+  object-position: center bottom !important;
+}
+.bike-picker__figure .bike-picker__img.is-active {
+  transform: translateY(0) scale(1);
+}
+.bike-picker__figure.is-image-changing .bike-picker__img {
+  opacity: 0 !important;
+  transition: none !important;
+}
+.bike-picker__figure:not(.has-bike) .bike-picker__img {
+  filter: none !important;
+  padding: clamp(0.75rem, 2vw, 1.15rem) !important;
+  transform: none;
+  object-position: center center !important;
+}
+.bike-picker__figure.is-placeholder .bike-picker__stage::before {
+  opacity: 0.35;
+}
+.bike-picker__figure .bike-picker__caption {
+  background: transparent !important;
+  border-top-color: transparent !important;
+  padding-left: 0.15rem !important;
+  padding-right: 0.15rem !important;
+  padding-bottom: 0.7rem !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+.bike-picker__figure.is-placeholder .bike-picker__caption .bike-picker__rep {
+  color: rgba(245, 241, 236, 0.82) !important;
+  letter-spacing: 0.07em;
+}
+.bike-picker select:disabled {
+  opacity: 1 !important;
+  color: rgba(245, 241, 236, 0.74) !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  cursor: not-allowed;
+}
+.bike-combo:has(.bike-combo__input:disabled) .bike-combo__control {
+  opacity: 1 !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.bike-combo__input:disabled {
+  opacity: 1 !important;
+  color: rgba(245, 241, 236, 0.74) !important;
+  -webkit-text-fill-color: rgba(245, 241, 236, 0.74) !important;
+  cursor: not-allowed;
+}
+.bike-picker__selects .bike-combo__control,
+.bike-picker__selects select {
+  min-height: 52px;
+  height: 52px;
+}
+
+/* ---------- 3. Configure Your Ride: safe-space tyres + grounded studio shadows ---------- */
+.config-showcase__media {
+  min-height: 420px;
+  padding-bottom: 4px;
+}
+.config-showcase__media img {
+  width: 100% !important;
+  max-width: 680px !important;
+  max-height: 470px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: translateY(8px);
+}
+.config-showcase__media::after {
+  left: 5% !important;
+  right: 5% !important;
+  bottom: 0 !important;
+  height: 21% !important;
+  z-index: 1 !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(ellipse 14% 30% at 26% 76%, rgba(16, 17, 20, 0.36) 0%, rgba(16, 17, 20, 0.12) 52%, rgba(16, 17, 20, 0) 74%),
+    radial-gradient(ellipse 14% 30% at 74% 76%, rgba(16, 17, 20, 0.35) 0%, rgba(16, 17, 20, 0.11) 52%, rgba(16, 17, 20, 0) 74%),
+    radial-gradient(ellipse 46% 50% at 50% 78%, rgba(16, 17, 20, 0.16) 0%, rgba(16, 17, 20, 0.05) 54%, rgba(16, 17, 20, 0) 76%) !important;
+  filter: blur(5px) !important;
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .config-showcase__media { min-height: 300px; }
+  .config-showcase__media img { max-height: 330px !important; transform: translateY(4px); }
+  .config-showcase__media::after { bottom: 0 !important; height: 20% !important; }
+}
+
+/* ---------- 4. FlashX annotations: minimal leaders, one endpoint, clean mobile list ---------- */
+.flashx-feature {
+  padding-top: clamp(1.35rem, 2.6vw, 2.1rem) !important;
+  padding-bottom: clamp(1.35rem, 2.6vw, 2.2rem) !important;
+}
+.flashx-feature__head { margin-bottom: 0 !important; }
+.flashx-feature__tagline { margin-bottom: 0.2rem; }
+.flashx-diagram {
+  margin-top: -0.15rem !important;
+  max-width: 1040px;
+}
+.flashx-diagram__product { width: 46%; }
+.flashx-diagram__product img {
+  filter: drop-shadow(0 11px 9px rgba(20, 22, 26, 0.2)) !important;
+}
+.flashx-diagram__art .fx-line {
+  fill: none !important;
+  stroke: rgba(30, 32, 36, 0.42) !important;
+  stroke-width: 1.1 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.fx-hotspot { cursor: pointer; }
+.fx-hotspot circle,
+.fx-hotspot circle:first-child,
+.fx-hotspot circle:last-child {
+  fill: #fff !important;
+  stroke: #e3222d !important;
+  stroke-width: 1.5 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: fill 0.2s var(--ease), stroke 0.2s var(--ease) !important;
+}
+.fx-hotspot.is-active circle,
+.fx-hotspot.is-active circle:first-child,
+.fx-hotspot.is-active circle:last-child {
+  fill: #e3222d !important;
+  stroke: #fff !important;
+  transform: none !important;
+}
+.flashx-call {
+  border-radius: 5px !important;
+  border: 1px solid rgba(23, 25, 28, 0.14) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 2px 7px rgba(23, 25, 28, 0.06) !important;
+  padding: 0.5rem 0.68rem !important;
+  gap: 0.48rem !important;
+  backdrop-filter: none !important;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease) !important;
+}
+.flashx-call:hover,
+.flashx-call:focus-visible {
+  border-color: rgba(227, 34, 45, 0.52) !important;
+  background: #fff !important;
+  box-shadow: 0 2px 7px rgba(23, 25, 28, 0.06) !important;
+  outline: none;
+}
+.flashx-call:focus-visible {
+  box-shadow: 0 0 0 3px rgba(227, 34, 45, 0.24) !important;
+}
+.flashx-call.is-active {
+  border-color: rgba(227, 34, 45, 0.68) !important;
+  background: #fff !important;
+  box-shadow: 0 2px 7px rgba(23, 25, 28, 0.06) !important;
+}
+.flashx-call__icon .icon {
+  width: clamp(18px, 1.7vw, 21px) !important;
+  height: clamp(18px, 1.7vw, 21px) !important;
+}
+.flashx-call__divider {
+  width: 1px !important;
+  height: 24px !important;
+  background: rgba(227, 34, 45, 0.5) !important;
+}
+.flashx-call.is-active .flashx-call__divider { background: var(--red) !important; }
+.flashx-call__label {
+  font-size: clamp(0.7rem, 0.86vw, 0.82rem) !important;
+  line-height: 1.22 !important;
+  letter-spacing: 0.005em;
+}
+@media (max-width: 900px) {
+  .flashx-diagram {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    max-width: 480px !important;
+    margin: 0.7rem auto 0 !important;
+    aspect-ratio: auto !important;
+  }
+  .flashx-diagram__art { display: none !important; }
+  .flashx-diagram__product {
+    position: static !important;
+    order: -1;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 auto 0.5rem !important;
+    transform: none !important;
+    aspect-ratio: 691 / 470;
+  }
+  .flashx-call {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(23, 25, 28, 0.1) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.62rem 0.15rem !important;
+    gap: 0.55rem !important;
+    pointer-events: auto;
+    cursor: default !important;
+  }
+  .flashx-call:last-of-type { border-bottom: 0 !important; }
+  .flashx-call__divider { height: 18px !important; }
+  .flashx-call__label { font-size: 0.84rem !important; line-height: 1.2 !important; }
+  .flashx-feature__actions { margin-top: 0.7rem !important; }
+}
+@media (max-width: 479px) {
+  .flashx-diagram { max-width: 100% !important; }
+  .flashx-diagram__product { max-width: 340px !important; }
+}
+
+/* ---------- 5. UI restraint: restrained radii, lighter cards, purposeful hovers ---------- */
+.product-card,
+.blog-card,
+.cat-tile,
+.support-card,
+.config-step {
+  border-radius: 8px !important;
+}
+.product-card {
+  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.04) !important;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease) !important;
+}
+.blog-card,
+.support-card {
+  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.035) !important;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -16px rgba(18, 19, 22, 0.32) !important;
+  }
+}
+
+/* ---------- 6. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .bike-picker__figure .bike-picker__img,
+  .flashx-call,
+  .fx-hotspot circle {
+    transition: none !important;
+  }
+  .product-card:hover { transform: none !important; }
+}
+
+/* =====================================================================
+   PHASE 6b — Final QA corrections
+   ===================================================================== */
+@media (max-width: 900px) {
+  .flashx-call,
+  .flashx-call.is-active {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+@media (max-width: 899px) {
+  .config-showcase__media::after {
+    left: 10% !important;
+    right: 10% !important;
+    bottom: 4% !important;
+    height: 13% !important;
+    background:
+      radial-gradient(ellipse 14% 44% at 27% 52%, rgba(16, 17, 20, 0.34) 0%, rgba(16, 17, 20, 0.1) 52%, rgba(16, 17, 20, 0) 74%),
+      radial-gradient(ellipse 14% 44% at 74% 52%, rgba(16, 17, 20, 0.33) 0%, rgba(16, 17, 20, 0.1) 52%, rgba(16, 17, 20, 0) 74%),
+      radial-gradient(ellipse 42% 58% at 50% 56%, rgba(16, 17, 20, 0.12) 0%, rgba(16, 17, 20, 0.04) 54%, rgba(16, 17, 20, 0) 76%) !important;
+    filter: blur(4px) !important;
+  }
+}
+
+
+/* =====================================================================
+   PHASE 6c — Mobile tyre-contact shadow refinement
+   ===================================================================== */
+@media (max-width: 899px) {
+  .config-showcase__media::after {
+    display: none !important;
+  }
+  .config-showcase__media img {
+    filter: drop-shadow(0 8px 5px rgba(16, 17, 20, 0.22)) !important;
+    transform: translateY(2px);
+  }
+}
+
+/* =====================================================================
+   PHASE 7 — Final approved no-bike workshop hero
+   ===================================================================== */
+.home-hero--static {
+  background-color: #0b0c0d !important;
+  background-image: none !important;
+}
+.home-hero--static .home-hero__bg {
+  display: block !important;
+  position: absolute !important;
+  inset: -1% !important;
+  z-index: -1 !important;
+  pointer-events: none;
+  background-color: #0b0c0d !important;
+  background-image:
+    linear-gradient(90deg, rgba(7, 8, 9, 0.72) 0%, rgba(7, 8, 9, 0.46) 34%, rgba(7, 8, 9, 0.1) 54%, rgba(7, 8, 9, 0) 68%),
+    url("/assets/images/hero/hero-approved-no-bike.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center, right center !important;
+  background-size: cover, cover !important;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+@media (max-width: 1199px) {
+  .home-hero--static .home-hero__bg {
+    background-image:
+      linear-gradient(90deg, rgba(7, 8, 9, 0.82) 0%, rgba(7, 8, 9, 0.58) 42%, rgba(7, 8, 9, 0.16) 72%, rgba(7, 8, 9, 0.04) 100%),
+      url("/assets/images/hero/hero-approved-no-bike.webp") !important;
+    background-position: center, 78% center !important;
+    background-size: cover, cover !important;
+  }
+}
+@media (max-width: 899px) {
+  .home-hero--static .home-hero__bg {
+    background-image:
+      linear-gradient(180deg, rgba(7, 8, 9, 0.86) 0%, rgba(7, 8, 9, 0.66) 46%, rgba(7, 8, 9, 0.84) 100%),
+      url("/assets/images/hero/hero-approved-no-bike.webp") !important;
+    background-position: center, 70% center !important;
+    background-size: cover, cover !important;
+  }
+}
+
+/* =====================================================================
+   PHASE 9 — Short-height hero responsiveness (approved image retained)
+   ===================================================================== */
+@media (min-width: 900px) and (max-height: 680px) {
+  .home-hero--static {
+    min-height: max(520px, calc(100vh - 110px));
+    padding-block: clamp(1.5rem, 3vh, 2.25rem);
+  }
+  .home-hero--static .hero__title {
+    font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  }
+  .home-hero--static .hero__text {
+    margin-top: 0.8rem;
+  }
+  .home-hero--static .hero__actions {
+    margin-top: 1.2rem;
+  }
+}
+@media (max-width: 899px) and (max-height: 560px) {
+  .home-hero--static {
+    min-height: 0;
+    padding-block: 1.4rem 1.6rem;
+  }
+  .home-hero--static .home-hero__bg {
+    background-position: center, 68% 42% !important;
+  }
+  .home-hero--static .hero__title {
+    margin-top: 0.55rem;
+    font-size: clamp(1.9rem, 6.2vw, 2.6rem);
+    line-height: 0.96;
+  }
+  .home-hero--static .hero__text {
+    margin-top: 0.5rem;
+    max-width: 46ch;
+    font-size: 0.94rem;
+    line-height: 1.4;
+  }
+  .home-hero--static .hero__actions {
+    margin-top: 0.85rem;
+  }
+  .home-hero--static .hero__actions .btn {
+    min-height: 44px;
+    padding-inline: 1.1rem;
+    font-size: 0.9rem;
+  }
+  .home-hero__kicker {
+    font-size: 0.64rem;
+    gap: 0.45rem;
+  }
+}

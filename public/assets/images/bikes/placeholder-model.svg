@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Exact model image not available">
+  <g fill="none" stroke="rgba(245,241,236,0.22)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="400" cy="210" r="108"/>
+    <circle cx="344" cy="238" r="27"/>
+    <circle cx="456" cy="238" r="27"/>
+    <path d="M344 238l30-52h44l28 40M374 186l22 52h60M456 238l-26-38M396 186h-44M430 186l34 12"/>
+    <path d="M292 300h216" stroke="rgba(245,241,236,0.12)"/>
+  </g>
+  <text x="400" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="2.6" fill="rgba(245,241,236,0.82)">EXACT MODEL IMAGE NOT AVAILABLE</text>
+  <text x="400" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" letter-spacing="0.6" fill="rgba(245,241,236,0.5)">Neutral preview shown so a different motorcycle is not misrepresented.</text>
+</svg>

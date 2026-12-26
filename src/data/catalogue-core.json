@@ -1,0 +1,2133 @@
+{
+  "categories": [
+    {
+      "slug": "flashx",
+      "label": "FlashX",
+      "blurb": "Plug-and-play hazard flash modules."
+    },
+    {
+      "slug": "dp-brake-pads",
+      "label": "DP Brake Pads",
+      "blurb": "Sintered and organic brake pad compounds."
+    },
+    {
+      "slug": "the-switch",
+      "label": "The Switch",
+      "blurb": "Universal handlebar switch for auxiliary accessories."
+    },
+    {
+      "slug": "the-harness",
+      "label": "The Harness",
+      "blurb": "Universal wiring harness for auxiliary lights."
+    },
+    {
+      "slug": "idle-control-valve",
+      "label": "Manual Idle Control Valve",
+      "blurb": "Mechanical idle control bypass."
+    },
+    {
+      "slug": "fuelx-powertronic",
+      "label": "FuelX & PowerTRONIC",
+      "blurb": "Fuel-injection optimizers and performance electronics."
+    },
+    {
+      "slug": "merchandise",
+      "label": "Merchandise",
+      "blurb": "Caps, T-shirts, balaclava and more."
+    }
+  ],
+  "categoryCounts": {
+    "flashx": 4,
+    "dp-brake-pads": 285,
+    "the-switch": 1,
+    "the-harness": 1,
+    "idle-control-valve": 1,
+    "fuelx-powertronic": 16,
+    "merchandise": 6
+  },
+  "currency": "INR",
+  "products": [
+    {
+      "slug": "flashx-for-hero-xpulse-200",
+      "handle": "flashx-for-hero-xpulse-200",
+      "category": "flashx",
+      "categoryLabel": "FlashX",
+      "family": "flashx",
+      "title": "FlashX for Hero Xpulse 200",
+      "cardTitle": "FlashX for Hero Xpulse 200",
+      "price": 2299,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "39843502981317",
+          "title": "Xpulse BS4",
+          "price": 2299,
+          "available": true,
+          "sku": "RDFXXP-1"
+        },
+        {
+          "id": "39843503046853",
+          "title": "Xpulse BS6",
+          "price": 2299,
+          "available": true,
+          "sku": "RDFXXP-2"
+        }
+      ],
+      "optionNames": [
+        "Bike"
+      ],
+      "images": [
+        "/assets/images/products/flashx/flashx-for-hero-xpulse-200/01.webp"
+      ],
+      "hasAlpha": true,
+      "description": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks\n- Comes with 60 on board blinking patterns\n- Comes with 3 year hassle free warranty\n- Compatible with motorcycles having indicators with LEDs or regular bulbs\n- Water Resistant\n- You can select quick/slow/patrolling flash patterns of your choice\n- Auto Pause Feature for turn signals.",
+      "subtitle": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks.",
+      "intro": [
+        "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks."
+      ],
+      "bullets": [
+        "Comes with 60 on board blinking patterns.",
+        "Comes with 3 year hassle free warranty.",
+        "Compatible with motorcycles having indicators with LEDs or regular bulbs.",
+        "Water Resistant.",
+        "You can select quick/slow/patrolling flash patterns of your choice.",
+        "Auto Pause Feature for turn signals."
+      ],
+      "specs": [],
+      "warranty": "3-year warranty",
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Hero Xpulse 200",
+        "makes": [
+          {
+            "key": "hero",
+            "label": "Hero"
+          }
+        ],
+        "years": null
+      },
+      "createdAt": "2021-01-06T00:42:00-05:00"
+    },
+    {
+      "slug": "flashx-for-hero-xpulse-210",
+      "handle": "flashx-for-hero-xpulse-200-copy",
+      "category": "flashx",
+      "categoryLabel": "FlashX",
+      "family": "flashx",
+      "title": "FlashX for Hero Xpulse 210",
+      "cardTitle": "FlashX for Hero Xpulse 210",
+      "price": 2599,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45640165490885",
+          "title": "Default Title",
+          "price": 2599,
+          "available": true,
+          "sku": "RDFXXP-1"
+        }
+      ],
+      "optionNames": [],
+      "images": [
+        "/assets/images/products/flashx/flashx-for-hero-xpulse-200-copy/01.webp"
+      ],
+      "hasAlpha": true,
+      "description": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks\n- Comes with 60 on board blinking patterns\n- Comes with 3 year hassle free warranty\n- Compatible with motorcycles having indicators with LEDs or regular bulbs\n- Water Resistant\n- You can select quick/slow/patrolling flash patterns of your choice\n- Auto Pause Feature for turn signals.",
+      "subtitle": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks.",
+      "intro": [
+        "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks."
+      ],
+      "bullets": [
+        "Comes with 60 on board blinking patterns.",
+        "Comes with 3 year hassle free warranty.",
+        "Compatible with motorcycles having indicators with LEDs or regular bulbs.",
+        "Water Resistant.",
+        "You can select quick/slow/patrolling flash patterns of your choice.",
+        "Auto Pause Feature for turn signals."
+      ],
+      "specs": [],
+      "warranty": "3-year warranty",
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Hero Xpulse 210",
+        "makes": [
+          {
+            "key": "hero",
+            "label": "Hero"
+          }
+        ],
+        "years": null
+      },
+      "createdAt": "2026-01-16T00:51:27-05:00"
+    },
+    {
+      "slug": "flashx-for-ktm-adventure-2025-gen-2",
+      "handle": "flashx-for-ktm-adventure-2025-gen-2",
+      "category": "flashx",
+      "categoryLabel": "FlashX",
+      "family": "flashx",
+      "title": "FlashX for KTM Adventure 2025 Gen 2",
+      "cardTitle": "FlashX for KTM Adventure 2025 Gen 2",
+      "price": 2299,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45152430784709",
+          "title": "KTM Adventure 390 S/X Gen 2",
+          "price": 2299,
+          "available": true,
+          "sku": "RDFXADV-1"
+        },
+        {
+          "id": "45152430817477",
+          "title": "KTM Adventure 250 Gen 2",
+          "price": 2299,
+          "available": true,
+          "sku": "RDFXADV-2"
+        }
+      ],
+      "optionNames": [
+        "Bike"
+      ],
+      "images": [
+        "/assets/images/products/flashx/flashx-for-ktm-adventure-2025-gen-2/01.webp"
+      ],
+      "hasAlpha": true,
+      "description": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks\n- Comes with 60 on board blinking patterns\n- Comes with 3 year hassle free warranty\n- Compatible with motorcycles having indicators with LEDs or regular bulbs\n- Water Resistant\n- You can select quick/slow/patrolling flash patterns of your choice\n- Auto Pause Feature for turn signals.",
+      "subtitle": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks.",
+      "intro": [
+        "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks."
+      ],
+      "bullets": [
+        "Comes with 60 on board blinking patterns.",
+        "Comes with 3 year hassle free warranty.",
+        "Compatible with motorcycles having indicators with LEDs or regular bulbs.",
+        "Water Resistant.",
+        "You can select quick/slow/patrolling flash patterns of your choice.",
+        "Auto Pause Feature for turn signals."
+      ],
+      "specs": [],
+      "warranty": "3-year warranty",
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "KTM Adventure 390 / KTM Adventure 250",
+        "makes": [
+          {
+            "key": "ktm",
+            "label": "KTM"
+          }
+        ],
+        "years": null
+      },
+      "createdAt": "2025-10-03T03:20:04-04:00"
+    },
+    {
+      "slug": "flashx-for-royal-enfield-guerrilla-450",
+      "handle": "flashx-for-royal-enfield-guerrilla-450",
+      "category": "flashx",
+      "categoryLabel": "FlashX",
+      "family": "flashx",
+      "title": "FlashX for Royal Enfield Guerrilla 450",
+      "cardTitle": "FlashX for Royal Enfield Guerrilla 450",
+      "price": 2599,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "44718892810437",
+          "title": "Default Title",
+          "price": 2599,
+          "available": true,
+          "sku": "RDFXHM-1"
+        }
+      ],
+      "optionNames": [],
+      "images": [
+        "/assets/images/products/flashx/flashx-for-royal-enfield-guerrilla-450/01.webp"
+      ],
+      "hasAlpha": true,
+      "description": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks\n- Comes with 60 on board blinking patterns\n- Comes with 3 year hassle free warranty\n- Compatible with motorcycles having indicators with LEDs or regular bulbs\n- Water Resistant\n- You can select quick/slow/patrolling flash patterns of your choice\n- Auto Pause Feature for turn signals.",
+      "subtitle": "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks.",
+      "intro": [
+        "FlashX is a cool hazard flash module for your motorcycle which is a plug and play device that allows you to choose different combination of blink patterns on your motorcycle. Stop worrying about cutting and splicing of wires as this one just plugs into the stock socket of your motorcycle. Too many switches on your handle bar and no more space to mount another - problem solved! We have integrated it with stock indicator switches of your motorcycle with just the combination of right, left, right and center clicks."
+      ],
+      "bullets": [
+        "Comes with 60 on board blinking patterns.",
+        "Comes with 3 year hassle free warranty.",
+        "Compatible with motorcycles having indicators with LEDs or regular bulbs.",
+        "Water Resistant.",
+        "You can select quick/slow/patrolling flash patterns of your choice.",
+        "Auto Pause Feature for turn signals."
+      ],
+      "specs": [],
+      "warranty": "3-year warranty",
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Royal Enfield Guerrilla 450",
+        "makes": [
+          {
+            "key": "royal-enfield",
+            "label": "Royal Enfield"
+          }
+        ],
+        "years": null
+      },
+      "createdAt": "2025-05-13T03:32:57-04:00"
+    },
+    {
+      "slug": "dp-brake-pads-for-bmw-r1250gs",
+      "handle": "dp-brake-pads-for-bmw-r1250gs",
+      "category": "dp-brake-pads",
+      "categoryLabel": "DP Brake Pads",
+      "family": "dp-brake-pads",
+      "title": "DP Sintered Brake Pads for BMW R1250 GS STD+HP (2019-2023) E40 Edition",
+      "cardTitle": "DP Sintered Brake Pads for BMW R1250 GS STD+HP (2019-2023) E40 Edition",
+      "price": 3599,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "44671951569093",
+          "title": "Rear - DP 623",
+          "price": 3599,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/dp-brake-pads/dp-brake-pads-for-bmw-r1250gs/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The DP Standard brake pads are our OEM replacement sintered metal compound. Ideal for everyday street, off-road and ATV use, they provide excellent all-round braking hot or cold, wet or dry. Where applicable a high-tech ceramic heat shield is applied to the rear of each backplate to reduce the heat transfer into the fluid and prevent brake fade. Lasting up to 3 times the mileage of most other brands they have one of the lowest wear rates on the market. Very low levels of brake dust and no noise and no thermal cycle bedding-in required are also benefits of the DP Standard.\n- Excellent all-round braking\n- High-tech ceramic heat shield – no brake fade\n- Low brake dust\n- Low Noise\n- Lowest brake pad wear on the market – lasts up to 3x the wear of most other pads.",
+      "subtitle": "The DP Standard brake pads are our OEM replacement sintered metal compound. Ideal for everyday street, off-road and ATV use, they provide excellent all-round braking hot or cold, wet or dry. Where applicable a high-tech ceramic heat shield is applied to the rear of each backplate to reduce the heat transfer into the fluid and prevent brake fade. Lasting up to 3 times the mileage of most other brands they have one of the lowest wear rates on the market. Very low levels of brake dust and no noise and no thermal cycle bedding-in required are also benefits of the DP Standard.",
+      "intro": [
+        "The DP Standard brake pads are our OEM replacement sintered metal compound. Ideal for everyday street, off-road and ATV use, they provide excellent all-round braking hot or cold, wet or dry. Where applicable a high-tech ceramic heat shield is applied to the rear of each backplate to reduce the heat transfer into the fluid and prevent brake fade. Lasting up to 3 times the mileage of most other brands they have one of the lowest wear rates on the market. Very low levels of brake dust and no noise and no thermal cycle bedding-in required are also benefits of the DP Standard."
+      ],
+      "bullets": [
+        "Excellent all-round braking.",
+        "High-tech ceramic heat shield – no brake fade.",
+        "Low brake dust.",
+        "Low Noise.",
+        "Lowest brake pad wear on the market – lasts up to 3x the wear of most other pads."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "BMW R1250 GS STD+HP (2019-2023) E40 Edition",
+        "makes": [
+          {
+            "key": "bmw",
+            "label": "BMW"
+          }
+        ],
+        "years": {
+          "min": 2019,
+          "max": 2023
+        }
+      },
+      "createdAt": "2025-04-19T08:37:44-04:00"
+    },
+    {
+      "slug": "the-switch",
+      "handle": "the-switch",
+      "category": "the-switch",
+      "categoryLabel": "The Switch",
+      "family": "the-switch",
+      "title": "The Switch",
+      "cardTitle": "The Switch",
+      "price": 1549,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "41393238966469",
+          "title": "The Switch",
+          "price": 1549,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Color"
+      ],
+      "images": [
+        "/assets/images/products/the-switch/the-switch/01.webp",
+        "/assets/images/products/the-switch/the-switch/02.png",
+        "/assets/images/products/the-switch/the-switch/03.png",
+        "/assets/images/products/the-switch/the-switch/04.png"
+      ],
+      "hasAlpha": true,
+      "description": "Why compromise on regular switches for your premium accessories. RD Essentials The Switch is made of high quality Nylon-6 body with automotive grade core wire. Universally compatible with all auxiliary motorcycle products.\n- Universal Application\n- High Quality Lightweight Nylon-6 Body\n- Core Wire - Automotive Grade\n- Adjustable Dovetail Sliding Mount\n- Water, Heat & Dust Resistant\n- Plug & Play\n- Robust Design\n- Glove Friendly\n- Built In Led\n- 12 Months Warranty\nSpecification:\nHarness: Tin Coated Core Wire\nLength: 24 inch\nSwitch Body: Nylon 6\nFinish: Matte\nInserts: Brass Inserts\nClamping Type: Sliding Dove Tail\nColor: Black\nOperating Voltage: 12V\nOperating Current: 0-10A\nSwitch Type: Latching\nBacklit: White\nEndurance: 150000 Life Cycle.",
+      "subtitle": "Why compromise on regular switches for your premium accessories. RD Essentials The Switch is made of high quality Nylon-6 body with automotive grade core wire. Universally compatible with all auxiliary motorcycle products.",
+      "intro": [
+        "Why compromise on regular switches for your premium accessories. RD Essentials The Switch is made of high quality Nylon-6 body with automotive grade core wire. Universally compatible with all auxiliary motorcycle products."
+      ],
+      "bullets": [
+        "Universal Application.",
+        "High Quality Lightweight Nylon-6 Body.",
+        "Core Wire - Automotive Grade.",
+        "Adjustable Dovetail Sliding Mount.",
+        "Water, Heat & Dust Resistant.",
+        "Plug & Play.",
+        "Robust Design.",
+        "Glove Friendly."
+      ],
+      "specs": [
+        {
+          "label": "Harness",
+          "value": "Tin Coated Core Wire"
+        },
+        {
+          "label": "Length",
+          "value": "24 inch"
+        },
+        {
+          "label": "Switch Body",
+          "value": "Nylon 6"
+        },
+        {
+          "label": "Finish",
+          "value": "Matte"
+        },
+        {
+          "label": "Inserts",
+          "value": "Brass Inserts"
+        },
+        {
+          "label": "Clamping Type",
+          "value": "Sliding Dove Tail"
+        },
+        {
+          "label": "Color",
+          "value": "Black"
+        },
+        {
+          "label": "Operating Voltage",
+          "value": "12V"
+        },
+        {
+          "label": "Operating Current",
+          "value": "0-10A"
+        },
+        {
+          "label": "Switch Type",
+          "value": "Latching"
+        },
+        {
+          "label": "Backlit",
+          "value": "White"
+        },
+        {
+          "label": "Endurance",
+          "value": "150000 Life Cycle"
+        }
+      ],
+      "warranty": "12-month warranty",
+      "inStock": true,
+      "universal": true,
+      "fitment": {
+        "bikeText": "Universal",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2022-05-11T03:27:06-04:00"
+    },
+    {
+      "slug": "the-harness",
+      "handle": "the-harness",
+      "category": "the-harness",
+      "categoryLabel": "The Harness",
+      "family": "the-harness",
+      "title": "The Harness",
+      "cardTitle": "The Harness",
+      "price": 1599,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "41532543795397",
+          "title": "Default Title",
+          "price": 1599,
+          "available": true,
+          "sku": "THARNESS"
+        }
+      ],
+      "optionNames": [],
+      "images": [
+        "/assets/images/products/the-harness/the-harness/00-harness-hero.jpg",
+        "/assets/images/products/the-harness/the-harness/01.jpg",
+        "/assets/images/products/the-harness/the-harness/02.jpg",
+        "/assets/images/products/the-harness/the-harness/03.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "Universal Wiring Harness for Auxiliary Lights.\nFeatures\n- Hassle free installation\n- No splicing, cutting & joining of existing OE harness\n- Designed using certified grade components like automotive grade wires, nylon braided sleeves for longevity and durability\n- Includes high quality fuses and relays\n- Water resistant connectors\n- Universal & rugged design\n- Applicable for Motorcycle, Scooters, ATV's & Snowmobiles etc\n- 18 months limited warranty on manufacturing defects\n- Fully Plug and Play when used with RD Essentials \"The Switch\"\nTechnical Specifications:\n- Wire Type: PVC Insulated Copper Cables\n- Wire Thickness: 2.5 Sq.mm/ 1 Sq.mm / 0.75 Sq.mm\n- Wire Capacity: 0-12 A\n- Fuses: 15 A/10 A\n- Relay: 40 A\n- Sleeve Type: Nylon Braided Sleeve\n- Harness Length: 1.5 m\n- Operating Temperature: - 40 °C to 80 °C.",
+      "subtitle": "Universal Wiring Harness for Auxiliary Lights.",
+      "intro": [
+        "Universal Wiring Harness for Auxiliary Lights."
+      ],
+      "bullets": [
+        "Hassle free installation.",
+        "No splicing, cutting & joining of existing OE harness.",
+        "Designed using certified grade components like automotive grade wires, nylon braided sleeves for longevity and durability.",
+        "Includes high quality fuses and relays.",
+        "Water resistant connectors.",
+        "Universal & rugged design.",
+        "Applicable for Motorcycle, Scooters, ATV's & Snowmobiles etc.",
+        "18 months limited warranty on manufacturing defects."
+      ],
+      "specs": [
+        {
+          "label": "Wire Type",
+          "value": "PVC Insulated Copper Cables"
+        },
+        {
+          "label": "Wire Thickness",
+          "value": "2.5 Sq.mm/ 1 Sq.mm / 0.75 Sq.mm"
+        },
+        {
+          "label": "Wire Capacity",
+          "value": "0-12 A"
+        },
+        {
+          "label": "Fuses",
+          "value": "15 A/10 A"
+        },
+        {
+          "label": "Relay",
+          "value": "40 A"
+        },
+        {
+          "label": "Sleeve Type",
+          "value": "Nylon Braided Sleeve"
+        },
+        {
+          "label": "Harness Length",
+          "value": "1.5 m"
+        },
+        {
+          "label": "Operating Temperature",
+          "value": "- 40 °C to 80 °C"
+        }
+      ],
+      "warranty": "18-month limited warranty",
+      "inStock": true,
+      "universal": true,
+      "fitment": {
+        "bikeText": "Universal",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2022-07-19T08:37:45-04:00"
+    },
+    {
+      "slug": "manual-idle-control-valve-for-hero-xpulse-200-2v-xpulse-200-4v-honda-cbr-250",
+      "handle": "manual-idle-control-valve-for-hero-xpulse-200-2v-xpulse-200-4v-honda-cbr-250",
+      "category": "idle-control-valve",
+      "categoryLabel": "Manual Idle Control Valve",
+      "family": "idle-control-valve",
+      "title": "Manual Idle Control Valve For Hero Xpulse 200 2v, Xpulse 200 4v, Honda CBR 250",
+      "cardTitle": "Manual Idle Control Valve For Hero Xpulse 200 2v, Xpulse 200 4v, Honda CBR 250",
+      "price": 3500,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "46329814515909",
+          "title": "Default Title",
+          "price": 3500,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [],
+      "images": [
+        "/assets/images/products/idle-control-valve/manual-idle-control-valve-for-hero-xpulse-200-2v-xpulse-200-4v-honda-cbr-250/01.png",
+        "/assets/images/products/idle-control-valve/manual-idle-control-valve-for-hero-xpulse-200-2v-xpulse-200-4v-honda-cbr-250/02.png",
+        "/assets/images/products/idle-control-valve/manual-idle-control-valve-for-hero-xpulse-200-2v-xpulse-200-4v-honda-cbr-250/03.png",
+        "/assets/images/products/idle-control-valve/manual-idle-control-valve-for-hero-xpulse-200-2v-xpulse-200-4v-honda-cbr-250/04.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The RDESSENTIALS Manual Idle Control Valve (MICV) by Race Dynamics is optimised for clean, compact packaging with a direct-body adjustment screw.\nFeatures:\nDirect Billet Adjuster: Features a precise, tool-free thumb screw integrated directly onto the valve body. Allows rapid, positive-locking mechanical idle adjustments right in the pit lane or paddock without needing a laptop or diagnostic tools.\nZero-Fluctuation Map Stability: Delivers a static, predictable cross-sectional airflow. Eliminates the erratic \"idle hunting\" caused by complex electronic PID loops struggling under race conditions, allowing your tuner to map razor-sharp fuel and ignition tables on your standalone ECU.\nReclaims High-Value ECU Outputs: Operates as a 100% mechanical bypass. Deleting a 4-wire electronic stepper valve instantly frees up to 4 auxiliary ECU outputs, allowing you to reallocate those channels to critical race features like quickshifters, launch control, or data logging etc.\nVibration-Proof Race Reliability: Precision-machined from aircraft-grade billet aluminium with no internal solenoids, motors, or wiring. Completely immune to extreme engine vibrations, high track temperatures, and electrical glitches, ensuring the bike never stalls due to an electronic valve failure.",
+      "subtitle": "The RDESSENTIALS Manual Idle Control Valve (MICV) by Race Dynamics.",
+      "intro": [
+        "The RDESSENTIALS Manual Idle Control Valve (MICV) by Race Dynamics is optimised for clean, compact packaging with a direct-body adjustment screw."
+      ],
+      "bullets": [
+        "Direct Billet Adjuster: Features a precise, tool-free thumb screw integrated directly onto the valve body. Allows rapid, positive-locking mechanical idle adjustments right in the pit lane or paddock without needing a laptop or diagnostic tools.",
+        "Zero-Fluctuation Map Stability: Delivers a static, predictable cross-sectional airflow. Eliminates the erratic \"idle hunting\" caused by complex electronic PID loops struggling under race conditions, allowing your tuner to map razor-sharp fuel and ignition tables on your standalone ECU.",
+        "Reclaims High-Value ECU Outputs: Operates as a 100% mechanical bypass. Deleting a 4-wire electronic stepper valve instantly frees up to 4 auxiliary ECU outputs, allowing you to reallocate those channels to critical race features like quickshifters, launch control, or data logging etc.",
+        "Vibration-Proof Race Reliability: Precision-machined from aircraft-grade billet aluminium with no internal solenoids, motors, or wiring. Completely immune to extreme engine vibrations, high track temperatures, and electrical glitches, ensuring the bike never stalls due to an electronic valve failure."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Hero Xpulse 200 2v, Xpulse 200 4v, Honda CBR 250",
+        "makes": [
+          {
+            "key": "hero",
+            "label": "Hero"
+          },
+          {
+            "key": "honda",
+            "label": "Honda"
+          }
+        ],
+        "years": null
+      },
+      "createdAt": "2026-06-08T07:49:55-04:00"
+    },
+    {
+      "slug": "bajaj-avenger-160-street-2021-2022-copy",
+      "handle": "bajaj-avenger-160-street-2021-2022-copy",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj Avenger 220 Cruise (2021)",
+      "cardTitle": "Bajaj Avenger 220 Cruise (2021)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45640976859333",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-avenger-160-street-2021-2022-copy/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj Avenger 220 Cruise (2021)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2021,
+          "max": 2021
+        }
+      },
+      "createdAt": "2026-01-16T06:51:54-05:00"
+    },
+    {
+      "slug": "bajaj-dominar-400-2017",
+      "handle": "bajaj-dominar-400-2017",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj Dominar 400 (2017-2018)",
+      "cardTitle": "Bajaj Dominar 400 (2017-2018)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45640986591429",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45640986656965",
+          "title": "FuelX Pro+",
+          "price": 13490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-dominar-400-2017/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj Dominar 400 (2017-2018)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2017,
+          "max": 2018
+        }
+      },
+      "createdAt": "2026-01-16T06:56:11-05:00"
+    },
+    {
+      "slug": "bajaj-dominar-400-ug-2019-2023",
+      "handle": "bajaj-dominar-400-ug-2019-2023",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj Pulsar 220F (2024)",
+      "cardTitle": "Bajaj Pulsar 220F (2024)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840487809221",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840487841989",
+          "title": "FuelX Pro",
+          "price": 9990,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "45840487874757",
+          "title": "FuelX Pro+",
+          "price": 13490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-dominar-400-ug-2019-2023/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj Pulsar 220F (2024)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2024,
+          "max": 2024
+        }
+      },
+      "createdAt": "2026-02-17T07:11:01-05:00"
+    },
+    {
+      "slug": "bajaj-ns-125-2023",
+      "handle": "bajaj-ns-125-2023",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj NS 125 (2023)",
+      "cardTitle": "Bajaj NS 125 (2023)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840503472325",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-ns-125-2023/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj NS 125 (2023)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2023,
+          "max": 2023
+        }
+      },
+      "createdAt": "2026-02-17T07:15:25-05:00"
+    },
+    {
+      "slug": "bajaj-ns-160-2021-2022",
+      "handle": "bajaj-ns-160-2021-2022",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj NS 160 (2021-2022)",
+      "cardTitle": "Bajaj NS 160 (2021-2022)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840504815813",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840504881349",
+          "title": "FuelX Pro+",
+          "price": 13490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-ns-160-2021-2022/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj NS 160 (2021-2022)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2021,
+          "max": 2022
+        }
+      },
+      "createdAt": "2026-02-17T07:19:05-05:00"
+    },
+    {
+      "slug": "bajaj-ns-200-2016-2023",
+      "handle": "bajaj-ns-200-2016-2023",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj NS 200 (2021-2023)",
+      "cardTitle": "Bajaj NS 200 (2021-2023)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840536240325",
+          "title": "FuelX Lite (2021-2023)",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840536273093",
+          "title": "FuelX Pro (2021-2023)",
+          "price": 9990,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "45840536305861",
+          "title": "FuelX Pro+ (2021-2023)",
+          "price": 13490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840553672901",
+          "title": "PowerTRONIC (2021-2023)",
+          "price": 21500,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-ns-200-2016-2023/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj NS 200 (2021-2023)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2021,
+          "max": 2023
+        }
+      },
+      "createdAt": "2026-02-17T07:30:12-05:00"
+    },
+    {
+      "slug": "bajaj-ns-200-2024",
+      "handle": "bajaj-ns-200-2024",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj RS (2022)",
+      "cardTitle": "Bajaj RS (2022)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840572219589",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840572252357",
+          "title": "FuelX Pro",
+          "price": 9990,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840572285125",
+          "title": "FuelX Pro+",
+          "price": 13490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840572317893",
+          "title": "PowerTRONIC",
+          "price": 21500,
+          "available": false,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-ns-200-2024/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state-of-the-art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj RS (2022)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2022,
+          "max": 2022
+        }
+      },
+      "createdAt": "2026-02-17T07:44:28-05:00"
+    },
+    {
+      "slug": "bajaj-pulsar-150-2021-2022",
+      "handle": "bajaj-pulsar-150-2021-2022",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj Pulsar 150 (2021-2022)",
+      "cardTitle": "Bajaj Pulsar 150 (2021-2022)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840696180933",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-pulsar-150-2021-2022/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj Pulsar 150 (2021-2022)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2021,
+          "max": 2022
+        }
+      },
+      "createdAt": "2026-02-17T08:16:04-05:00"
+    },
+    {
+      "slug": "bajaj-pulsar-2021",
+      "handle": "bajaj-pulsar-2021",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj Pulsar 220F (2021)",
+      "cardTitle": "Bajaj Pulsar 220F (2021)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840669638853",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840669671621",
+          "title": "FuelX Pro",
+          "price": 9990,
+          "available": false,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-pulsar-2021/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj Pulsar 220F (2021)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2021,
+          "max": 2021
+        }
+      },
+      "createdAt": "2026-02-17T08:08:21-05:00"
+    },
+    {
+      "slug": "bajaj-pulsar-n250-2023",
+      "handle": "bajaj-pulsar-n250-2023",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj Pulsar N250 (2023)",
+      "cardTitle": "Bajaj Pulsar N250 (2023)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45840689791173",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45840689823941",
+          "title": "FuelX Pro",
+          "price": 9990,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "45840689856709",
+          "title": "FuelX Pro+",
+          "price": 13490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/bajaj-pulsar-n250-2023/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj Pulsar N250 (2023)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2023,
+          "max": 2023
+        }
+      },
+      "createdAt": "2026-02-17T08:14:20-05:00"
+    },
+    {
+      "slug": "fuelx-autotune-aprilia-sr-125-2022",
+      "handle": "fuelx-autotune-aprilia-sr-125-2022",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "FuelX Autotune - Aprilia SR 160 (2022)",
+      "cardTitle": "FuelX Autotune - Aprilia SR 160 (2022)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45618088444101",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45618088476869",
+          "title": "FuelX Pro",
+          "price": 9990,
+          "available": false,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/fuelx-autotune-aprilia-sr-125-2022/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Aprilia SR 160 (2022)",
+        "makes": [
+          {
+            "key": "aprilia",
+            "label": "Aprilia"
+          }
+        ],
+        "years": {
+          "min": 2022,
+          "max": 2022
+        }
+      },
+      "createdAt": "2026-01-12T05:10:48-05:00"
+    },
+    {
+      "slug": "fuelx-autotune-aprilia-sr-125-2022-copy",
+      "handle": "fuelx-autotune-aprilia-sr-125-2022-copy",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "Bajaj Avenger 160 Street (2021-2022)",
+      "cardTitle": "Bajaj Avenger 160 Street (2021-2022)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45640975450309",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/fuelx-autotune-aprilia-sr-125-2022-copy/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Bajaj Avenger 160 Street (2021-2022)",
+        "makes": [
+          {
+            "key": "bajaj",
+            "label": "Bajaj"
+          }
+        ],
+        "years": {
+          "min": 2021,
+          "max": 2022
+        }
+      },
+      "createdAt": "2026-01-16T06:50:41-05:00"
+    },
+    {
+      "slug": "fuelx-autotune-aprilia-sr-160-2022-copy",
+      "handle": "fuelx-autotune-aprilia-sr-160-2022-copy",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "FuelX Autotune - Aprilia SXR (2021)",
+      "cardTitle": "FuelX Autotune - Aprilia SXR (2021)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45640959066309",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45640959099077",
+          "title": "FuelX Pro",
+          "price": 9990,
+          "available": false,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/fuelx-autotune-aprilia-sr-160-2022-copy/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Aprilia SXR 160 (2021)",
+        "makes": [
+          {
+            "key": "aprilia",
+            "label": "Aprilia"
+          }
+        ],
+        "years": {
+          "min": 2021,
+          "max": 2021
+        }
+      },
+      "createdAt": "2026-01-16T06:40:32-05:00"
+    },
+    {
+      "slug": "fuelx-autotune-aprilia-sr-160-2022-copy-1",
+      "handle": "fuelx-autotune-aprilia-sr-160-2022-copy-1",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "FuelX Autotune - Aprilia SR 125 (2022)",
+      "cardTitle": "FuelX Autotune - Aprilia SR 125 (2022)",
+      "price": 7490,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45640963260613",
+          "title": "FuelX Lite",
+          "price": 7490,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45640963293381",
+          "title": "FuelX Pro",
+          "price": 9990,
+          "available": false,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/fuelx-autotune-aprilia-sr-160-2022-copy-1/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Aprilia SR 125 (2022)",
+        "makes": [
+          {
+            "key": "aprilia",
+            "label": "Aprilia"
+          }
+        ],
+        "years": {
+          "min": 2022,
+          "max": 2022
+        }
+      },
+      "createdAt": "2026-01-16T06:42:39-05:00"
+    },
+    {
+      "slug": "fuelx-autotune-royal-enfield-classic-650-2025",
+      "handle": "fuelx-autotune-royal-enfield-classic-650-2025",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "FuelX Autotune - Royal Enfield Classic 650 (2025) (Four O2 Sensor)",
+      "cardTitle": "FuelX Autotune - Royal Enfield Classic 650 (2025) (Four O2 Sensor)",
+      "price": 7990,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45618090082501",
+          "title": "FuelX Lite",
+          "price": 7990,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45618090115269",
+          "title": "FuelX Pro",
+          "price": 11990,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "45618090148037",
+          "title": "FuelX Pro+",
+          "price": 13490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/fuelx-autotune-royal-enfield-classic-650-2025/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Royal Enfield Classic 650 (2025) (Four O2 Sensor)",
+        "makes": [
+          {
+            "key": "royal-enfield",
+            "label": "Royal Enfield"
+          }
+        ],
+        "years": {
+          "min": 2025,
+          "max": 2025
+        }
+      },
+      "createdAt": "2026-01-12T05:12:44-05:00"
+    },
+    {
+      "slug": "fuelx-aprilia-rs-457",
+      "handle": "fuelx-test",
+      "category": "fuelx-powertronic",
+      "categoryLabel": "FuelX & PowerTRONIC",
+      "family": "fuelx-powertronic",
+      "title": "FuelX Autotune - Aprilia RS 457 (2024)",
+      "cardTitle": "FuelX Autotune - Aprilia RS 457 (2024)",
+      "price": 7990,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45618079957189",
+          "title": "FuelX Lite",
+          "price": 7990,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45618079989957",
+          "title": "FuelX Pro",
+          "price": 10990,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "45618080022725",
+          "title": "FuelX Pro+",
+          "price": 14490,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Variant"
+      ],
+      "images": [
+        "/assets/images/products/fuelx-powertronic/fuelx-test/01.jpg"
+      ],
+      "hasAlpha": false,
+      "description": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones\nWHY FUELX –\n- 2x Acceleration\n- Eliminate/reduce jerkiness and stalling\n- Reduces downshifts\n- Increases torque\n- Better throttle response\n- Engine runs cooler\n- Enhanced engine life\nFEATURES –\n- Upto 25% More Horsepower and Torque*\n- Upto 2x Throttle Response and Acceleration\n- 10 Switchable Autotune Maps\n- Maps as per rider or bike requirement\n- Perfect addition to air filter and exhaust upgrades\n- Cool and happy running engine\n- Quick plug-and-play installation\n- Water and heat resistant\n- Shock proof\n- Works in any altitude levels\n- Improved throttle response\n- Quick and easy installation\n* Improvement in horsepower and torque results are from in house dyno tests, real world improvements are subject to change depending for various factors.",
+      "subtitle": "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones.",
+      "intro": [
+        "The all new FuelX Pro+ is designed not just to offer you the best refinement and riding experience, but also improves part-throttle horsepower and torque upto 25%. FuelX is a state of the art electronic plug-in fuel-injection optimizer for modern engines. It autotunes the engine to its best operational parameters, constantly monitoring, learning and adapting to the engine’s condition, wear and tear, riding style, add-ons (such as air filter and/or exhaust), as well as the environmental conditions such as temperature, humidity, altitude etc. It always ensures that the engine performs in the safest and most optimal zones."
+      ],
+      "bullets": [
+        "2x Acceleration.",
+        "Eliminate/reduce jerkiness and stalling.",
+        "Reduces downshifts.",
+        "Increases torque.",
+        "Better throttle response.",
+        "Engine runs cooler.",
+        "Enhanced engine life.",
+        "Upto 25% More Horsepower and Torque*."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "Aprilia RS 457 (2024)",
+        "makes": [
+          {
+            "key": "aprilia",
+            "label": "Aprilia"
+          }
+        ],
+        "years": {
+          "min": 2024,
+          "max": 2024
+        }
+      },
+      "createdAt": "2026-01-12T04:53:59-05:00"
+    },
+    {
+      "slug": "fuelx-t-shirt",
+      "handle": "fuelx-t-shirt",
+      "category": "merchandise",
+      "categoryLabel": "Merchandise",
+      "family": "rd-merch",
+      "title": "FuelX T-Shirt (Regular Fit)",
+      "cardTitle": "FuelX T-Shirt (Regular Fit)",
+      "price": 899,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "39843535093957",
+          "title": "Small",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "39843535159493",
+          "title": "Medium",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "39843535356101",
+          "title": "XX-Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Size"
+      ],
+      "images": [
+        "/assets/images/products/rd-merch/cutouts/fuelx-t-shirt.webp",
+        "/assets/images/products/rd-merch/fuelx-t-shirt/01.jpg",
+        "/assets/images/products/rd-merch/fuelx-t-shirt/02.jpg"
+      ],
+      "hasAlpha": true,
+      "description": "Embrace your passion for motorcycling with this premium regular fit black tee from Race Dynamics\n- Crafted from 100% cotton\n- Breathable and comfortable\n- Authentic style for enthusiasts\n- Fade-Resistant Color\n- Unisex\n- No exchange and no Refund on our merch.",
+      "subtitle": "Embrace your passion for motorcycling with this premium regular fit black tee from Race Dynamics.",
+      "intro": [
+        "Embrace your passion for motorcycling with this premium regular fit black tee from Race Dynamics."
+      ],
+      "bullets": [
+        "Crafted from 100% cotton.",
+        "Breathable and comfortable.",
+        "Authentic style for enthusiasts.",
+        "Fade-Resistant Color.",
+        "Unisex.",
+        "No exchange and no Refund on our merch."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2021-03-23T08:21:35-04:00"
+    },
+    {
+      "slug": "powertronic-t-shirt",
+      "handle": "powertronic-t-shirt",
+      "category": "merchandise",
+      "categoryLabel": "Merchandise",
+      "family": "rd-merch",
+      "title": "PowerTRONIC T-Shirt (Regular Fit)",
+      "cardTitle": "PowerTRONIC T-Shirt (Regular Fit)",
+      "price": 899,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "39843520839877",
+          "title": "Small",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Size"
+      ],
+      "images": [
+        "/assets/images/products/rd-merch/cutouts/powertronic-t-shirt.webp",
+        "/assets/images/products/rd-merch/powertronic-t-shirt/01.jpg",
+        "/assets/images/products/rd-merch/powertronic-t-shirt/02.jpg"
+      ],
+      "hasAlpha": true,
+      "description": "Embrace your passion for motorcycling with this premium regular fit black tee from Race Dynamics\n- Crafted from 100% cotton\n- Breathable and comfortable\n- Authentic style for enthusiasts\n- Fade-Resistant Color\n- Unisex\n- No exchange and no Refund on our merch.",
+      "subtitle": "Embrace your passion for motorcycling with this premium regular fit black tee from Race Dynamics.",
+      "intro": [
+        "Embrace your passion for motorcycling with this premium regular fit black tee from Race Dynamics."
+      ],
+      "bullets": [
+        "Crafted from 100% cotton.",
+        "Breathable and comfortable.",
+        "Authentic style for enthusiasts.",
+        "Fade-Resistant Color.",
+        "Unisex.",
+        "No exchange and no Refund on our merch."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2021-03-23T08:20:18-04:00"
+    },
+    {
+      "slug": "race-dynamics-balaclava-black",
+      "handle": "race-dynamics-balaclava-black",
+      "category": "merchandise",
+      "categoryLabel": "Merchandise",
+      "family": "rd-merch",
+      "title": "Race Dynamics Balaclava",
+      "cardTitle": "Race Dynamics Balaclava",
+      "price": 299,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "40353377878213",
+          "title": "Black",
+          "price": 299,
+          "available": true,
+          "sku": "RDESBLB"
+        },
+        {
+          "id": "40353377910981",
+          "title": "White",
+          "price": 299,
+          "available": true,
+          "sku": "RDESBLW"
+        },
+        {
+          "id": "40353377943749",
+          "title": "Light Grey",
+          "price": 299,
+          "available": true,
+          "sku": "RDESBLG"
+        },
+        {
+          "id": "40353377976517",
+          "title": "Dark Grey",
+          "price": 299,
+          "available": true,
+          "sku": "RDESBLDG"
+        }
+      ],
+      "optionNames": [
+        "Color"
+      ],
+      "images": [
+        "/assets/images/products/rd-merch/cutouts/balaclava.webp",
+        "/assets/images/products/rd-merch/race-dynamics-balaclava-black/01.png",
+        "/assets/images/products/rd-merch/race-dynamics-balaclava-black/02.jpg",
+        "/assets/images/products/rd-merch/race-dynamics-balaclava-black/03.jpg",
+        "/assets/images/products/rd-merch/race-dynamics-balaclava-black/04.jpg"
+      ],
+      "hasAlpha": true,
+      "description": "RD Essentials Athleisure Balaclava provides the best comfort to the rider with breathable fabric. Stretchable fabric allowing for ease of use and lycra material to give you the perfect fit.\nFLAT STITCH SEAM\nFOUR WAY STRETCH\nHELMET FRIENDLY\nQUICK DRY FABRIC\nALL SEASON PERFORMANCE\n- No exchange and no Refund on our merch.",
+      "subtitle": "RD Essentials Athleisure Balaclava provides the best comfort to the rider with breathable fabric. Stretchable fabric allowing for ease of use and lycra material to give you the perfect fit.",
+      "intro": [
+        "RD Essentials Athleisure Balaclava provides the best comfort to the rider with breathable fabric. Stretchable fabric allowing for ease of use and lycra material to give you the perfect fit."
+      ],
+      "bullets": [
+        "No exchange and no Refund on our merch."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2021-08-14T05:46:04-04:00"
+    },
+    {
+      "slug": "race-dynamics-snapback-cap",
+      "handle": "race-dynamics-snapback-cap",
+      "category": "merchandise",
+      "categoryLabel": "Merchandise",
+      "family": "rd-merch",
+      "title": "Race Dynamics Snapback Cap",
+      "cardTitle": "Race Dynamics Snapback Cap",
+      "price": 699,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "45513304309957",
+          "title": "Black",
+          "price": 699,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Color"
+      ],
+      "images": [
+        "/assets/images/products/rd-merch/cutouts/cap.webp",
+        "/assets/images/products/rd-merch/race-dynamics-snapback-cap/01.png"
+      ],
+      "hasAlpha": true,
+      "description": "Elevate your streetwear game with the Race Dynamics Snapback. Designed for those who lead the pack, this cap blends a classic aesthetic with a bold statement of strength and heritage\n- Premium Quality\n- Iconic Branding\n- The Perfect Fit\n- Breathable Design\n- Signature Style\n- No exchange and no Refund on our merch.",
+      "subtitle": "Elevate your streetwear game with the Race Dynamics Snapback. Designed for those who lead the pack, this cap blends a classic aesthetic with a bold statement of strength and heritage.",
+      "intro": [
+        "Elevate your streetwear game with the Race Dynamics Snapback. Designed for those who lead the pack, this cap blends a classic aesthetic with a bold statement of strength and heritage."
+      ],
+      "bullets": [
+        "Premium Quality.",
+        "Iconic Branding.",
+        "The Perfect Fit.",
+        "Breathable Design.",
+        "Signature Style.",
+        "No exchange and no Refund on our merch."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2025-12-19T07:07:53-05:00"
+    },
+    {
+      "slug": "race-dynamics-t-shirt-dark-grey",
+      "handle": "race-dynamics-t-shirt-dark-grey",
+      "category": "merchandise",
+      "categoryLabel": "Merchandise",
+      "family": "rd-merch",
+      "title": "Race Dynamics T-Shirt, Black (Oversized)",
+      "cardTitle": "Race Dynamics T-Shirt, Black (Oversized)",
+      "price": 899,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "39843521233093",
+          "title": "Small",
+          "price": 899,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "39843521298629",
+          "title": "Medium",
+          "price": 899,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "39843521364165",
+          "title": "Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "39843521429701",
+          "title": "X-Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "39843521495237",
+          "title": "XX-Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45513266364613",
+          "title": "XXX-Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Size"
+      ],
+      "images": [
+        "/assets/images/products/rd-merch/cutouts/tee-black.webp",
+        "/assets/images/products/rd-merch/race-dynamics-t-shirt-dark-grey/01.jpg",
+        "/assets/images/products/rd-merch/race-dynamics-t-shirt-dark-grey/02.jpg"
+      ],
+      "hasAlpha": true,
+      "description": "Embrace your passion for motorcycling with this premium oversized black tee from Race Dynamics\nNote - Shot in an oversized vibe. The real fit runs one size smaller\n- Crafted from 100% cotton\n- Breathable and comfortable\n- Authentic style for enthusiasts\n- Relaxed Oversized Fit\n- Fade-Resistant Color\n- Unisex\n- No exchange and no Refund on our merch.",
+      "subtitle": "Embrace your passion for motorcycling with this premium oversized black tee from Race Dynamics.",
+      "intro": [
+        "Embrace your passion for motorcycling with this premium oversized black tee from Race Dynamics.",
+        "Note - Shot in an oversized vibe. The real fit runs one size smaller."
+      ],
+      "bullets": [
+        "Crafted from 100% cotton.",
+        "Breathable and comfortable.",
+        "Authentic style for enthusiasts.",
+        "Relaxed Oversized Fit.",
+        "Fade-Resistant Color.",
+        "Unisex.",
+        "No exchange and no Refund on our merch."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2021-03-23T08:23:37-04:00"
+    },
+    {
+      "slug": "race-dynamics-t-shirt-light-grey",
+      "handle": "race-dynamics-t-shirt-light-grey",
+      "category": "merchandise",
+      "categoryLabel": "Merchandise",
+      "family": "rd-merch",
+      "title": "Race Dynamics T-Shirt, Smoke Grey (Oversized)",
+      "cardTitle": "Race Dynamics T-Shirt, Smoke Grey (Oversized)",
+      "price": 899,
+      "compareAt": null,
+      "currency": "INR",
+      "variants": [
+        {
+          "id": "39843522281669",
+          "title": "Small",
+          "price": 899,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "39843522347205",
+          "title": "Medium",
+          "price": 899,
+          "available": false,
+          "sku": ""
+        },
+        {
+          "id": "39843522412741",
+          "title": "Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "39843522478277",
+          "title": "X-Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "39843522543813",
+          "title": "XX-Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        },
+        {
+          "id": "45513268854981",
+          "title": "XXX-Large",
+          "price": 899,
+          "available": true,
+          "sku": ""
+        }
+      ],
+      "optionNames": [
+        "Size"
+      ],
+      "images": [
+        "/assets/images/products/rd-merch/cutouts/tee-grey.webp",
+        "/assets/images/products/rd-merch/race-dynamics-t-shirt-light-grey/01.jpg",
+        "/assets/images/products/rd-merch/race-dynamics-t-shirt-light-grey/02.jpg"
+      ],
+      "hasAlpha": true,
+      "description": "Embrace your passion for motorcycling with this premium oversized black tee from Race Dynamics\nNote - Shot in an oversized vibe. The real fit runs one size smaller\n- Crafted from 100% cotton\n- Breathable and comfortable\n- Authentic style for enthusiasts\n- Relaxed Oversized Fit\n- Fade-Resistant Color\n- Unisex\n- No exchange and no Refund on our merch.",
+      "subtitle": "Embrace your passion for motorcycling with this premium oversized black tee from Race Dynamics.",
+      "intro": [
+        "Embrace your passion for motorcycling with this premium oversized black tee from Race Dynamics.",
+        "Note - Shot in an oversized vibe. The real fit runs one size smaller."
+      ],
+      "bullets": [
+        "Crafted from 100% cotton.",
+        "Breathable and comfortable.",
+        "Authentic style for enthusiasts.",
+        "Relaxed Oversized Fit.",
+        "Fade-Resistant Color.",
+        "Unisex.",
+        "No exchange and no Refund on our merch."
+      ],
+      "specs": [],
+      "warranty": null,
+      "inStock": true,
+      "universal": false,
+      "fitment": {
+        "bikeText": "",
+        "makes": [],
+        "years": null
+      },
+      "createdAt": "2021-03-23T08:22:43-04:00"
+    }
+  ]
+}

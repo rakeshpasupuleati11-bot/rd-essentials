@@ -1,0 +1,142 @@
+/* RD Essentials design tokens — single source of truth.
+   Approved palette: brand red #E3222D, warm white #F5F1EC, charcoal #171717. No gold. */
+
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("/assets/fonts/BigShoulders-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("/assets/fonts/BigShoulders-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/assets/fonts/BebasNeue-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand */
+  --red: #e3222d;
+  --red-dark: #b81a23;
+  --red-deep: #8a1118;
+  --red-soft: rgba(227, 34, 45, 0.08);
+  --red-line: rgba(227, 34, 45, 0.28);
+  --ink: #0b0b0c;
+  --charcoal: #171717;
+  --charcoal-2: #1f1f21;
+  --charcoal-3: #2a2a2d;
+  --cream: #f5f1ec;
+  --cream-2: #ede7e0;
+  --paper: #ffffff;
+  --line: #ded6cc;
+  --line-soft: #ebe5dd;
+  --muted: #5d5852;
+  --muted-2: #8a837b;
+  --dark-line: rgba(255, 255, 255, 0.12);
+  --dark-line-2: rgba(255, 255, 255, 0.22);
+  --dark-text: #f5f1ec;
+  --dark-muted: rgba(245, 241, 236, 0.68);
+  --green: #1d8a4e;
+  --green-soft: #e7f5ec;
+  --amber: #9a5b00;
+  --amber-soft: #fdf1dc;
+  --error: #c81e28;
+  --focus: #1a5fb4;
+
+  /* Back-compat aliases used in docs */
+  --color-brand-red: var(--red);
+  --color-warm-white: var(--cream);
+  --color-charcoal: var(--charcoal);
+
+  /* Type — approved local font assets (Big Shoulders, Bebas Neue) + commercial UI sans */
+  --font-display: "Big Shoulders", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "Bebas Neue", "Big Shoulders", "Arial Narrow", Impact, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Typography roles — keep roles consistent across every page */
+  --font-heading: var(--font-display);
+  --font-product: var(--font-body);
+  --font-nav: var(--font-body);
+  --font-button: var(--font-body);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  /* Automotive headings: Big Shoulders Bold, uppercase, upright (hero/wordmark are the approved italic exceptions) */
+  --heading-weight: var(--weight-bold);
+  --heading-line-height: 1.02;
+  --heading-tracking: 0.01em;
+  --heading-transform: uppercase;
+  --heading-style: normal;
+
+  /* Commercial / functional UI text: readable system sans */
+  --ui-weight: var(--weight-regular);
+  --ui-weight-bold: var(--weight-bold);
+  --ui-line-height: 1.6;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.0625rem;
+  --fs-h1: clamp(2.6rem, 5.2vw, 4.6rem);
+  --fs-hero: clamp(2.9rem, 6.6vw, 6.2rem);
+  --fs-h2: clamp(2.1rem, 4.2vw, 3.75rem);
+  --fs-h3: clamp(1.35rem, 1.9vw, 1.75rem);
+  --fs-h4: 1.125rem;
+  --display-tracking: 0.01em;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 6rem;
+  --section-y: clamp(3.25rem, 6.5vw, 6rem);
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --container: 1320px;
+  --container-narrow: 960px;
+
+  /* Radii & shadows */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-pill: 999px;
+  /* Semantic radii — consistent corners across the refined UI */
+  --r-card: 12px;
+  --r-control: 8px;
+  --r-panel: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 12, 10, 0.06), 0 4px 14px rgba(15, 12, 10, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 12, 10, 0.1);
+  --shadow-red: 0 10px 26px rgba(227, 34, 45, 0.28);
+
+  /* Header / layers */
+  --header-h: 74px;
+  --z-header: 60;
+  --z-drawer: 70;
+  --z-modal: 90;
+  --z-toast: 100;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Breakpoints (min-width): sm 480, md 768, lg 1024, xl 1280, 2xl 1440 */
