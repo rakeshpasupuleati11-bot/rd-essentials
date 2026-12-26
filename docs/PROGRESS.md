@@ -511,3 +511,11 @@ Verification:
 - Zero overflow at 320/360/375/390/430/768/1024/1366/1440 across key routes.
 - Screenshots inspected: merchandise 390, product 390 buy controls, home 390/320, announcement one-line at 320/390.
 
+
+## 2026-12-26 - Browser inspection correction pass (390 + 1440)
+Done:
+- Inspected all 32 routes at 390px and 1440px via rendered screenshots; fixed category hero white-on-ivory titles, removed remaining diagonal stripes on category/home sections, restored balanced single-product desktop card layout.
+- Reverted category pills to single-row horizontal scroll on mobile; bumped tiny card/banner/chip text; converted product trust strip to readable support rows; styled file input and 44px filter chips.
+Verification:
+- npm run build passed; python tests/smoke.py passed; zero overflow at 320-1440; 320px product banner copy fits inside compact banner.
+
