@@ -30,9 +30,11 @@ export function pageHero({ label = '', title, text = '', crumbs = null, children
 
 // Grid of product cards (2 cols on phones, 3-4 on larger screens).
 export function productGrid(products, { badgeFor = null } = {}) {
+  const count = products.length;
+  const countClass = count === 1 ? ' product-grid--single' : count % 2 === 1 ? ' product-grid--odd' : '';
   return el(
     'div',
-    { class: 'product-grid' },
+    { class: `product-grid${countClass}` },
     products.map((p) => productCard(p, { badge: badgeFor ? badgeFor(p) : null })),
   );
 }

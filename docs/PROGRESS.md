@@ -468,3 +468,19 @@ Verification:
 - npm run build passed; python tests/smoke.py passed (31 routes).
 - Local Pages-base build + live https://rakeshpasupuleati11-bot.github.io/rd-essentials/ checked: home, /shop navigation, deep product route, assets load.
 
+
+## 2026-12-26 - Mobile-first structural refinement
+Done:
+- Shared mobile grid/tokens (16px margins, 24px section rhythm, 12px card gaps, 44-48px controls, 12px cards) in src/styles/refine.css; removed invasive decorations/watermarks/eyebrow lines on mobile, added tap-highlight handling.
+- Homepage: stacked hero CTAs, clean light Bike Finder with compact 2-col model/year, scrollable brand chips, conditional imagery, tab-free 2x3 category grid with thumbnails, compact configurator step indicator + single CTA, swipeable Rider Journal, Trust & Support before footer.
+- Shop/cards: uniform 1:1 media, single/odd product grids fill the row; shared productGrid count classes in src/pages/shared.js.
+- Product: compact banner/gallery, duplicate inline Add to Cart hidden on mobile (sticky bar owns it), safe-area sticky bars, compact expandable specs/FAQ/reviews.
+- Configurator: compact step indicator, oversized picker image removed on mobile, inline Add Build hidden (sticky bar owns it).
+- Cart/checkout/wishlist/support/menu/footer: standardized accordions, 44px links, inline newsletter field, removed duplicate cart CTA.
+Verification:
+- npm run build passed; python tests/smoke.py passed (31 routes).
+- Overflow 0 at 320/360/390/414/430 and 768/1024/1280/1440/1920 across home, shop, product, find-my-bike, configurator, cart, wishlist, checkout, support, blog, merchandise.
+- Homepage 390px scroll height: 4282px before -> 3591px after (-691px, ~16.1%).
+Pending:
+- Real Android Chrome / iPhone Safari device testing not available in this environment (Playwright Chromium only).
+

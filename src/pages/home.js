@@ -51,6 +51,7 @@ function findBikeSection() {
   const picker = createBikePicker({
     initial: { make: saved.make || 'bmw', model: saved.model || '', year: saved.year || 'any' },
     defaultLabel: 'BMW R 1250 GS',
+    counts: true,
     onSubmit(sel) {
       setBikeSelection(sel);
       const params = new URLSearchParams({ make: sel.make, model: sel.model, year: sel.year });
@@ -142,6 +143,7 @@ function categorySection() {
       dataset: { index: String(i), slug: item.slug },
     }, [
       el('span', { class: 'cat-showcase__tab-index', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
+      el('span', { class: 'cat-showcase__tab-thumb', 'aria-hidden': 'true' }, el('img', { src: item.src, alt: '', width: '120', height: '90', loading: 'lazy', decoding: 'async', draggable: 'false' })),
       el('span', { class: 'cat-showcase__tab-copy' }, [
         el('span', { class: 'cat-showcase__tab-name' }, item.label),
         el('span', { class: 'cat-showcase__tab-tag' }, item.tagline),
