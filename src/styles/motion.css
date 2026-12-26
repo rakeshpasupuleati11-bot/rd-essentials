@@ -1,0 +1,329 @@
+/* ============================================================================
+   RD Essentials motion system + shared micro-interactions.
+   Uses tokens from tokens.css. Opacity/transform based; reduced-motion safe.
+   Content is never hidden unless JS has explicitly armed it (html.rd-motion).
+   ============================================================================ */
+
+/* Shared interaction feedback */
+.btn,
+.icon-btn,
+.icon-pill,
+.make-chip,
+.brand-tile,
+.variant-pill,
+.chip--filter,
+.search-chip,
+.footer-mnav__btn,
+.cat-showcase__tab,
+.product-card,
+.blog-card,
+.support-card,
+.support-strip__item {
+  transition:
+    background-color var(--motion-base) var(--ease-out),
+    color var(--motion-base) var(--ease-out),
+    border-color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
+}
+.btn:active:not(:disabled),
+.icon-btn:active,
+.icon-pill:active,
+.make-chip:active,
+.brand-tile:active,
+.footer-mnav__btn:active {
+  transform: scale(0.97);
+}
+.btn .icon,
+.btn svg {
+  transition: transform var(--motion-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover svg,
+  .btn--outline:hover svg,
+  .product-card:hover .product-card__media .product-img {
+    transform: translateX(2px);
+  }
+  .product-card:hover .product-card__media .product-img {
+    transform: scale(1.035);
+  }
+}
+
+/* Inputs + accordions + tabs */
+.field input,
+.field select,
+.field textarea,
+input,
+select,
+textarea {
+  transition: border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out), background-color var(--motion-base) var(--ease-out);
+}
+.accordion__item {
+  transition: border-color var(--motion-base) var(--ease-out), background-color var(--motion-base) var(--ease-out);
+}
+.product-banner,
+.product-hero__main-img,
+.product-thumb img,
+.cat-showcase__tab-thumb img,
+.quick-view__media .product-img,
+.blog-card__media img {
+  transition: opacity var(--motion-medium) var(--ease-out), transform var(--motion-medium) var(--ease-out);
+}
+.product-hero__main-img {
+  will-change: auto;
+}
+
+/* Modal + quick view */
+.modal-overlay {
+  transition: opacity var(--motion-medium) var(--ease-out);
+}
+.modal__panel {
+  transition: transform var(--motion-medium) var(--ease-out), opacity var(--motion-medium) var(--ease-out);
+}
+.modal__close {
+  transition: background-color var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.modal__close:active {
+  transform: scale(0.94);
+}
+.quick-view__info {
+  gap: 0.5rem;
+}
+.quick-view__benefits {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--charcoal);
+}
+.quick-view__benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.quick-view__benefits .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--red);
+}
+.quick-view__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.quick-view [class*="demo-note"],
+.quick-view .demo-note {
+  margin-top: 2px;
+}
+
+/* Toasts */
+.toast {
+  animation: rdToastIn var(--motion-medium) var(--ease-out) both;
+}
+
+/* Footer boxes + panels */
+.footer-mnav__btn {
+  transition: background-color var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.footer-mnav__panel:not([hidden]) {
+  animation: rdFadeUp var(--motion-medium) var(--ease-out) both;
+}
+.footer-socials a {
+  transition: background-color var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.footer-socials a:active {
+  transform: scale(0.94);
+}
+
+/* Product/brand/gallery feedback */
+.make-chip.is-active,
+.variant-pill.is-active,
+.chip--filter.is-active {
+  transition: background-color var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.make-chip.is-active:active {
+  transform: scale(0.97);
+}
+.bike-picker__hint,
+.fmb-count,
+.shop-toolbar__count {
+  transition: color var(--motion-base) var(--ease-out), opacity var(--motion-base) var(--ease-out);
+}
+.brand-panel:not([hidden]),
+.bike-combo__panel:not([hidden]) {
+  transform-origin: top center;
+}
+.product-card.is-added,
+.icon-pill.is-added {
+  animation: rdSuccessPop 320ms var(--ease-spring);
+}
+.cart-view .summary-card__total dd,
+.cart-view .qty__value,
+.build-summary__total-value {
+  transition: color var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+
+/* Page content reveals (armed only by JS via html.rd-motion) */
+html.rd-motion .rd-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity var(--motion-slow) var(--ease-out),
+    transform var(--motion-slow) var(--ease-out);
+  transition-delay: var(--rd-delay, 0ms);
+}
+html.rd-motion .rd-reveal.is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered entrance for rendered product cards (visible batch only) */
+@media (prefers-reduced-motion: no-preference) {
+  .product-grid > .product-card,
+  .fmb-grid .product-card,
+  .wishlist-page .product-card {
+    animation: rdCardIn var(--motion-slow) var(--ease-out) both;
+  }
+  .product-grid > .product-card:nth-child(2),
+  .fmb-grid .product-card:nth-child(2) { animation-delay: 45ms; }
+  .product-grid > .product-card:nth-child(3),
+  .fmb-grid .product-card:nth-child(3) { animation-delay: 90ms; }
+  .product-grid > .product-card:nth-child(4),
+  .fmb-grid .product-card:nth-child(4) { animation-delay: 135ms; }
+  .product-grid > .product-card:nth-child(5),
+  .fmb-grid .product-card:nth-child(5) { animation-delay: 180ms; }
+  .product-grid > .product-card:nth-child(6),
+  .fmb-grid .product-card:nth-child(6) { animation-delay: 225ms; }
+  .product-grid > .product-card:nth-child(n + 7),
+  .fmb-grid .product-card:nth-child(n + 7) { animation-delay: 260ms; }
+  .cat-showcase.reveal-armed.is-revealed .cat-showcase__tab {
+    animation-duration: 380ms;
+  }
+}
+
+@keyframes rdCardIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rdToastIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rdSuccessPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Merchandise label fit at 431px-wide phones */
+@media (max-width: 430px) {
+  .cat-showcase__tab {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+  .cat-showcase__tab-thumb {
+    width: 48px;
+    height: 48px;
+  }
+  .cat-showcase__tab-name,
+  .cat-showcase__tab.is-active .cat-showcase__tab-name {
+    font-size: 0.86rem;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    hyphens: none;
+  }
+}
+
+/* Quick view mobile composition + sticky actions */
+@media (max-width: 767px) {
+  .modal-overlay {
+    padding: 10px;
+    align-items: end;
+  }
+  .modal__panel--lg {
+    max-height: calc(100dvh - 20px);
+    border-radius: var(--r-panel);
+  }
+  .modal__head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 12px 14px 8px;
+    background: #fff;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .modal__panel--lg .modal__title {
+    font-size: 1.15rem;
+  }
+  .modal__close {
+    width: 44px;
+    height: 44px;
+  }
+  .modal__body {
+    padding: 10px 14px 0;
+  }
+  .quick-view {
+    gap: 12px;
+  }
+  .quick-view__media {
+    aspect-ratio: 16 / 10;
+    max-height: 190px;
+  }
+  .quick-view__title {
+    font-size: 1.35rem;
+    line-height: 1.08;
+  }
+  .quick-view__benefits {
+    font-size: 0.82rem;
+    gap: 4px;
+  }
+  .quick-view__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 4px -14px 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1px solid var(--line-soft);
+  }
+  .quick-view__actions .btn {
+    width: 100%;
+    min-height: 46px;
+    flex: none;
+  }
+  .quick-view > .quick-view__info > [class*="demo-note"],
+  .quick-view .demo-note {
+    padding-bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rd-motion .rd-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .product-grid > .product-card,
+  .fmb-grid .product-card,
+  .wishlist-page .product-card,
+  .toast,
+  .cat-showcase.reveal-armed.is-revealed .cat-showcase__tab,
+  .footer-mnav__panel:not([hidden]) {
+    animation: none !important;
+  }
+  .btn,
+  .icon-btn,
+  .icon-pill,
+  .product-card img,
+  .modal__panel {
+    transition: none !important;
+  }
+}

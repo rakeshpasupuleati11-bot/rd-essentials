@@ -155,6 +155,11 @@ export function quickViewModal(product) {
     toast(`${shortTitle(product)} added to cart`);
     closeModal();
   });
+  const clean = (s) => String(s || '').replace(/^[-•*]\s*/, '').replace(/\s+/g, ' ').trim();
+  const benefits = (product.bullets || []).map(clean).filter(Boolean).slice(0, 3);
+  const rawDesc = clean(product.description || (product.intro && product.intro[0]) || '');
+  const firstSentence = rawDesc.split(/(?<=[.!?])\s/)[0] || rawDesc;
+  const shortDesc = firstSentence.length > 150 ? `${firstSentence.slice(0, 147).trimEnd()}…` : firstSentence;
   const content = el('div', { class: 'quick-view' }, [
     el('div', { class: `quick-view__media${product.hasAlpha ? ' is-alpha' : ' is-photo'}` }, productImage(product, { eager: true, alt: product.title })),
     el('div', { class: 'quick-view__info' }, [
@@ -164,9 +169,11 @@ export function quickViewModal(product) {
         el('span', { class: 'price price--lg' }, formatPrice(firstVariant.price ?? product.price)),
         product.variants.length > 1 ? el('span', { class: 'product-card__from' }, `${product.variants.length} options`) : null,
       ]),
-      stats.count ? el('p', { class: 'quick-view__rating' }, [starRating(stats.average, { size: 14 }), el('span', {}, `${stats.average.toFixed(1)} · ${stats.count} demo review${stats.count === 1 ? '' : 's'}`)]) : null,
+      stats.count ? el('p', { class: 'quick-view__rating' }, [starRating(stats.average, { size: 14 }), el('span', {}, `${stats.average.toFixed(1)} A� ${stats.count} demo review${stats.count === 1 ? '' : 's'}`)]) : null,
       fit ? el('p', { class: 'quick-view__fit' }, [icon('bike', { size: 15 }), el('span', {}, fit)]) : null,
-      el('p', { class: 'quick-view__desc' }, product.description || (product.intro && product.intro[0]) || ''),
+      benefits.length
+        ? el('ul', { class: 'quick-view__benefits' }, benefits.map((b) => el('li', {}, [icon('check', { size: 14 }), el('span', {}, b)])))
+        : (shortDesc ? el('p', { class: 'quick-view__desc' }, shortDesc) : null),
       el('div', { class: 'quick-view__stock' }, el('span', { class: `chip ${product.inStock ? 'chip--green' : 'chip--red'}` }, product.inStock ? 'In Stock' : 'Out of Stock')),
       el('div', { class: 'quick-view__actions' }, [
         addBtn,
@@ -176,7 +183,7 @@ export function quickViewModal(product) {
     ]),
   ]);
   content.querySelector('.quick-view__more').addEventListener('click', () => closeModal());
-  return openModal({ title: product.title, content, size: 'lg' });
+  return openModal({ title: 'Quick View', content, size: 'lg' });
 }
 
 /* ---------- Breadcrumbs ---------- */

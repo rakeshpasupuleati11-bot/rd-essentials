@@ -599,7 +599,9 @@ def run(base_url: str, headed: bool) -> int:
         page.locator('.product-card button[aria-label^="Quick view"]').first.click()
         page.locator(".quick-view").wait_for(state="visible")
         expect(page.locator(".quick-view__title").count() == 1, "Quick view: title missing")
-        expect(len(page.locator(".quick-view__desc").inner_text().strip()) > 10, "Quick view: description missing")
+        expect(page.locator(".modal__title").inner_text().strip() == "Quick View", "Quick view: duplicate product title in modal header")
+        detail = page.locator(".quick-view__benefits, .quick-view__desc").first
+        expect(detail.is_visible() and len(detail.inner_text().strip()) > 10, "Quick view: benefits/description missing")
         page.locator(".quick-view__add").click()
         page.wait_for_timeout(350)
         expect(page.locator(".quick-view").count() == 0, "Quick view: modal did not close after add")

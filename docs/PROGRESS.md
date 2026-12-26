@@ -530,3 +530,13 @@ Verification:
 - Subpath build simulated under /rd-essentials/: Find My Bike URL keeps /rd-essentials/ prefix, Guerrilla 450 = 5 matches, home hint = 5, Explore Category href prefixed, shop filter/sort URLs prefixed, product navigation prefixed, zero page errors.
 - Zero overflow at 320-1440.
 
+
+## 2026-12-26 - Motion system + quick view + merchandise label polish
+Done:
+- Added centralized motion tokens (tokens.css) and motion.css imported last: shared button/card/chip/footer/toast/accordion micro-interactions, IntersectionObserver reveals (JS-armed, reduced-motion safe), staggered product-card entrances, mobile quick-view sticky actions, 430px merchandise tab label width fix.
+- Quick View: modal header now generic 'Quick View' (no duplicate product title), concise top-3 factual product bullets instead of long description, mobile sticky Add to Cart / View Full Details, 44px close, 16:10 media.
+- motion.js extended to all pages with lightweight IO reveals + 1.8s safety fallback; GSAP hero/journal remains homepage-only.
+Verification:
+- npm run build passed; python tests/smoke.py passed (31 routes + journey + quick view assertions).
+- Zero overflow 320-1440; reduced motion hides nothing and disables animations; normal scroll reveals pending 0.
+

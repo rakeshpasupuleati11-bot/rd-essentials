@@ -1,6 +1,7 @@
-// Section-specific motion layer. GSAP is lazy-loaded for showcase animations only;
-// standard interactions use CSS transitions. Essential content is never hidden by default
-// and all animations are skipped under prefers-reduced-motion.
+// Section-specific motion layer. GSAP is lazy-loaded for homepage hero/showcase only;
+// general reveals use lightweight IntersectionObserver + CSS (motion.css).
+// Essential content is never hidden unless JS arms it, and all motion is skipped
+// under prefers-reduced-motion.
 let cleanups = [];
 let motionSeq = 0;
 let gsapPromise = null;
@@ -35,20 +36,56 @@ export function disposeMotion() {
 
 export function refreshMotion() {}
 
+function initReveals(root, addCleanup) {
+  if (!('IntersectionObserver' in window)) return;
+  const nodes = Array.from(root.querySelectorAll('[data-reveal], [data-reveal-group] > *')).filter((el) => {
+    if (el.closest('.home-hero--static, .home-blog, .cat-showcase')) return false;
+    if (el.classList.contains('rd-reveal')) return false;
+    return true;
+  }).slice(0, 80);
+  if (!nodes.length) return;
+  document.documentElement.classList.add('rd-motion');
+  nodes.forEach((el) => {
+    el.classList.add('rd-reveal');
+    const group = el.parentElement && el.parentElement.hasAttribute('data-reveal-group') ? el.parentElement : null;
+    if (group) {
+      const idx = Array.from(group.children).indexOf(el);
+      el.style.setProperty('--rd-delay', `${Math.min(idx, 6) * 55}ms`);
+    }
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-inview');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+  nodes.forEach((el) => io.observe(el));
+  // Safety net: never leave content hidden if intersection callbacks do not fire.
+  const safety = window.setTimeout(() => {
+    nodes.forEach((el) => el.classList.add('is-inview'));
+  }, 1800);
+  addCleanup(() => {
+    io.disconnect();
+    window.clearTimeout(safety);
+    nodes.forEach((el) => el.classList.remove('rd-reveal', 'is-inview'));
+  });
+}
+
 function initHero(root, gsap) {
   const hero = root.querySelector('.home-hero--static');
   if (!hero) return;
   const bg = hero.querySelector('.home-hero__bg');
   const copy = Array.from(hero.querySelectorAll('.home-hero__copy > *'));
   if (bg) {
-    gsap.fromTo(bg, { scale: 1.035, opacity: 0.94 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform,opacity' });
+    gsap.fromTo(bg, { scale: 1.035, opacity: 0.94 }, { scale: 1, opacity: 1, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity' });
   }
   if (copy.length) {
-    gsap.fromTo(copy, { y: 12, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out', delay: 0.02, clearProps: 'transform,opacity' });
+    gsap.fromTo(copy, { y: 12, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.07, ease: 'power3.out', delay: 0.02, clearProps: 'transform,opacity' });
   }
 }
 
-function initJournalReveal(root, gsap, addCleanup, ctx) {
+function initJournalReveal(root, gsap) {
   if (!('IntersectionObserver' in window)) return;
   const grids = Array.from(root.querySelectorAll('.blog-grid'));
   if (!grids.length) return;
@@ -60,34 +97,28 @@ function initJournalReveal(root, gsap, addCleanup, ctx) {
         if (!entry.isIntersecting) return;
         io.disconnect();
         if (!grid.isConnected) return;
-        ctx.add(() => {
-          gsap.fromTo(media, { opacity: 0.9, y: 6 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' });
-        });
+        gsap.fromTo(media, { opacity: 0.9, y: 6 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' });
       });
     }, { threshold: 0.1 });
     io.observe(grid);
     return io;
   }).filter(Boolean);
-  addCleanup(() => observers.forEach((io) => io.disconnect()));
+  cleanups.push(() => observers.forEach((io) => io.disconnect()));
 }
 
 export async function initMotion(root) {
   disposeMotion();
   if (!root || prefersReducedMotion()) return;
+  const seq = motionSeq;
+  initReveals(root, (fn) => cleanups.push(fn));
   const hasShowcase = Boolean(root.querySelector('.home-hero--static, .blog-grid'));
   if (!hasShowcase) return;
-  const seq = motionSeq;
   const gsap = await loadGsap();
   if (seq !== motionSeq || !root.isConnected || !gsap) return;
-
   const ctx = gsap.context(() => {}, root);
-  addCleanup(() => ctx.revert());
+  cleanups.push(() => ctx.revert());
   ctx.add(() => {
     initHero(root, gsap);
-    initJournalReveal(root, gsap, addCleanup, ctx);
+    initJournalReveal(root, gsap);
   });
-}
-
-function addCleanup(fn) {
-  cleanups.push(fn);
 }
