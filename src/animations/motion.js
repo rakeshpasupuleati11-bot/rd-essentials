@@ -228,6 +228,22 @@ function initCinematic(root, addCleanup) {
     armOne('.faq-search, .support-search', 'up', 0);
     armAll('.accordion__item', 'up', { stagger: 30, max: 6 });
 
+    // Extra page-level choreography
+    armAll('.site-footer .footer-socials a', 'up', { stagger: 50, max: 4 });
+    armAll('.site-footer .footer-mnav__btn', 'up', { stagger: 60, max: 3 });
+    armAll('.search-cat', 'up', { stagger: 55, max: 6 });
+    armAll('.product-thumb', 'scale', { stagger: 35, max: 4 });
+    armAll('.product-hero__variants .variant-pill', 'up', { stagger: 35, max: 4 });
+    armAll('.product-tabs__list .tab', 'up', { stagger: 40, max: 6 });
+    armAll('.checkout-form__step', 'scale', { stagger: 80, max: 3 });
+    armAll('.account-stat', 'up', { stagger: 50, max: 4 });
+    armAll('.contact-info__list li', 'left', { stagger: 50, max: 5 });
+    armAll('.install-detail', 'up', { stagger: 60, max: 4 });
+    armAll('.policy-links a', 'left', { stagger: 40, max: 6 });
+    armAll('.faq-group', 'up', { stagger: 70, max: 4 });
+    armAll('.contact-form .field, .install-form .field, .warranty-form .field, .auth-form .field, .checkout-form .field', 'up', { stagger: 35, max: 8 });
+    armAll('.fmb-banner__actions .btn', 'up', { stagger: 60, max: 3 });
+
     // Empty states everywhere
     armAll('.empty-state', 'scale', { stagger: 0, max: 1 });
     armAll('.fmb-prompt', 'up', { stagger: 0, max: 1 });
@@ -346,12 +362,16 @@ function initHero(root, gsap) {
   const hero = root.querySelector('.home-hero--static');
   if (!hero) return;
   const bg = hero.querySelector('.home-hero__bg');
-  const copy = Array.from(hero.querySelectorAll('.home-hero__copy > *')).filter((el) => !el.matches('.hero__title'));
+  const copy = Array.from(hero.querySelectorAll('.home-hero__copy > *')).filter((el) => !el.matches('.hero__title, .hero__actions'));
+  const actions = Array.from(hero.querySelectorAll('.hero__actions .btn'));
   if (bg) {
     gsap.fromTo(bg, { scale: 1.06, opacity: 0.92 }, { scale: 1, opacity: 1, duration: 1.1, ease: 'power3.out', clearProps: 'transform,opacity' });
   }
   if (copy.length) {
     gsap.fromTo(copy, { y: 16, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.09, ease: 'power3.out', delay: 0.12, clearProps: 'transform,opacity' });
+  }
+  if (actions.length) {
+    gsap.fromTo(actions, { y: 14, opacity: 0.8 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.1, ease: 'power3.out', delay: 0.34, clearProps: 'transform,opacity' });
   }
 }
 

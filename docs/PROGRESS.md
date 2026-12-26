@@ -569,3 +569,10 @@ Done:
 Verification:
 - npm run build passed; python tests/smoke.py passed; verified hidden pre-scroll -> visible post-scroll on 390 & 1280; dynamic filter cards armed; product gallery/info reveal; reduced motion has 0 rd-anim/rd-word and opacity 1; zero overflow.
 
+
+## 2026-12-26 - Extra cinematic motion pass
+Done:
+- Added staggered hero CTA reveal, product card media mask reveal, product gallery swap animation, zoom modal entrance, checkout step/account/contact/install/policy/FAQ/form-field/footer-social/footer-box/search-category reveals, variant/thumb/tab reveals, purchase-area reveals, nav underline and search-result hover micro-interactions.
+Verification:
+- npm run build passed; python tests/smoke.py passed; verified rdMediaReveal on shop cards, rdGallerySwap on product gallery thumb switch, hero CTA animation end state, zero overflow.
+

@@ -188,6 +188,72 @@ html.rd-motion .rd-words.is-inview .rd-word {
   html.rd-motion .rd-anim { --rd-dur: 540ms; }
 }
 
+/* Slide/gallery + card image reveal flourishes */
+html.rd-motion .product-card.is-inview .product-card__media {
+  animation: rdMediaReveal 620ms var(--ease-out) both;
+}
+.product-hero__main-img.is-switching {
+  animation: rdGallerySwap 320ms var(--ease-out) both;
+}
+.modal-overlay.is-open .product-zoom__frame {
+  animation: rdQuickMedia 380ms var(--ease-out) both;
+}
+.accordion__icon,
+.footer-col__chev {
+  transition: transform var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out);
+}
+.accordion__item.is-open .accordion__icon {
+  transform: rotate(180deg);
+}
+.search-results__item {
+  transition: background-color var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .search-results__item:hover {
+    transform: translateX(3px);
+  }
+  .site-nav__link > span:first-child {
+    position: relative;
+  }
+  .site-nav__link > span:first-child::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+  .site-nav__link:hover > span:first-child::after,
+  .site-nav__link[aria-expanded="true"] > span:first-child::after {
+    transform: scaleX(1);
+  }
+  .footer-socials a:hover {
+    transform: translateY(-2px);
+  }
+}
+.account-stat,
+.pay-option,
+.product-thumb {
+  transition: transform var(--motion-fast) var(--ease-out), border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out), background-color var(--motion-base) var(--ease-out);
+}
+.account-stat:active,
+.pay-option:active {
+  transform: scale(0.985);
+}
+@keyframes rdMediaReveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes rdGallerySwap {
+  from { opacity: 0.35; transform: translate3d(8px, 0, 0) scale(1.02); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Page transitions + extra tactile feedback */
 .site-main.is-route-entering > * {
   animation: rdRouteIn 260ms var(--ease-out) both;
@@ -434,7 +500,10 @@ html.rd-motion .rd-reveal.is-inview {
 
 @media (prefers-reduced-motion: reduce) {
   html.rd-motion .rd-anim,
-  html.rd-motion .rd-words .rd-word {
+  html.rd-motion .rd-words .rd-word,
+  html.rd-motion .product-card.is-inview .product-card__media,
+  .product-hero__main-img.is-switching,
+  .modal-overlay.is-open .product-zoom__frame {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;

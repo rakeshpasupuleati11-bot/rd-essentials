@@ -271,10 +271,11 @@ export function renderProduct({ params = {} } = {}) {
   const thumbs = el('div', { class: 'product-thumbs', role: 'tablist', 'aria-label': 'Product images' });
   function selectImage(i) {
     imageIndex = i;
+    mainImg.classList.remove('is-switching');
+    void mainImg.offsetWidth;
     mainImg.classList.add('is-switching');
     mainImg.src = product.images[i] || product.images[0];
-    mainImg.addEventListener('load', () => mainImg.classList.remove('is-switching'), { once: true });
-    setTimeout(() => mainImg.classList.remove('is-switching'), 250);
+    setTimeout(() => mainImg.classList.remove('is-switching'), 360);
     [...thumbs.querySelectorAll('.product-thumb')].forEach((t, idx) => {
       t.classList.toggle('is-active', idx === i);
       t.setAttribute('aria-selected', String(idx === i));
