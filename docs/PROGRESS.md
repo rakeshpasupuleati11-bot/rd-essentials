@@ -560,3 +560,12 @@ Verification:
 - Lighthouse local preview homepage: mobile 90/100/100/100 (LCP 3.59s, CLS 0, TBT 50ms); desktop 100/100/100/100 (LCP 0.75s, CLS 0, TBT 0).
 - npm run build passed; python tests/smoke.py passed; all 32 routes zero overflow at 390/1440; key routes zero overflow 320-1920.
 
+
+## 2026-12-26 - Cinematic scroll choreography pass
+Done:
+- Extended motion.js with IntersectionObserver choreography: split heading word/line reveals, directional up/down/left/right reveals, image mask reveals, motorcycle slide-in, staggered cards, dynamic product/cart MutationObserver, footer reveals, safety reveal fallback.
+- Added CSS utilities in motion.css (opacity/transform/clip-path, reduced distances on mobile, reduced-motion overrides).
+- Preserved reduced-motion (no classes armed, all content visible), route-change re-init, and base-path routing.
+Verification:
+- npm run build passed; python tests/smoke.py passed; verified hidden pre-scroll -> visible post-scroll on 390 & 1280; dynamic filter cards armed; product gallery/info reveal; reduced motion has 0 rd-anim/rd-word and opacity 1; zero overflow.
+

@@ -136,6 +136,58 @@ textarea {
 }
 .footer-contact a { display: inline-flex; align-items: center; min-height: 28px; }
 
+/* Scroll-choreographed cinematic utilities (armed by motion.js) */
+html.rd-motion .rd-anim {
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: none !important;
+  transition:
+    opacity var(--rd-dur, 600ms) var(--ease-out) var(--rd-delay, 0ms),
+    transform var(--rd-dur, 680ms) var(--ease-out) var(--rd-delay, 0ms),
+    clip-path 820ms var(--ease-out) var(--rd-delay, 0ms);
+}
+html.rd-motion .rd-anim.rd-up { transform: translate3d(0, 26px, 0); }
+html.rd-motion .rd-anim.rd-down { transform: translate3d(0, -20px, 0); }
+html.rd-motion .rd-anim.rd-left { transform: translate3d(-36px, 0, 0); }
+html.rd-motion .rd-anim.rd-right { transform: translate3d(36px, 0, 0); }
+html.rd-motion .rd-anim.rd-scale { transform: scale(0.94); --rd-dur: 560ms; }
+html.rd-motion .rd-anim.rd-mask {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+}
+html.rd-motion .rd-anim.rd-mask img {
+  transform: scale(1.08);
+  transition: transform 900ms var(--ease-out) var(--rd-delay, 0ms);
+}
+html.rd-motion .rd-anim.is-inview {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+html.rd-motion .rd-anim.rd-mask.is-inview img {
+  transform: scale(1);
+}
+html.rd-motion .rd-words .rd-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.55em, 0);
+  transition:
+    opacity 560ms var(--ease-out) var(--rd-delay, 0ms),
+    transform 680ms var(--ease-out) var(--rd-delay, 0ms);
+}
+html.rd-motion .rd-words.is-inview .rd-word {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 767px) {
+  html.rd-motion .rd-anim.rd-left { transform: translate3d(-16px, 0, 0); }
+  html.rd-motion .rd-anim.rd-right { transform: translate3d(16px, 0, 0); }
+  html.rd-motion .rd-anim.rd-up { transform: translate3d(0, 18px, 0); }
+  html.rd-motion .rd-anim.rd-down { transform: translate3d(0, -14px, 0); }
+  html.rd-motion .rd-anim { --rd-dur: 540ms; }
+}
+
 /* Page transitions + extra tactile feedback */
 .site-main.is-route-entering > * {
   animation: rdRouteIn 260ms var(--ease-out) both;
@@ -381,6 +433,14 @@ html.rd-motion .rd-reveal.is-inview {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.rd-motion .rd-anim,
+  html.rd-motion .rd-words .rd-word {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
   .site-main.is-route-entering > *,
   .modal-overlay.is-open .quick-view__media,
   .modal-overlay.is-open .quick-view__info > *,
