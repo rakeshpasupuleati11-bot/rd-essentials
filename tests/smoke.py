@@ -440,6 +440,7 @@ def run(base_url: str, headed: bool) -> int:
         expect(page.locator(".build-summary__item").count() >= 1, "Configurator: build summary did not add item")
         page.locator(".build-summary__cta").click()
         page.wait_for_url(re.compile(r"/cart$"))
+        page.locator(".cart-row").first.wait_for(timeout=5000)
         expect(page.locator(".cart-row").count() >= 1, "Configurator: build not added to cart")
         check_clean("Configurator")
         page.screenshot(path=str(OUT / "journey-cart.png"), full_page=True)

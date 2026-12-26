@@ -15,6 +15,7 @@ import {
 } from '../data/index.js';
 import { getBikeSelection, subscribe } from '../state/store.js';
 import { pageHero, productGrid, go } from './shared.js';
+import { withBase } from '../utils/base.js';
 
 const PAGE_SIZE = 12;
 
@@ -529,7 +530,8 @@ export function renderShop({ params = {}, query = {} } = {}) {
     if (state.sort !== 'featured') params.set('sort', state.sort);
     const qs = params.toString();
     const base = state.category ? `/shop/${state.category}` : '/shop';
-    window.history.replaceState({}, '', qs ? `${base}?${qs}` : base);
+    const url = qs ? `${base}?${qs}` : base;
+    window.history.replaceState({}, '', withBase(url));
   }
 
   function applyAndRender() {

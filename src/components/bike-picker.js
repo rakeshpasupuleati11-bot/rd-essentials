@@ -163,7 +163,7 @@ export function createBikePicker({ initial = {}, defaultLabel = 'BMW R 1250 GS',
 
   const stepLabel1 = el('p', { class: 'bike-picker__step' }, '01 — Choose your brand');
   const allBrandsBtn = el('button', { type: 'button', class: 'make-chip make-chip--all', 'aria-expanded': 'false', 'aria-controls': 'brand-panel' }, [
-    el('span', { class: 'make-chip__label' }, 'All brands'),
+    el('span', { class: 'make-chip__label' }, 'All Brands'),
     el('span', { class: 'make-chip__count' }, String(makes.length)),
   ]);
   const stepRow = el('div', { class: 'bike-picker__step-row' }, [stepLabel1, allBrandsBtn]);
@@ -264,7 +264,7 @@ export function createBikePicker({ initial = {}, defaultLabel = 'BMW R 1250 GS',
       ? 'Fewer brands'
       : selectedNonFeatured
         ? selected.label
-        : 'All brands';
+        : 'All Brands';
     allBrandsBtn.querySelector('.make-chip__count').hidden = expanded || selectedNonFeatured;
     if (expanded) makeTiles(brandSearchInput.value);
   }

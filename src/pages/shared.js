@@ -2,16 +2,17 @@
 import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
 import { breadcrumbs, eyebrow, productCard, demoNote } from '../components/ui.js';
+import { withBase } from '../utils/base.js';
 
 // Programmatic navigation — main.js listens for rd:navigate and calls router.navigate.
 export function go(path) {
   const event = new CustomEvent('rd:navigate', { detail: { path }, cancelable: true });
-  if (window.dispatchEvent(event)) window.location.assign(path);
+  if (window.dispatchEvent(event)) window.location.assign(withBase(path));
 }
 
 export function navigateEvent(path, { replace = false } = {}) {
   const event = new CustomEvent('rd:navigate', { detail: { path, replace }, cancelable: true });
-  if (window.dispatchEvent(event)) window.location.assign(path);
+  if (window.dispatchEvent(event)) window.location.assign(withBase(path));
 }
 
 // Dark banner used at the top of inner pages.

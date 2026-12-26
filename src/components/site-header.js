@@ -8,13 +8,14 @@ import { searchProducts, formatPrice } from '../data/index.js';
 import { CONTACT } from '../data/content.js';
 import { subscribe, cartCount, getWishlist } from '../state/store.js';
 import { createGarage } from './garage.js';
+import { withBase } from '../utils/base.js';
 
 const POPULAR_SEARCHES = ['FlashX', 'The Switch', 'DP Brake Pads', 'FuelX', 'Xpulse 200', 'BMW R 1250 GS'];
 
 function go(path) {
   const event = new CustomEvent('rd:navigate', { detail: { path }, cancelable: true });
   const proceed = window.dispatchEvent(event);
-  if (proceed) window.location.assign(path);
+  if (proceed) window.location.assign(withBase(path));
 }
 
 // Which top-level nav item should get aria-current="page" for a given pathname.

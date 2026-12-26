@@ -519,3 +519,14 @@ Done:
 Verification:
 - npm run build passed; python tests/smoke.py passed; zero overflow at 320-1440; 320px product banner copy fits inside compact banner.
 
+
+## 2026-12-26 - P0 routing + compatibility + requested mobile changes (local, not pushed)
+Done:
+- Root cause of GitHub Pages redirect bug fixed: rd:navigate listener never called preventDefault, so shared go() fell back to window.location.assign(raw path). Listener now routes through base-aware router; fallbacks and home category CTA now use withBase(); shop filter/sort URL sync uses withBase().
+- Compatibility consistency: home now awaits loadFullCatalogue() before rendering so Guerrilla 450 shows 5 matches (3 model-specific + 2 universal) matching Find My Bike/Shop/Configurator.
+- Mobile: Configure Your Ride shows full uncropped motorcycle (4:3 contain) with steps Select Bike / Pick Upgrades / Build Ride; Find Your Bike brand buttons are 3x2 with All Brands in cell 6; footer now Shop/Support/Company boxes with shared expandable panel containing all existing links + contact info.
+Verification:
+- npm run build passed; python tests/smoke.py passed (31 routes/journey).
+- Subpath build simulated under /rd-essentials/: Find My Bike URL keeps /rd-essentials/ prefix, Guerrilla 450 = 5 matches, home hint = 5, Explore Category href prefixed, shop filter/sort URLs prefixed, product navigation prefixed, zero page errors.
+- Zero overflow at 320-1440.
+

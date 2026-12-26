@@ -129,9 +129,60 @@ export function createSiteFooter() {
     ]),
   ]);
 
+  // Mobile: three compact boxes (Shop / Support / Company) with shared expandable panel.
+  const mobileGroups = [
+    { id: 'shop', label: 'Shop', cols: [cols.children[0], cols.children[1]] },
+    { id: 'support', label: 'Support', cols: [cols.children[2]], contact: true },
+    { id: 'company', label: 'Company', cols: [cols.children[3]] },
+  ];
+  const mobilePanel = el('div', { class: 'footer-mnav__panel', id: 'footer-mnav-panel', hidden: true });
+  const mobileButtons = mobileGroups.map((group) => el('button', {
+    type: 'button',
+    class: 'footer-mnav__btn',
+    'aria-expanded': 'false',
+    'aria-controls': 'footer-mnav-panel',
+    dataset: { group: group.id },
+  }, group.label));
+  const mobileNav = el('nav', { class: 'footer-mnav', 'aria-label': 'Footer navigation' }, [
+    el('div', { class: 'footer-mnav__tabs' }, mobileButtons),
+    mobilePanel,
+  ]);
+  let openGroupId = '';
+  function renderMobileGroup(group) {
+    const list = el('ul', { class: 'footer-mnav__list' });
+    group.cols.forEach((col) => {
+      col.querySelectorAll('a').forEach((a) => list.append(el('li', {}, a.cloneNode(true))));
+    });
+    if (group.contact) {
+      contact.querySelectorAll('.footer-contact li').forEach((li) => list.append(li.cloneNode(true)));
+    }
+    mobilePanel.replaceChildren(list);
+  }
+  mobileNav.addEventListener('click', (event) => {
+    const btn = event.target.closest('.footer-mnav__btn');
+    if (!btn) return;
+    const id = btn.dataset.group;
+    const group = mobileGroups.find((g) => g.id === id);
+    if (!group) return;
+    const nextOpen = openGroupId !== id;
+    openGroupId = nextOpen ? id : '';
+    mobileButtons.forEach((b) => {
+      const on = b.dataset.group === openGroupId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-expanded', String(on));
+    });
+    if (nextOpen) {
+      renderMobileGroup(group);
+      mobilePanel.hidden = false;
+    } else {
+      mobilePanel.hidden = true;
+      mobilePanel.replaceChildren();
+    }
+  });
+
   const footer = el('footer', { class: 'site-footer' }, [
     el('div', { class: 'container' }, [
-      el('div', { class: 'site-footer__top' }, [brand, cols, contact]),
+      el('div', { class: 'site-footer__top' }, [brand, mobileNav, cols, contact]),
       newsletterForm,
       el('div', { class: 'site-footer__bottom' }, [
         el('p', {}, '© 2026 RD Essentials. All rights reserved.'),

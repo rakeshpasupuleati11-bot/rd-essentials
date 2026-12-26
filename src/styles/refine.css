@@ -2967,6 +2967,8 @@ html {
 .cat-showcase__tab-thumb {
   display: none;
 }
+.footer-mnav { display: none; }
+
 /* Remove decorative stripes / racing diagonals site-wide */
 .shop-cats::before,
 .shop-cats::after,
@@ -3499,12 +3501,67 @@ html {
   .find-bike .make-chip--all,
   .page-hero--picker .make-chip--all,
   .config-view .make-chip--all {
-    width: auto;
+    width: 100%;
     flex: none;
-    padding: 0.35rem 0.75rem;
+    padding: 0.35rem 0.3rem;
     font-size: 0.76rem;
     border-radius: var(--r-control);
     white-space: nowrap;
+  }
+  .find-bike .make-chip--all .make-chip__count,
+  .page-hero--picker .make-chip--all .make-chip__count,
+  .config-view .make-chip--all .make-chip__count {
+    display: none;
+  }
+  /* Six equal brand buttons: 3 columns x 2 rows with All Brands in cell 6 */
+  .find-bike .bike-picker__group:nth-child(1),
+  .page-hero--picker .bike-picker__group:nth-child(1),
+  .config-view .bike-picker__group:nth-child(1) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+  .find-bike .bike-picker__group:nth-child(1) .bike-picker__step-row,
+  .find-bike .bike-picker__group:nth-child(1) .make-chips,
+  .page-hero--picker .bike-picker__group:nth-child(1) .bike-picker__step-row,
+  .page-hero--picker .bike-picker__group:nth-child(1) .make-chips,
+  .config-view .bike-picker__group:nth-child(1) .bike-picker__step-row,
+  .config-view .bike-picker__group:nth-child(1) .make-chips {
+    display: contents;
+  }
+  .find-bike .bike-picker__group:nth-child(1) .bike-picker__step,
+  .page-hero--picker .bike-picker__group:nth-child(1) .bike-picker__step,
+  .config-view .bike-picker__group:nth-child(1) .bike-picker__step {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+  }
+  .find-bike .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(1),
+  .page-hero--picker .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(1),
+  .config-view .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(1) { order: 1; }
+  .find-bike .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(2),
+  .page-hero--picker .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(2),
+  .config-view .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(2) { order: 2; }
+  .find-bike .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(3),
+  .page-hero--picker .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(3),
+  .config-view .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(3) { order: 3; }
+  .find-bike .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(4),
+  .page-hero--picker .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(4),
+  .config-view .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(4) { order: 4; }
+  .find-bike .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(5),
+  .page-hero--picker .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(5),
+  .config-view .bike-picker__group:nth-child(1) .make-chips .make-chip:nth-child(5) { order: 5; }
+  .find-bike .bike-picker__group:nth-child(1) .make-chip--all,
+  .page-hero--picker .bike-picker__group:nth-child(1) .make-chip--all,
+  .config-view .bike-picker__group:nth-child(1) .make-chip--all {
+    order: 6;
+    grid-column: auto;
+  }
+  .find-bike .bike-picker__group:nth-child(1) .brand-panel,
+  .page-hero--picker .bike-picker__group:nth-child(1) .brand-panel,
+  .config-view .bike-picker__group:nth-child(1) .brand-panel {
+    grid-column: 1 / -1;
+    order: 7;
   }
   .find-bike .field__label,
   .page-hero--picker .field__label {
@@ -3837,22 +3894,23 @@ html {
   .config-showcase__media {
     order: 4;
     margin: 0;
-    padding: 0;
+    padding: 4px;
     width: 100%;
     min-height: 0 !important;
-    height: 150px;
+    height: auto;
     border-radius: var(--r-control);
-    overflow: hidden;
+    overflow: visible;
     background: #f4f2ee;
     display: block !important;
   }
   .config-showcase__media img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     max-height: none !important;
-    object-fit: cover;
-    object-position: center 45%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
     transform: none;
   }
   .config-steps {
@@ -4754,10 +4812,70 @@ html {
     min-height: 44px;
     font-size: 0.78rem;
   }
-  .footer-cols {
+  .footer-cols,
+  .footer-col--contact {
+    display: none !important;
+  }
+  .footer-mnav {
+    display: block;
+    width: 100%;
+  }
+  .footer-mnav__tabs {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .footer-mnav__btn {
+    min-height: 44px;
+    padding: 0.5rem 0.25rem;
+    border: 1px solid var(--dark-line-2);
+    border-radius: var(--r-control);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+  .footer-mnav__btn.is-active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .footer-mnav__panel {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--dark-line);
+    border-radius: var(--r-card);
+    background: rgba(255, 255, 255, 0.035);
+  }
+  .footer-mnav__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-mnav__list > li {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .footer-mnav__list > li:last-child {
+    border-bottom: 0;
+  }
+  .footer-mnav__list a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+  }
+  .footer-mnav__list .footer-contact li span {
+    color: var(--dark-muted);
   }
   .footer-col {
     border-top: 1px solid var(--dark-line);
@@ -4818,7 +4936,7 @@ html {
 
 @media (max-width: 359px) {
   .config-showcase__media {
-    height: 120px;
+    padding: 2px;
   }
   .cat-showcase__tab {
     min-height: 76px;

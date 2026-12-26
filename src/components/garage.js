@@ -3,10 +3,11 @@ import { icon } from './icons.js';
 import { toast } from './ui.js';
 import { getBikeSelection, clearBikeSelection, subscribe } from '../state/store.js';
 import { getMake, getYearOptions } from '../data/index.js';
+import { withBase } from '../utils/base.js';
 
 function navigate(path) {
   const event = new CustomEvent('rd:navigate', { detail: { path }, cancelable: true });
-  if (window.dispatchEvent(event)) window.location.assign(path);
+  if (window.dispatchEvent(event)) window.location.assign(withBase(path));
 }
 
 function bikeLabel(sel) {

@@ -69,9 +69,9 @@ export function renderConfigure({ query = {} } = {}) {
   };
 
   const features = [
-    { icon: 'bike', title: 'Choose Your Bike', text: 'Pick your brand, model and year.' },
-    { icon: 'layers', title: 'Add Accessories', text: 'Select compatible RD Essentials products.' },
-    { icon: 'spark', title: 'Ride in Your Way', text: 'Add the full build to your cart in one click.' },
+    { icon: 'bike', title: 'Select Bike', text: 'Pick your brand, model and year.' },
+    { icon: 'layers', title: 'Pick Upgrades', text: 'Select compatible RD Essentials products.' },
+    { icon: 'spark', title: 'Build Ride', text: 'Add the full build to your cart in one click.' },
   ];
   const left = el('div', { class: 'config-left' }, [
     el('div', { class: 'config-left__card' }, [

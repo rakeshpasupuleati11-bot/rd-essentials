@@ -248,7 +248,7 @@ const router = createRouter(ROUTES, {
     const seq = ++routeSeq;
 
     const template = state.route ? state.route.template : null;
-    const needsFullCatalogue = ['shop', 'category', 'product', 'search', 'compatibility', 'configurator', 'wishlist', 'cart', 'checkout', 'confirmation', 'account'].includes(template);
+    const needsFullCatalogue = ['home', 'shop', 'category', 'product', 'search', 'compatibility', 'configurator', 'wishlist', 'cart', 'checkout', 'confirmation', 'account'].includes(template);
     const rendererPromise = getRenderer(template);
     const cataloguePromise = needsFullCatalogue
       ? loadFullCatalogue().catch((error) => { console.error('[RD] Failed to load catalogue data', error); })
@@ -343,9 +343,9 @@ const router = createRouter(ROUTES, {
 
 // Programmatic navigation convention used by pages and the header.
 window.addEventListener('rd:navigate', (event) => {
-  if (!event.defaultPrevented) return;
   const detail = event.detail || {};
   if (!detail.path) return;
+  event.preventDefault();
   router.navigate(detail.path, { replace: Boolean(detail.replace) });
 });
 

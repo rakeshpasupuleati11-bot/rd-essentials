@@ -7,10 +7,11 @@ import { createBikePicker } from '../components/bike-picker.js';
 import { getProductBySlug, listCategories } from '../data/index.js';
 import { HOME_CATEGORY_TILES } from '../data/content.js';
 import { setBikeSelection, getBikeSelection } from '../state/store.js';
+import { withBase } from '../utils/base.js';
 
 function go(path) {
   const event = new CustomEvent('rd:navigate', { detail: { path }, cancelable: true });
-  if (window.dispatchEvent(event)) window.location.assign(path);
+  if (window.dispatchEvent(event)) window.location.assign(withBase(path));
 }
 
 function prefersReducedMotion() {
@@ -202,7 +203,7 @@ function categorySection() {
     countEl.textContent = `${item.label} · ${item.count} ${item.count === 1 ? 'product' : 'products'}`;
     titleEl.textContent = item.label;
     descEl.textContent = item.description;
-    ctaEl.href = href;
+    ctaEl.href = withBase(href);
     ctaEl.setAttribute('aria-label', `Explore ${item.label}`);
     feature.setAttribute('aria-labelledby', `cat-tab-${item.slug}`);
   }
@@ -272,9 +273,9 @@ function configPromo() {
   const selection = getBikeSelection();
   const hasBike = Boolean(selection && selection.model);
   const steps = [
-    ['01', 'bike', 'Select Your Bike', 'Pick your motorcycle brand, model and year.'],
-    ['02', 'shield', 'Choose Compatible Upgrades', 'We show only products listed for your motorcycle.'],
-    ['03', 'sliders', 'Configure Your Ride', 'Build your setup and add it to the cart.'],
+    ['01', 'bike', 'Select Bike', 'Pick your motorcycle brand, model and year.'],
+    ['02', 'shield', 'Pick Upgrades', 'We show only products listed for your motorcycle.'],
+    ['03', 'sliders', 'Build Ride', 'Build your setup and add it to the cart.'],
   ];
   return el('section', { class: 'section config-showcase' }, [
     el('span', { class: 'config-showcase__watermark', 'aria-hidden': 'true' }, 'RD'),
