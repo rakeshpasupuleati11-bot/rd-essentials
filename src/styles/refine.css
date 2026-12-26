@@ -3055,21 +3055,28 @@ html {
   .page-hero:not(.page-hero--picker) {
     background-image: none !important;
   }
-  .page-hero:not(.page-hero--picker) {
-    background-color: var(--ink) !important;
-  }
   .shop-cats,
   .home-blog,
   .support-strip,
-  .config-showcase {
+  .config-showcase,
+  .find-bike,
+  .trust-section {
     background-color: var(--cream) !important;
-  }
-  .support-strip {
-    background-color: var(--paper) !important;
   }
   .product-tabs,
   .shop-page {
     background-color: var(--cream) !important;
+  }
+  .section-title {
+    font-size: clamp(1.55rem, 7.2vw, 2rem);
+    line-height: 0.98;
+  }
+  .page-hero__title {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+    line-height: 0.98;
+  }
+  .product-related__head .section-title {
+    font-size: clamp(1.4rem, 6.4vw, 1.75rem);
   }
   .product-card,
   .blog-card,
@@ -3176,7 +3183,7 @@ html {
   /* Bike Finder: clean light surface + compact controls */
   .find-bike.section,
   .page-hero--picker {
-    background: var(--paper) !important;
+    background: var(--cream) !important;
     color: var(--charcoal) !important;
     padding-block: 24px !important;
   }
@@ -3238,24 +3245,47 @@ html {
     margin-top: 14px;
   }
   .support-cards {
-    display: flex !important;
-    gap: 12px !important;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    padding-bottom: 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .support-cards::-webkit-scrollbar {
-    display: none;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
   }
   .support-cards .support-card {
-    flex: 0 0 72%;
-    min-width: 0;
-    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: start;
+    padding: 12px !important;
+    border-radius: var(--r-card) !important;
+  }
+  .support-cards .support-card__icon {
+    grid-row: 1 / span 3;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+  .support-cards .support-card__title,
+  .support-cards .support-card h3 {
+    grid-column: 2;
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.1;
+  }
+  .support-cards .support-card__text,
+  .support-cards .support-card p {
+    grid-column: 2;
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+  }
+  .support-cards .support-card__cta {
+    grid-column: 2;
+    margin-top: 4px;
+    font-size: 0.74rem;
   }
   .find-bike__how,
   .find-bike .link-arrow {
@@ -3303,20 +3333,21 @@ html {
   }
   .find-bike .make-chip,
   .page-hero--picker .make-chip,
+  .config-view .make-chip,
   .find-bike .make-chip--all,
-  .page-hero--picker .make-chip--all {
+  .page-hero--picker .make-chip--all,
+  .config-view .make-chip--all {
     min-height: 44px;
-    padding: 0.4rem 0.8rem;
-    border-radius: var(--r-pill);
     background: #fff;
     border: 1px solid var(--line);
     color: var(--charcoal);
-    font-size: 0.8rem;
   }
   .find-bike .make-chip.is-active,
   .page-hero--picker .make-chip.is-active,
+  .config-view .make-chip.is-active,
   .find-bike .make-chip--all.is-active,
-  .page-hero--picker .make-chip--all.is-active {
+  .page-hero--picker .make-chip--all.is-active,
+  .config-view .make-chip--all.is-active {
     background: var(--red);
     border-color: var(--red);
     color: #fff;
@@ -3342,21 +3373,36 @@ html {
     line-height: 1.3;
   }
   .find-bike .make-chips,
-  .page-hero--picker .make-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+  .page-hero--picker .make-chips,
+  .config-view .make-chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    padding-bottom: 0;
   }
-  .find-bike .make-chips::-webkit-scrollbar,
-  .page-hero--picker .make-chips::-webkit-scrollbar {
-    display: none;
+  .find-bike .make-chips .make-chip,
+  .page-hero--picker .make-chips .make-chip,
+  .config-view .make-chips .make-chip {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding: 0.35rem 0.3rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.76rem;
+    border-radius: var(--r-control);
   }
-  .find-bike .make-chip,
-  .page-hero--picker .make-chip {
-    flex: 0 0 auto;
+  .find-bike .make-chip--all,
+  .page-hero--picker .make-chip--all,
+  .config-view .make-chip--all {
+    width: auto;
+    flex: none;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.76rem;
+    border-radius: var(--r-control);
+    white-space: nowrap;
   }
   .find-bike .field__label,
   .page-hero--picker .field__label {
@@ -3551,7 +3597,7 @@ html {
   }
   .cat-showcase__tab {
     height: auto;
-    min-height: 76px;
+    min-height: 84px;
     padding: 10px;
     gap: 10px;
     border: 1px solid var(--line-soft);
@@ -3570,19 +3616,19 @@ html {
   }
   .cat-showcase__tab-thumb {
     flex: none;
-    width: 46px;
-    height: 46px;
+    width: 56px;
+    height: 56px;
     display: grid;
     place-items: center;
     overflow: hidden;
     border-radius: 8px;
-    background: #f4f2ef;
+    background: #f4f2ee;
   }
   .cat-showcase__tab-thumb img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 3px;
+    padding: 2px;
   }
   .cat-showcase__tab-copy {
     gap: 2px;
@@ -3590,34 +3636,86 @@ html {
   .cat-showcase__tab-name,
   .cat-showcase__tab.is-active .cat-showcase__tab-name {
     color: var(--charcoal);
-    font-size: 0.92rem;
-    line-height: 1.05;
+    font-size: 0.9rem;
+    line-height: 1.06;
+    overflow-wrap: anywhere;
   }
   .cat-showcase__tab-tag,
   .cat-showcase__tab.is-active .cat-showcase__tab-tag {
-    color: var(--muted);
-    font-size: 0.62rem;
+    display: none;
   }
   .cat-showcase__tab-arrow,
   .cat-showcase__tab.is-active .cat-showcase__tab-arrow {
     display: none;
   }
 
-  /* Home configurator teaser: compact step indicator, smaller image, one CTA */
+  /* Home Configure Your Ride: single cohesive card (heading -> bike -> steps -> CTA) */
   .config-showcase.section {
-    padding-block: 28px;
+    padding-block: 24px;
   }
   .config-showcase__grid {
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px;
+    border-radius: var(--r-panel);
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    box-shadow: none;
+    text-align: left;
+  }
+  .config-showcase__grid > *,
+  .config-showcase__copy > * {
+    text-align: left;
+  }
+  .config-showcase__copy {
+    display: contents;
+  }
+  .config-showcase__copy .eyebrow {
+    order: 1;
+    margin: 0;
+  }
+  .config-showcase__copy .section-title {
+    order: 2;
+    margin: 0;
+  }
+  .config-showcase__copy .section-text {
+    order: 3;
+    margin: 0;
   }
   .config-showcase__hint {
     display: none;
   }
+  .config-showcase__media {
+    order: 4;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 0 !important;
+    height: 150px;
+    border-radius: var(--r-control);
+    overflow: hidden;
+    background: #f4f2ee;
+    display: block !important;
+  }
+  .config-showcase__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: center 45%;
+    transform: none;
+  }
   .config-steps {
+    order: 5;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 12px;
+    margin: 2px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
     counter-reset: cfgpromo;
   }
   .config-step {
@@ -3655,7 +3753,8 @@ html {
     line-height: 1.1;
   }
   .config-showcase__actions {
-    margin-top: 14px;
+    order: 6;
+    margin: 2px 0 0;
     display: flex;
   }
   .config-showcase__actions .btn {
@@ -3664,16 +3763,6 @@ html {
   }
   .config-showcase__actions .btn--outline {
     display: none;
-  }
-  .config-showcase__media {
-    min-height: 0 !important;
-    padding-bottom: 0;
-  }
-  .config-showcase__media img {
-    max-height: 108px !important;
-    width: 100%;
-    object-fit: contain;
-    transform: none;
   }
 
   /* Rider Journal: horizontal swipe rail */
@@ -3720,13 +3809,22 @@ html {
 
   /* Trust & Support: compact 2x2 cards */
   .trust-section.section {
-    padding-block: 28px;
+    padding-block: 24px;
   }
   .trust-section__head {
     margin-bottom: 12px;
   }
   .support-strip__grid {
     gap: 12px !important;
+    align-items: stretch;
+  }
+  .support-strip__grid > li {
+    display: flex;
+  }
+  .support-strip__item {
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    height: 100%;
   }
   .support-strip__item {
     padding: 12px;
@@ -3752,10 +3850,14 @@ html {
     padding-block: 14px 28px;
   }
   .cat-pills-wrap {
-    top: var(--header-h);
+    position: static !important;
+    background: transparent !important;
+    border: 0 !important;
   }
   .cat-pills {
-    padding-block: 8px;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-block: 4px 8px;
     gap: 8px;
   }
   .cat-pills a {
@@ -3790,11 +3892,11 @@ html {
     font-size: 0.92rem;
   }
   .product-grid .product-card__actions {
-    gap: 6px;
+    gap: 4px;
     margin-top: 6px;
   }
   .product-grid .product-card__icons {
-    gap: 6px;
+    gap: 4px;
     justify-content: space-between;
   }
   .product-grid .icon-pill,
@@ -3806,7 +3908,7 @@ html {
     min-height: 44px;
   }
   .product-card {
-    padding: 8px !important;
+    padding: 6px !important;
     border-radius: var(--r-card) !important;
     background: #fff;
     border: 1px solid var(--line-soft);
@@ -3814,8 +3916,16 @@ html {
   .product-card__media {
     aspect-ratio: 1 / 1 !important;
     border-radius: 8px !important;
-    background: #f4f2ef;
+    background: #f4f2ee;
     overflow: hidden;
+  }
+  .product-grid .product-card__media .product-img,
+  .product-grid .product-card__media.is-photo .product-img,
+  .product-grid .product-card__media.is-alpha .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
   }
   .product-grid--single {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -3863,9 +3973,19 @@ html {
     gap: 8px;
   }
   .product-gallery .product-hero__stage {
-    aspect-ratio: 1 / 1 !important;
-    max-height: 210px !important;
+    aspect-ratio: 4 / 3 !important;
+    max-height: none !important;
+    height: auto;
     border-radius: var(--r-card) !important;
+  }
+  .product-hero__main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 14px !important;
+  }
+  .product-hero__main.is-photo .product-hero__main-img {
+    padding: 0 !important;
   }
   .product-gallery .product-thumbs {
     gap: 8px;
@@ -3980,9 +4100,11 @@ html {
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* Configurator page: compact step indicator, no oversized image, no duplicate CTA */
+  /* Configurator page: unified light composition (matching Bike Finder system) */
   .config-page.section {
-    padding-block: 20px 28px !important;
+    background: var(--cream) !important;
+    color: var(--charcoal);
+    padding-block: 20px 24px !important;
   }
   .config-page__grid {
     gap: 12px;
@@ -3992,11 +4114,106 @@ html {
   }
   .config-left__card,
   .config-builder {
-    padding: 12px !important;
+    padding: 14px !important;
     border-radius: var(--r-card) !important;
+    background: #fff !important;
+    border: 1px solid var(--line-soft) !important;
+    color: var(--charcoal);
   }
-  .config-left__card > p {
-    font-size: 0.72rem;
+  .config-left__title,
+  .config-panel__title {
+    color: var(--charcoal) !important;
+    font-size: clamp(1.25rem, 5.6vw, 1.5rem);
+  }
+  .config-left__card > p,
+  .config-panel__sub {
+    margin-top: 4px;
+    color: var(--muted) !important;
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+  .config-view .bike-picker__step {
+    color: var(--red);
+    margin-bottom: 4px;
+    font-size: 0.62rem;
+  }
+  .config-view .bike-picker__step-row {
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .config-view .field__label {
+    color: var(--muted) !important;
+    font-size: 0.68rem;
+  }
+  .config-view .bike-combo__control,
+  .config-view .bike-picker select {
+    min-height: 46px !important;
+    height: 46px !important;
+    background: #fff !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--r-control) !important;
+    color: var(--charcoal) !important;
+    font-size: 0.88rem;
+  }
+  .config-view .bike-combo__input {
+    color: var(--charcoal) !important;
+    -webkit-text-fill-color: var(--charcoal) !important;
+  }
+  .config-view .bike-combo__input::placeholder {
+    color: var(--muted-2) !important;
+    -webkit-text-fill-color: var(--muted-2) !important;
+  }
+  .config-view .bike-combo__icon,
+  .config-view .bike-combo__chev {
+    color: var(--muted) !important;
+  }
+  .config-view .bike-picker__hint {
+    min-height: 0;
+    margin-top: 4px;
+    color: var(--muted) !important;
+    font-size: 0.68rem;
+  }
+  .config-view .bike-picker__hint.is-error {
+    color: var(--red-dark) !important;
+  }
+  .config-view .brand-panel {
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-control);
+  }
+  .config-view .brand-panel__title {
+    color: var(--muted);
+  }
+  .config-view .brand-panel__close {
+    width: 44px;
+    height: 44px;
+    border-color: var(--line);
+    color: var(--charcoal);
+  }
+  .config-view .brand-panel__search {
+    background: #fff;
+    border-color: var(--line);
+    color: var(--muted);
+  }
+  .config-view .brand-panel__input {
+    color: var(--charcoal);
+  }
+  .config-view .brand-panel__input::placeholder {
+    color: var(--muted-2);
+  }
+  .config-view .brand-tile {
+    min-height: 44px;
+    background: #fff;
+    border-color: var(--line-soft);
+    color: var(--charcoal);
+  }
+  .config-view .brand-tile.is-active {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red-dark);
+  }
+  .config-view .brand-tile__state {
+    color: var(--muted-2);
   }
   .config-left__features {
     display: grid !important;
@@ -4032,6 +4249,7 @@ html {
     display: none;
   }
   .config-left__features strong {
+    color: var(--charcoal);
     font-size: 0.66rem;
     line-height: 1.1;
   }
@@ -4046,30 +4264,87 @@ html {
     border-radius: 0;
     background: transparent;
   }
-  .config-panel__title {
-    font-size: 1.2rem;
-  }
   .config-panel__list {
     gap: 8px;
     margin-top: 10px;
   }
-  .config-tile {
+  .config-view .config-tile {
     padding: 8px;
     gap: 10px;
     border-radius: var(--r-control);
+    background: #fff !important;
+    border: 1px solid var(--line-soft) !important;
+    color: var(--charcoal);
   }
-  .config-tile__thumb {
+  .config-view .config-tile.is-selected {
+    background: #fff7f7 !important;
+    border-color: var(--red) !important;
+    box-shadow: none !important;
+  }
+  .config-view .config-tile.is-disabled {
+    opacity: 0.62;
+  }
+  .config-view .config-tile__thumb {
     width: 48px;
     height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f4f2ee;
   }
-  .config-tile__toggle {
+  .config-view .config-tile__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .config-view .config-tile__placeholder {
+    color: var(--muted);
+  }
+  .config-view .config-tile__info strong {
+    color: var(--charcoal);
+  }
+  .config-view .config-tile__info span {
+    color: var(--muted);
+  }
+  .config-view .config-tile__toggle {
     width: 44px;
     height: 44px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    color: var(--charcoal);
   }
-  .build-summary {
+  .config-view .config-tile__toggle.is-active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .config-view .build-summary {
     margin-top: 10px;
-    padding: 10px;
+    padding: 12px;
     border-radius: var(--r-card);
+    background: #f7f5f2 !important;
+    border: 1px solid var(--line-soft) !important;
+  }
+  .config-view .build-summary__title {
+    color: var(--charcoal);
+  }
+  .config-view .build-summary__empty {
+    color: var(--muted);
+  }
+  .config-view .build-summary__item {
+    background: #fff;
+  }
+  .config-view .build-summary__name,
+  .config-view .build-summary__price,
+  .config-view .build-summary__total-value {
+    color: var(--charcoal);
+  }
+  .config-view .build-summary__remove {
+    background: #fff;
+    color: var(--muted);
+  }
+  .config-view .build-summary__total {
+    color: var(--muted);
+    border-top-color: var(--line);
   }
   .build-summary__cta,
   .config-panel__note {
@@ -4226,7 +4501,29 @@ html {
 
 @media (max-width: 359px) {
   .config-showcase__media {
-    display: none !important;
+    height: 120px;
+  }
+  .cat-showcase__tab {
+    min-height: 76px;
+    padding: 8px;
+    gap: 8px;
+  }
+  .cat-showcase__tab-thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .cat-showcase__tab-name,
+  .cat-showcase__tab.is-active .cat-showcase__tab-name {
+    font-size: 0.82rem;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  .find-bike .make-chip,
+  .page-hero--picker .make-chip,
+  .config-view .make-chip {
+    font-size: 0.7rem;
+    padding-inline: 0.15rem;
   }
   .footer-newsletter__field {
     flex-wrap: wrap !important;
@@ -4237,6 +4534,11 @@ html {
   .bike-picker__selects,
   .find-bike .bike-picker__selects,
   .page-hero--picker .bike-picker__selects {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 340px) {
+  .product-grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }

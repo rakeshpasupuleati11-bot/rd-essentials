@@ -484,3 +484,17 @@ Verification:
 Pending:
 - Real Android Chrome / iPhone Safari device testing not available in this environment (Playwright Chromium only).
 
+
+## 2026-12-26 - Mobile cohesive recomposition pass
+Done:
+- Unified cream surface flow across home sections; light Bike Finder/Configurator system; capped mobile heading scale.
+- Home Configure Your Ride recomposed as one card: heading, copy, motorcycle image, compact step indicator and CTA in sequence.
+- Bike Finder: 3-column brand chip grid (no clipped labels), compact hierarchy, consistent controls/buttons, list-style support cards.
+- Categories: 2x3 visual tiles with 56px thumbs, taglines removed, 320px type scaled to prevent word breaks.
+- Shop/product: larger product imagery (full-bleed card media, 4:3 detail gallery), wrapped category pills, single-column product grid at <=340px.
+- /configure: light cream page with white cards, light picker controls, light product tiles/build summary, compact step indicator.
+Verification:
+- npm run build passed; python tests/smoke.py passed (31 routes + journey + mobile checks).
+- Zero overflow at 320/360/390/414/430 and 768/1024/1280/1440/1920.
+- Screenshots reviewed at 320/390 for home, find-my-bike, configure, shop, product, support; home 390px 3686px.
+
