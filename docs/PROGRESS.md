@@ -458,3 +458,13 @@ Remaining limitations: illustrative application banners are concept visuals (not
 ## 2026-12-25 — Removed decorative logo watermarks
 Done: added final override rules in `src/styles/refine.css` removing decorative RD Essentials logo watermark pseudo-elements from Shop by Category (`shop-cats::before`), Rider Journal (`home-blog::before`), Shop/category listings (`shop-page::before`), About intro (`about-intro::before`), Contact page (`contact-page::before`) and the footer background (`site-footer::after`). Existing section background colours/gradients, diagonal accents, header/footer logo images, product branding, typography, layout and animations are untouched. Backup: `C:\Users\rakes\Desktop\RD-Site-Backups\refine.css.pre-watermark-removal.css`.
 Verified: browser pseudo-element audit across 15 routes found zero remaining RD/rd-logo watermark graphics; backgrounds still render gradients/textures; header and footer logos load/visible; screenshots in `tests/output/refine/after/watermark-removed/`; `npm run build`, `tests/refine_qa.py` (125/125) and `tests/smoke.py` passed.
+
+## 2026-12-26 - GitHub Pages deployment
+Done:
+- Published public repo https://github.com/rakeshpasupuleati11-bot/rd-essentials (main branch).
+- Added GitHub Actions Pages workflow (.github/workflows/deploy-pages.yml) with /rd-essentials/ base for Pages builds only, SPA 404.html fallback and .nojekyll.
+- Added base-path handling in router, DOM links and SEO canonical/JSON-LD; local dev/preview remain at root.
+Verification:
+- npm run build passed; python tests/smoke.py passed (31 routes).
+- Local Pages-base build + live https://rakeshpasupuleati11-bot.github.io/rd-essentials/ checked: home, /shop navigation, deep product route, assets load.
+
