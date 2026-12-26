@@ -131,7 +131,7 @@ function categorySection() {
   const countEl = el('p', { class: 'cat-showcase__count', 'aria-live': 'polite' });
   const titleEl = el('h3', { class: 'cat-showcase__title' });
   const descEl = el('p', { class: 'cat-showcase__desc' });
-  const ctaEl = el('a', { class: 'btn btn--primary cat-showcase__cta', href: items[0].href, 'aria-label': `Explore ${items[0].label}` }, [el('span', {}, 'Explore Category'), icon('arrowRight', { size: 18 })]);
+  const ctaEl = el('a', { class: 'btn btn--primary cat-showcase__cta', href: items[0].href }, [el('span', {}, 'Explore Category'), icon('arrowRight', { size: 18 })]);
   const copyEl = el('div', { class: 'cat-showcase__copy' }, [countEl, titleEl, descEl, ctaEl]);
   const feature = el('div', { class: 'cat-showcase__feature' }, [stage, copyEl]);
 
@@ -144,7 +144,7 @@ function categorySection() {
       dataset: { index: String(i), slug: item.slug },
     }, [
       el('span', { class: 'cat-showcase__tab-index', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
-      el('span', { class: 'cat-showcase__tab-thumb', 'aria-hidden': 'true' }, el('img', { src: item.src, alt: '', width: '120', height: '90', loading: 'lazy', decoding: 'async', draggable: 'false' })),
+      el('span', { class: 'cat-showcase__tab-thumb', 'aria-hidden': 'true' }, el('img', { src: item.src, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false' })),
       el('span', { class: 'cat-showcase__tab-copy' }, [
         el('span', { class: 'cat-showcase__tab-name' }, item.label),
         el('span', { class: 'cat-showcase__tab-tag' }, item.tagline),
@@ -204,7 +204,6 @@ function categorySection() {
     titleEl.textContent = item.label;
     descEl.textContent = item.description;
     ctaEl.href = withBase(href);
-    ctaEl.setAttribute('aria-label', `Explore ${item.label}`);
     feature.setAttribute('aria-labelledby', `cat-tab-${item.slug}`);
   }
 

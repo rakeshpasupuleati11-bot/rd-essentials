@@ -121,6 +121,62 @@ textarea {
   margin-top: 2px;
 }
 
+.make-chip { transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-base) var(--ease-out); }
+.config-step__num { color: var(--red-dark); }
+.make-chip.is-active,
+.find-bike .make-chip.is-active,
+.page-hero--picker .make-chip.is-active,
+.config-view .make-chip.is-active,
+.find-bike .make-chip--all.is-active,
+.page-hero--picker .make-chip--all.is-active,
+.config-view .make-chip--all.is-active {
+  background: var(--red-dark) !important;
+  border-color: var(--red-dark) !important;
+  color: #fff !important;
+}
+.footer-contact a { display: inline-flex; align-items: center; min-height: 28px; }
+
+/* Page transitions + extra tactile feedback */
+.site-main.is-route-entering > * {
+  animation: rdRouteIn 260ms var(--ease-out) both;
+}
+.cat-showcase__tab:active,
+.support-strip__item:active,
+.blog-card:active,
+.about-family:active,
+.cat-pills a:active {
+  transform: scale(0.985);
+}
+.product-thumb {
+  transition: border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.product-thumb:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (pointer: fine) {
+  .support-strip__item:hover,
+  .support-card:hover,
+  .about-family:hover,
+  .about-value:hover {
+    transform: translateY(-2px);
+  }
+}
+.modal-overlay.is-open .quick-view__media {
+  animation: rdQuickMedia 420ms var(--ease-out) both;
+}
+.modal-overlay.is-open .quick-view__info > * {
+  animation: rdQuickInfo 360ms var(--ease-out) both;
+}
+.modal-overlay.is-open .quick-view__info > *:nth-child(2) { animation-delay: 40ms; }
+.modal-overlay.is-open .quick-view__info > *:nth-child(3) { animation-delay: 80ms; }
+.modal-overlay.is-open .quick-view__info > *:nth-child(4) { animation-delay: 120ms; }
+.modal-overlay.is-open .quick-view__info > *:nth-child(n + 5) { animation-delay: 150ms; }
+.home-blog .blog-grid,
+.product-related__grid,
+.recent__grid {
+  scroll-behavior: smooth;
+}
+
 /* Toasts */
 .toast {
   animation: rdToastIn var(--motion-medium) var(--ease-out) both;
@@ -184,6 +240,12 @@ html.rd-motion .rd-reveal.is-inview {
 
 /* Staggered entrance for rendered product cards (visible batch only) */
 @media (prefers-reduced-motion: no-preference) {
+  .site-main.is-route-entering > *,
+  .modal-overlay.is-open .quick-view__media,
+  .modal-overlay.is-open .quick-view__info > *,
+  .site-main.is-route-entering > *,
+  .modal-overlay.is-open .quick-view__media,
+  .modal-overlay.is-open .quick-view__info > *,
   .product-grid > .product-card,
   .fmb-grid .product-card,
   .wishlist-page .product-card {
@@ -218,6 +280,19 @@ html.rd-motion .rd-reveal.is-inview {
   0% { transform: scale(1); }
   45% { transform: scale(1.12); }
   100% { transform: scale(1); }
+}
+
+@keyframes rdRouteIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rdQuickMedia {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rdQuickInfo {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Merchandise label fit at 431px-wide phones */
@@ -306,11 +381,17 @@ html.rd-motion .rd-reveal.is-inview {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-main.is-route-entering > *,
+  .modal-overlay.is-open .quick-view__media,
+  .modal-overlay.is-open .quick-view__info > *,
   html.rd-motion .rd-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
+  .site-main.is-route-entering > *,
+  .modal-overlay.is-open .quick-view__media,
+  .modal-overlay.is-open .quick-view__info > *,
   .product-grid > .product-card,
   .fmb-grid .product-card,
   .wishlist-page .product-card,
@@ -322,6 +403,9 @@ html.rd-motion .rd-reveal.is-inview {
   .btn,
   .icon-btn,
   .icon-pill,
+  .cat-showcase__tab,
+  .support-strip__item,
+  .blog-card,
   .product-card img,
   .modal__panel {
     transition: none !important;

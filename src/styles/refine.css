@@ -3184,7 +3184,7 @@ html {
     color: var(--muted) !important;
   }
   .shop-hero .eyebrow {
-    color: var(--red) !important;
+    color: var(--red-dark) !important;
   }
   .shop-hero .watermark {
     display: none !important;
@@ -3303,7 +3303,7 @@ html {
   }
   .find-bike .eyebrow,
   .page-hero--picker .eyebrow {
-    color: var(--red);
+    color: var(--red-dark) !important;
   }
   .find-bike .section-text,
   .find-bike__note,
@@ -4641,7 +4641,7 @@ html {
   }
   .merch-final .eyebrow {
     margin-bottom: 4px;
-    color: var(--red);
+    color: var(--red-dark) !important;
     font-size: 0.62rem;
   }
   .merch-final .page-hero__title {

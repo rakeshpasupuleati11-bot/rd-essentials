@@ -225,8 +225,10 @@ export function createSiteHeader() {
     ]),
   ]);
   const backdrop = el('div', { class: 'drawer-backdrop', hidden: true });
+  drawer.inert = true;
 
   function openDrawer() {
+    drawer.inert = false;
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
     backdrop.hidden = false;
@@ -240,6 +242,7 @@ export function createSiteHeader() {
     if (!drawer.classList.contains('is-open')) return;
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
+    drawer.inert = true;
     backdrop.classList.remove('is-open');
     window.setTimeout(() => {
       if (!drawer.classList.contains('is-open')) backdrop.hidden = true;

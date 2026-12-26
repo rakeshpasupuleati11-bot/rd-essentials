@@ -291,6 +291,10 @@ const router = createRouter(ROUTES, {
 
     main.replaceChildren(pageEl);
     main.classList.remove('is-entering');
+    main.classList.remove('is-route-entering');
+    void main.offsetWidth;
+    main.classList.add('is-route-entering');
+    window.setTimeout(() => main.classList.remove('is-route-entering'), 320);
 
     const activePath = state.route ? state.path : '/';
     main.dataset.template = template || 'not-found';

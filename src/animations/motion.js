@@ -72,6 +72,25 @@ function initReveals(root, addCleanup) {
   });
 }
 
+function initRails(root, addCleanup) {
+  const rails = Array.from(root.querySelectorAll('.home-blog .blog-grid, .product-related__grid, .recent__grid'));
+  rails.forEach((rail) => {
+    if (!rail.hasAttribute('tabindex')) rail.setAttribute('tabindex', '0');
+    rail.setAttribute('aria-label', rail.getAttribute('aria-label') || 'Scrollable product carousel — use left and right arrow keys');
+    const onKey = (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const step = Math.max(220, rail.clientWidth * 0.75);
+      rail.scrollBy({ left: event.key === 'ArrowRight' ? step : -step, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    };
+    rail.addEventListener('keydown', onKey);
+    addCleanup(() => {
+      rail.removeEventListener('keydown', onKey);
+      rail.removeAttribute('tabindex');
+    });
+  });
+}
+
 function initHero(root, gsap) {
   const hero = root.querySelector('.home-hero--static');
   if (!hero) return;
@@ -108,7 +127,9 @@ function initJournalReveal(root, gsap) {
 
 export async function initMotion(root) {
   disposeMotion();
-  if (!root || prefersReducedMotion()) return;
+  if (!root) return;
+  initRails(root, (fn) => cleanups.push(fn));
+  if (prefersReducedMotion()) return;
   const seq = motionSeq;
   initReveals(root, (fn) => cleanups.push(fn));
   const hasShowcase = Boolean(root.querySelector('.home-hero--static, .blog-grid'));

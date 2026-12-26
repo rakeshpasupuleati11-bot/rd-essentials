@@ -540,3 +540,23 @@ Verification:
 - npm run build passed; python tests/smoke.py passed (31 routes + journey + quick view assertions).
 - Zero overflow 320-1440; reduced motion hides nothing and disables animations; normal scroll reveals pending 0.
 
+
+## 2026-12-26 - Final 4-phase refinement + QA (local, not pushed)
+Done:
+- Motion reveal system verified; quick view benefits/sticky actions; merch label one-line at 390.
+- Automated E2E checks: nav back/forward/refresh, search empty/results, sort asc/desc, mobile filter drawer, quick view, qty, wishlist, cart persistence/remove, configurator add/remove/total, footer accordion, zero console errors.
+- Lighthouse fixes: drawer inert when closed (aria-hidden-focus), active chip contrast (red-dark), config step number contrast, removed mismatched CTA aria-label, removed thumbnail width/height attrs, footer phone link min height, added public/robots.txt.
+Verification:
+- npm run build passed; python tests/smoke.py passed (31 routes + journeys).
+- All 32 routes zero overflow at 390 and 1440; key routes zero overflow at 320/375/430/768/1024/1280/1366/1920.
+- Lighthouse local preview home: mobile 90/100/100/100 (LCP 3.59s, CLS 0, TBT 50ms, FCP 1.06s); desktop 100/100/100/100 (LCP 0.75s, CLS 0, TBT 0).
+
+
+## 2026-12-26 - Final QA, accessibility and extra motion pass
+Done:
+- Lighthouse/a11y fixes: drawer inert when closed, chip/step contrast, CTA label, thumbnail aspect attrs, footer tel sizes, public/robots.txt.
+- Extra motion: route fade-in, tactile press feedback on cards/pills/thumbs, hover lifts on support cards, quick-view media/info staggered entrance, keyboard arrow navigation for horizontal rails, smooth rail scrolling.
+Verification:
+- Lighthouse local preview homepage: mobile 90/100/100/100 (LCP 3.59s, CLS 0, TBT 50ms); desktop 100/100/100/100 (LCP 0.75s, CLS 0, TBT 0).
+- npm run build passed; python tests/smoke.py passed; all 32 routes zero overflow at 390/1440; key routes zero overflow 320-1920.
+
