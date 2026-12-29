@@ -604,3 +604,10 @@ Verification:
 
 - initReveals now skips elements inside rd-anim ancestors; feature cards resolve to transform none (verified).
 
+
+## 2026-12-26 - Dropdown clipping + banner caption + final QA
+Done:
+- Model dropdown clipping root cause fixed: removed clip-path from general is-inview (mask-only), stopped animating field containers (controls animate instead), Config page overflow visible with decorative overflow art hidden; all 18 brands model selection verified.
+- Product banner captions auto-height and unclamped/wrapping at 320px across templates.
+- Final Lighthouse local preview: mobile 100/100/100/100 (LCP 1.06s, CLS 0, TBT 74ms), desktop 100/100/100/100 (LCP 0.79s, CLS 0, TBT 0).
+

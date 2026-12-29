@@ -2621,11 +2621,10 @@ textarea {
   }
   .product-banner__note {
     font-size: 0.66rem;
-    line-height: 1.25;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    line-height: 1.3;
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
   }
   .product-banner__product {
     flex: 0 0 20vw;
@@ -2968,6 +2967,16 @@ html {
   display: none;
 }
 .footer-mnav { display: none; }
+/* Configure page: allow model dropdown to extend outside section; hide decorative overflow art */
+.config-view .config-page {
+  overflow: visible !important;
+}
+.config-view .config-page > .watermark,
+.config-view .config-page::before,
+.config-view .config-page::after {
+  display: none !important;
+  content: none !important;
+}
 
 /* Remove decorative stripes / racing diagonals site-wide */
 .shop-cats::before,
@@ -3512,6 +3521,15 @@ html {
   .page-hero--picker .make-chip--all .make-chip__count,
   .config-view .make-chip--all .make-chip__count {
     display: none;
+  }
+  .find-bike .bike-picker-wrap,
+  .page-hero--picker .bike-picker-wrap,
+  .config-left__card,
+  .config-left__card .bike-picker-wrap,
+  .bike-picker__group,
+  .bike-picker__group .field,
+  .bike-combo {
+    overflow: visible !important;
   }
   /* Six equal brand buttons: 3 columns x 2 rows with All Brands in cell 6 */
   .find-bike .bike-picker__group:nth-child(1),
@@ -4200,10 +4218,12 @@ html {
     padding-block: 2px 8px;
   }
   .product-banner {
-    height: 132px !important;
+    height: auto !important;
+    min-height: 132px !important;
     border-radius: var(--r-card) !important;
   }
   .product-banner__inner {
+    min-height: 132px;
     padding: 8px 10px;
     padding-right: 38%;
   }

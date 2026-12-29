@@ -120,7 +120,7 @@ function initCinematic(root, addCleanup) {
     // Homepage: Find Your Bike
     armAll('.find-bike .bike-picker__step', 'left', { stagger: 60 });
     armAll('.find-bike .make-chip', 'up', { stagger: 50, max: 5 });
-    armAll('.find-bike .bike-picker__selects .field', 'left', { stagger: 90, start: 60 });
+    armAll('.find-bike .bike-picker__selects .bike-combo__control, .find-bike .bike-picker__selects select', 'left', { stagger: 90, start: 60 });
     armOne('.find-bike .bike-picker__actions', 'up', 180);
     armOne('.find-bike .bike-picker__figure', 'right', 100);
     armOne('.find-bike__foot', 'up', 230);
@@ -157,7 +157,7 @@ function initCinematic(root, addCleanup) {
     if (scope.querySelector('.fmb-view')) {
       armAll('.page-hero--picker .bike-picker__step', 'left', { stagger: 60 });
       armAll('.page-hero--picker .make-chip', 'up', { stagger: 50, max: 5 });
-      armAll('.page-hero--picker .bike-picker__selects .field', 'left', { stagger: 90, start: 60 });
+      armAll('.page-hero--picker .bike-picker__selects .bike-combo__control, .page-hero--picker .bike-picker__selects select', 'left', { stagger: 90, start: 60 });
       armOne('.page-hero--picker .bike-picker__actions', 'up', 170);
       armOne('.page-hero--picker .bike-picker__figure', 'right', 80);
       armOne('.page-hero--picker .section-text', 'up', 40);

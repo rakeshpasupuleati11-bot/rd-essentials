@@ -163,6 +163,8 @@ html.rd-motion .rd-anim.rd-mask img {
 html.rd-motion .rd-anim.is-inview {
   opacity: 1 !important;
   transform: none !important;
+}
+html.rd-motion .rd-anim.rd-mask.is-inview {
   clip-path: inset(0 0 0 0) !important;
 }
 html.rd-motion .rd-anim.rd-mask.is-inview img {
