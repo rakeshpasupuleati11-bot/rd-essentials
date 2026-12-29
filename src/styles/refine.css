@@ -4098,7 +4098,7 @@ html {
     padding: 8px 2px 2px;
     gap: 4px;
   }
-  .product-grid .product-card__title {
+  .product-card__title {
     font-size: 0.82rem;
     line-height: 1.25;
     min-height: 0;
@@ -4108,7 +4108,7 @@ html {
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .product-grid .product-card__fit {
+  .product-card__fit {
     display: flex;
     align-items: flex-start;
     gap: 4px;
@@ -4119,7 +4119,7 @@ html {
     text-overflow: clip;
     overflow-wrap: anywhere;
   }
-  .product-grid .product-card__fit span {
+  .product-card__fit span {
     min-width: 0;
     overflow-wrap: anywhere;
   }

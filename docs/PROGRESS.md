@@ -588,3 +588,16 @@ Verification:
 - Interaction states 320/360: filter drawer, All Brands panel, quick view, populated cart/checkout all fit viewport; quick view 44px close + sticky actions.
 - npm run build passed; python tests/smoke.py passed; key routes zero overflow at 320/360/375/390/393/412/430/480/768/1024/1280/1440.
 
+
+## 2026-12-26 - Final mobile responsive + animation containment pass
+Done:
+- 320 Merchandise category label fixed (thumb 36px, gap 6px, padding 6px) -> full word fit (82px available).
+- Product card title/fitment wrapping applied globally (recent/related rails included): no line clamp/nowrap; full technical text visible.
+- Mobile rd-left/right animations converted to vertical-only 16px; desktop reduced to 24px; in-view forces neutral transform !important; word translation reduced to .18em; marquee-free contained reveals.
+- Removed nested translations: feature cards animate as one list; config builder children not container+tiles compound; form fields/accordion items/thumbs/variants/footer children no longer double-animate; initReveals skips containers with rd-anim descendants.
+- Merchandise hero media scale reveal added; feature grids no longer translate individual cards.
+Verification:
+- Full audit 34 routes at 390 & 320: zero overflow, zero residual transforms, zero clipped/off-parent text.
+- 320/360/390 Merchandise label single-line inside card; recent cards full titles + fitment wrap; feature items transform none.
+- npm run build passed; python tests/smoke.py passed; zero overflow 320-1440 key routes.
+

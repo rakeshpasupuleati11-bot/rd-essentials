@@ -126,6 +126,9 @@ function initCinematic(root, addCleanup) {
     armOne('.find-bike__foot', 'up', 230);
     armOne('.find-bike .section-text', 'up', 60);
 
+    // Homepage: Merchandise hero (when present)
+    armOne('.merch-final__media', 'scale', 80);
+
     // Homepage: Categories
     armOne('.shop-cats .cat-showcase__stage', 'mask', 0);
     armOne('.shop-cats .section-text', 'up', 80);
@@ -152,8 +155,12 @@ function initCinematic(root, addCleanup) {
 
     // Find My Bike page
     if (scope.querySelector('.fmb-view')) {
-      armOne('.fmb-hero__copy', 'left', 40);
-      armOne('.fmb-hero__copy .bike-picker__figure', 'right', 60);
+      armAll('.page-hero--picker .bike-picker__step', 'left', { stagger: 60 });
+      armAll('.page-hero--picker .make-chip', 'up', { stagger: 50, max: 5 });
+      armAll('.page-hero--picker .bike-picker__selects .field', 'left', { stagger: 90, start: 60 });
+      armOne('.page-hero--picker .bike-picker__actions', 'up', 170);
+      armOne('.page-hero--picker .bike-picker__figure', 'right', 80);
+      armOne('.page-hero--picker .section-text', 'up', 40);
       armOne('.fmb-banner', 'up', 0);
       armAll('.support-cards .support-card', 'up', { stagger: 70, max: 4 });
       armAll('.fmb-grid .product-card', 'up', { stagger: 55, max: 8 });
@@ -174,10 +181,9 @@ function initCinematic(root, addCleanup) {
       armOne('.product-banner', 'scale', 0);
       armOne('.product-hero__gallery', small ? 'up' : 'left', 0);
       armOne('.product-hero__info', small ? 'up' : 'right', small ? 90 : 20);
-      armAll('.product-features__item', 'up', { stagger: 60, max: 4 });
+      armOne('.product-features__list', 'up', 40);
       armOne('.product-tabs__card', 'up', 0);
       armOne('.kit__card', 'up', 0);
-      armAll('.kit__item', 'up', { stagger: 55, max: 4 });
       armAll('.product-related .product-card', 'up', { stagger: 65, max: 4 });
     }
 
@@ -185,8 +191,9 @@ function initCinematic(root, addCleanup) {
     if (scope.querySelector('.config-view')) {
       const small = window.matchMedia('(max-width: 1023px)').matches;
       armOne('.config-left__card', small ? 'up' : 'left', 0);
-      armOne('.config-builder', small ? 'up' : 'right', small ? 90 : 20);
-      armAll('.config-left__features li', 'up', { stagger: 70, max: 3 });
+      armOne('.config-left__features li', 'up', 60);
+      armOne('.config-panel__title', 'up', 40);
+      armOne('.config-panel__sub', 'up', 80);
       armAll('.config-tile', 'up', { stagger: 45, max: 5 });
       armOne('.build-summary', 'up', 140);
     }
@@ -200,7 +207,6 @@ function initCinematic(root, addCleanup) {
     // Account / auth
     armOne('.account-nav', 'up', 0);
     armOne('.account-panel', 'up', 80);
-    armAll('.order-card', 'up', { stagger: 60, max: 4 });
     armOne('.auth-card', 'up', 0);
     armOne('.auth-side', 'right', 40);
 
@@ -226,23 +232,11 @@ function initCinematic(root, addCleanup) {
     armOne('.install-form', 'up', 60);
     armAll('.policy-card', 'up', { stagger: 80, max: 4 });
     armOne('.faq-search, .support-search', 'up', 0);
-    armAll('.accordion__item', 'up', { stagger: 30, max: 6 });
 
     // Extra page-level choreography
-    armAll('.site-footer .footer-socials a', 'up', { stagger: 50, max: 4 });
-    armAll('.site-footer .footer-mnav__btn', 'up', { stagger: 60, max: 3 });
     armAll('.search-cat', 'up', { stagger: 55, max: 6 });
-    armAll('.product-thumb', 'scale', { stagger: 35, max: 4 });
-    armAll('.product-hero__variants .variant-pill', 'up', { stagger: 35, max: 4 });
-    armAll('.product-tabs__list .tab', 'up', { stagger: 40, max: 6 });
-    armAll('.checkout-form__step', 'scale', { stagger: 80, max: 3 });
-    armAll('.account-stat', 'up', { stagger: 50, max: 4 });
-    armAll('.contact-info__list li', 'left', { stagger: 50, max: 5 });
-    armAll('.install-detail', 'up', { stagger: 60, max: 4 });
     armAll('.policy-links a', 'left', { stagger: 40, max: 6 });
     armAll('.faq-group', 'up', { stagger: 70, max: 4 });
-    armAll('.contact-form .field, .install-form .field, .warranty-form .field, .auth-form .field, .checkout-form .field', 'up', { stagger: 35, max: 8 });
-    armAll('.fmb-banner__actions .btn', 'up', { stagger: 60, max: 3 });
 
     // Empty states everywhere
     armAll('.empty-state', 'scale', { stagger: 0, max: 1 });
@@ -309,6 +303,7 @@ function initReveals(root, addCleanup) {
   const nodes = Array.from(root.querySelectorAll('[data-reveal], [data-reveal-group] > *')).filter((el) => {
     if (el.closest('.home-hero--static, .home-blog, .cat-showcase')) return false;
     if (el.classList.contains('rd-reveal') || el.classList.contains('rd-anim') || el.classList.contains('rd-words')) return false;
+    if (el.querySelector('.rd-anim, .rd-words')) return false;
     return true;
   }).slice(0, 80);
   if (!nodes.length) return;
