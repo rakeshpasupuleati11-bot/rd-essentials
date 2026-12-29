@@ -601,3 +601,6 @@ Verification:
 - 320/360/390 Merchandise label single-line inside card; recent cards full titles + fitment wrap; feature items transform none.
 - npm run build passed; python tests/smoke.py passed; zero overflow 320-1440 key routes.
 
+
+- initReveals now skips elements inside rd-anim ancestors; feature cards resolve to transform none (verified).
+

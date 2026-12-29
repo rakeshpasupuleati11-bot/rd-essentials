@@ -304,6 +304,7 @@ function initReveals(root, addCleanup) {
     if (el.closest('.home-hero--static, .home-blog, .cat-showcase')) return false;
     if (el.classList.contains('rd-reveal') || el.classList.contains('rd-anim') || el.classList.contains('rd-words')) return false;
     if (el.querySelector('.rd-anim, .rd-words')) return false;
+    if (el.closest('.rd-anim, .rd-words')) return false;
     return true;
   }).slice(0, 80);
   if (!nodes.length) return;
