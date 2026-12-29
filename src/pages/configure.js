@@ -95,7 +95,7 @@ export function renderConfigure({ query = {} } = {}) {
   const mobileTotalEl = el('strong', { class: 'config-mobile-bar__total-value' }, formatPrice(0));
   const mobileAddBtn = button('Add Build to Cart', { variant: 'primary', iconName: 'cart', iconRight: false, attrs: { class: 'btn btn--primary config-mobile-bar__add' } });
   mobileAddBtn.disabled = true;
-  const mobileBar = el('div', { class: 'config-mobile-bar', role: 'region', 'aria-label': 'Build summary' }, [
+  const mobileBar = el('div', { class: 'config-mobile-bar', role: 'region', 'aria-label': 'Build summary', hidden: true }, [
     el('div', { class: 'config-mobile-bar__total' }, [el('span', {}, 'Build total'), mobileTotalEl]),
     mobileAddBtn,
   ]);
@@ -212,6 +212,7 @@ export function renderConfigure({ query = {} } = {}) {
     }
     addBtn.disabled = !items.length;
     mobileAddBtn.disabled = !items.length;
+    mobileBar.hidden = !items.length;
     addBtn.querySelector('span').textContent = items.length ? `Add Build to Cart (${formatPrice(total)})` : 'Add Build to Cart';
     mobileAddBtn.querySelector('span').textContent = items.length ? `Add Build (${items.length})` : 'Add Build';
   }

@@ -765,8 +765,9 @@
   background: #111112;
   color: #fff;
   z-index: var(--z-drawer);
-  transform: translateX(102%);
-  transition: transform 0.3s var(--ease);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s var(--ease), visibility 0s linear 0.3s;
   display: flex;
   flex-direction: column;
   overflow: auto;
@@ -774,6 +775,8 @@
 }
 .drawer.is-open {
   transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s var(--ease), visibility 0s;
 }
 .drawer__head {
   display: flex;

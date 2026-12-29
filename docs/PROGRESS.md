@@ -576,3 +576,15 @@ Done:
 Verification:
 - npm run build passed; python tests/smoke.py passed; verified rdMediaReveal on shop cards, rdGallerySwap on product gallery thumb switch, hero CTA animation end state, zero overflow.
 
+
+## 2026-12-26 - Mobile responsive correction + animation offset root-cause fix
+Done:
+- Fixed global animation offset root cause: mobile media overrides of rd-left/right/up outranked is-inview; is-inview now forces neutral transform/opacity/clip-path with !important; reduced word translation.
+- Product cards: removed title line-clamp and fitment ellipsis on mobile; full titles/compatibility wrap naturally.
+- Find My Bike prompt actions stack at 320px; support strip min-width/wrapping; configure sticky mobile bar hidden until build has items.
+- Closed drawer no longer creates tablet overflow (visibility hidden + html overflow-x clip; 1024px home overflow 3px -> 0).
+Verification:
+- Full mobile audit 32 routes at 390/320: zero residual transforms, zero overflow, zero clipped/outside text (after fixes).
+- Interaction states 320/360: filter drawer, All Brands panel, quick view, populated cart/checkout all fit viewport; quick view 44px close + sticky actions.
+- npm run build passed; python tests/smoke.py passed; key routes zero overflow at 320/360/375/390/393/412/430/480/768/1024/1280/1440.
+
