@@ -2,6 +2,7 @@ import './styles/index.css';
 import { applyStudioMask } from './components/catalogue-media.js';
 import { ROUTES } from './data/routes.js';
 import { createRouter } from './utils/router.js';
+import { stripBase } from './utils/base.js';
 import { applySeo, PAGE_DESCRIPTIONS } from './utils/seo.js';
 import { createSiteHeader } from './components/site-header.js';
 import { createSiteFooter } from './components/site-footer.js';
@@ -194,7 +195,7 @@ function buildPagePlaceholder(pathname = '/') {
   ]);
 }
 
-main.replaceChildren(buildPagePlaceholder(window.location.pathname));
+main.replaceChildren(buildPagePlaceholder(stripBase(window.location.pathname)));
 
 let currentPage = null;
 let routeSeq = 0;

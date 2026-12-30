@@ -10,7 +10,7 @@ import {
   subscribe,
 } from '../state/store.js';
 import { getMake, getYearOptions } from '../data/index.js';
-import { withBase } from '../utils/base.js';
+import { withBase, stripBase } from '../utils/base.js';
 
 function navigate(path) {
   const event = new CustomEvent('rd:navigate', { detail: { path }, cancelable: true });
@@ -112,9 +112,10 @@ export function createGarage() {
         activateGarageBike(bike);
         toast(`${bikeLabel(bike)} selected from My Garage`);
         close();
-        if (window.location.pathname === '/') {
+        const routePath = stripBase(window.location.pathname);
+        if (routePath === '/') {
           navigate('/find-my-bike');
-        } else if (window.location.pathname.startsWith('/find-my-bike')) {
+        } else if (routePath.startsWith('/find-my-bike')) {
           window.history.replaceState({}, '', withBase('/find-my-bike'));
           window.dispatchEvent(new PopStateEvent('popstate'));
         }
@@ -166,7 +167,7 @@ export function createGarage() {
       else clearBikeSelection();
       toast('Motorcycle removed from My Garage');
       close();
-      if (window.location.pathname.startsWith('/find-my-bike')) navigate('/find-my-bike');
+      if (stripBase(window.location.pathname).startsWith('/find-my-bike')) navigate('/find-my-bike');
     });
     const clearBtn = el('button', { type: 'button', class: 'btn btn--ghost btn--sm garage-pop__clear' }, [icon('close', { size: 14 }), el('span', {}, 'Clear Active Selection')]);
     clearBtn.addEventListener('click', () => {
