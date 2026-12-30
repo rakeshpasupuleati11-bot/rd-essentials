@@ -263,7 +263,7 @@ export function renderShop({ params = {}, query = {} } = {}) {
       el('ul', { class: 'shop-filters__cats' }, [
         el('li', {}, el('a', { href: '/shop', class: state.category ? '' : 'is-active' }, [el('span', {}, 'All Products'), el('em', {}, String(products.length))])),
         ...categories.map((c) =>
-          el('li', {}, el('a', { href: `/shop/${c.slug}`, class: state.category === c.slug ? 'is-active' : '' }, [el('span', {}, c.label), el('em', {}, String(c.count))])),
+          el('li', {}, el('a', { href: c.slug === 'merchandise' ? '/merchandise' : `/shop/${c.slug}`, class: state.category === c.slug ? 'is-active' : '' }, [el('span', {}, c.label), el('em', {}, String(c.count))])),
         ),
       ]),
     ]),

@@ -80,7 +80,7 @@ function createSearchableSelect({ id, label, placeholder, getOptions, getLabel, 
   }
 
   function openMenu() {
-    if (disabled) return;
+    if (disabled || open) return;
     open = true;
     menu.hidden = false;
     input.setAttribute('aria-expanded', 'true');
@@ -137,9 +137,6 @@ function createSearchableSelect({ id, label, placeholder, getOptions, getLabel, 
       if (open) closeMenu();
     }
   });
-  document.addEventListener('mousedown', (event) => {
-    if (open && !wrap.contains(event.target)) closeMenu();
-  });
   input.addEventListener('blur', () => {
     window.setTimeout(() => {
       if (open && !wrap.contains(document.activeElement)) closeMenu();
@@ -162,6 +159,7 @@ function createSearchableSelect({ id, label, placeholder, getOptions, getLabel, 
     setDisabled(next) {
       disabled = next;
       input.disabled = next;
+      input.placeholder = next ? placeholder : label === 'Bike Model' ? 'Search bike model' : 'Select model year';
       wrap.classList.toggle('is-disabled', next);
       if (next) closeMenu();
     },
@@ -176,6 +174,7 @@ export function createBikeFinder(heading = 'h2') {
   const productsBySlug = (slug) => getProductBySlug(slug);
 
   const state = { make: '', model: '', year: '', yearLabel: '', yearVerified: false };
+  const needle = el('i');
   let resultToken = 0;
 
   const resultSummary = el('p', { class: 'finder-results__summary', 'aria-live': 'polite' });
@@ -281,6 +280,8 @@ export function createBikeFinder(heading = 'h2') {
 
   function renderResults() {
     const token = ++resultToken;
+    const angle = state.year ? -24 : state.model ? -67 : state.make ? -108 : -155;
+    needle.style.setProperty('--dial-angle', angle + 'deg');
     const make = makeById(state.make);
     if (!make || !state.model || !state.year) {
       renderDefault();
@@ -302,7 +303,7 @@ export function createBikeFinder(heading = 'h2') {
         resultState.replaceChildren();
         if (!matches.length) {
           resultGrid.classList.remove('finder-results__grid--odd');
-        resultGrid.replaceChildren(emptyState({
+          resultGrid.replaceChildren(emptyState({
             iconName: 'search',
             title: 'No compatible products found',
             text: `No RD Essentials products are currently listed for the ${make.label} ${state.model} with the selected model year.`,
@@ -430,7 +431,7 @@ export function createBikeFinder(heading = 'h2') {
       title: ['Find Products for ', accent('Your Bike.')],
       text: 'Choose your manufacturer, model and year to see matching products.',
       id: 'finder-heading', heading,
-    }), el('div', { class: 'finder-dial', 'aria-hidden': 'true' }, el('i'))]),
+    }), el('div', { class: 'finder-dial', 'aria-hidden': 'true' }, needle)]),
     panel,
     note,
     results,

@@ -37,7 +37,7 @@ export function renderMerchandise() {
       el('p', { class: 'merch-page__policy' }, [icon('info', { size: 16 }), el('span', {}, 'No exchange and no refund on merch.')]),
     ]),
     productGrid(merch),
-    el('div', { class: 'merch-page__foot' }, demoNote('Demo prototype â€” merchandise orders are simulated in this browser only. No exchange and no refund on merch.')),
+    el('div', { class: 'merch-page__foot' }, demoNote('Demo prototype — merchandise orders are simulated in this browser only. No exchange and no refund on merch.')),
   ]));
 
   return { element: el('div', { class: 'merch-view' }, [hero, gridSection]), title: 'Merchandise' };

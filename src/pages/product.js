@@ -235,7 +235,7 @@ export function renderProduct({ params = {} } = {}) {
   const topBar = el('div', { class: 'product-top theme-dark' }, el('div', { class: 'container' }, breadcrumbs([
     { label: 'Home', href: '/' },
     { label: 'Products', href: '/shop' },
-    { label: product.categoryLabel, href: `/shop/${product.category}` },
+    { label: product.categoryLabel, href: product.category === 'merchandise' ? '/merchandise' : `/shop/${product.category}` },
     { label: product.title },
   ], { light: true })));
 

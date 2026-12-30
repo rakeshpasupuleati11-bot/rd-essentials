@@ -170,7 +170,7 @@ export function quickViewModal(product) {
         el('span', { class: 'price price--lg' }, formatPrice(firstVariant.price ?? product.price)),
         product.variants.length > 1 ? el('span', { class: 'product-card__from' }, `${product.variants.length} options`) : null,
       ]),
-      stats.count ? el('p', { class: 'quick-view__rating' }, [starRating(stats.average, { size: 14 }), el('span', {}, `${stats.average.toFixed(1)} A� ${stats.count} demo review${stats.count === 1 ? '' : 's'}`)]) : null,
+      stats.count ? el('p', { class: 'quick-view__rating' }, [starRating(stats.average, { size: 14 }), el('span', {}, `${stats.average.toFixed(1)} · ${stats.count} demo review${stats.count === 1 ? '' : 's'}`)]) : null,
       fit ? el('p', { class: 'quick-view__fit' }, [icon('bike', { size: 15 }), el('span', {}, fit)]) : null,
       benefits.length
         ? el('ul', { class: 'quick-view__benefits' }, benefits.map((b) => el('li', {}, [icon('check', { size: 14 }), el('span', {}, b)])))
