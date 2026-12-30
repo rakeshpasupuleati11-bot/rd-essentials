@@ -41,3 +41,12 @@
 - Client images: all 24 copied to public/assets/images/client/; FuelX/PowerTRONIC square posters mapped to FuelX & PowerTRONIC cards/results; wide FuelX/PowerTRONIC posters on /shop/fuelx-powertronic; harness-switch/merchandise images mapped on homepage category tiles.
 - Content audit: warranty copy grammar corrected; headings/capitalization updated; old Configure references removed.
 - Tests: npm run build PASS; python tests/smoke.py PASS (30 routes, 20 mobile routes); new finder tested at 320/375/390/430/768/1024/1280/1440/1920: 6 BMW R1250GS results, 0 bike images, 0 overflow. Not deployed (explicit instruction).
+
+
+## Final UI/UX + deployment pass
+- Removed decorative photo backgrounds site-wide (hero, banners, section textures); simple charcoal/cream/white surfaces with minimal gradients.
+- Dedicated Find My Bike rebuilt with the same intelligent finder; old motorcycle placeholder/picker removed; My Garage persistence retained.
+- Variant-specific FuelX/PowerTRONIC poster switching on product detail; Harness image now contain-contained (no crop); product cards consistent 1:1 media; odd finder results centered equal width on mobile.
+- PowerTRONIC blog card image switched to PowerTRONIC wide poster; FuelX/PowerTRONIC wide showcase on category page.
+- Product card titles/fitment wrap; background overlays removed; grammar fixes.
+- Build/smoke passed; finder verified 320-1920; live deployed after commit.

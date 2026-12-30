@@ -48,3 +48,11 @@ export function clientCardImage(product) {
   }
   return '';
 }
+
+export function clientVariantImage(product, variant) {
+  if (!product || product.category !== 'fuelx-powertronic') return '';
+  const title = String(variant?.title || '').toLowerCase();
+  if (title.includes('powertronic')) return CLIENT_IMAGES.powertronic;
+  if (title.includes('fuelx')) return CLIENT_IMAGES.fuelx;
+  return '';
+}

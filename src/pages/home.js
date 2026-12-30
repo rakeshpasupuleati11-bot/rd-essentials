@@ -4,7 +4,6 @@ import { icon } from '../components/icons.js';
 import { accent, sectionHead, button } from '../components/ui.js';
 import { BLOG_POSTS } from '../data/blog.js';
 import { createBikeFinder } from '../components/bike-finder.js';
-import { CLIENT_IMAGES } from '../data/clientImages.js';
 import { getProductBySlug, listCategories } from '../data/index.js';
 import { HOME_CATEGORY_TILES } from '../data/content.js';
 import { withBase } from '../utils/base.js';
@@ -59,7 +58,7 @@ function categorySection() {
       href: CATEGORY_ROUTES[tile.slug] || tile.href || CATEGORY_FALLBACK_ROUTE,
       product,
       count: countFor(tile.slug),
-      src: ({ 'the-switch': CLIENT_IMAGES.harnessSwitch, 'the-harness': CLIENT_IMAGES.harnessSwitch, merchandise: CLIENT_IMAGES.merchandise }[tile.slug]) || product.images[Math.max(0, index)] || product.images[0],
+      src: product.images[Math.max(0, index)] || product.images[0],
     };
   }).filter(Boolean);
   if (!items.length) return null;

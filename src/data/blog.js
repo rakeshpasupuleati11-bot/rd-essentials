@@ -5,7 +5,7 @@ export const BLOG_POSTS = [
     "tag": "PowerTRONIC",
     "title": "PowerTRONIC Maps - Features, Benefits, and Use Cases",
     "date": "June 23, 2026",
-    "image": "/assets/images/brand/BUY_POWERTRONIC_AND_FUELX.png",
+    "image": "/assets/images/client/powertronic-wide.png",
     "body": "The true superpower of the PowerTRONIC performance ECU lies in its sophisticated dual-mapping capabilities, which put race-track engineering right onto your handlebars. A key feature of these pre-loaded maps is the ability to switch between them on the fly, allowing riders to change the bike's personality instantly without stopping the engine. The primary benefit of Map 1 is optimized power delivery for relaxed street riding and fuel efficiency, while Map 2 unlocks aggressive ignition timing and an extended rev limit for maximum horsepower. Ideal use cases range from daily city commuting where you need smooth, predictable throttle response, to weekend track days where you want to instantly toggle to a high-performance map to blast down the straights and shave seconds off your lap times.",
     "ctaPath": "/product/fuelx-powertronic",
     "sourceUrl": "https://rdessentials.com/blogs/rd-essentials-blogs/powertronic-maps-features-benefits-and-use-cases"

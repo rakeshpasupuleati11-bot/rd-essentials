@@ -191,6 +191,7 @@ export function createBikeFinder() {
   function renderDefault() {
     resultTitle.textContent = 'Find Products for Your Bike.';
     resultSummary.textContent = '';
+    resultGrid.classList.remove('finder-results__grid--odd');
     resultGrid.replaceChildren();
     resultState.hidden = false;
     resultState.replaceChildren(el('div', { class: 'finder-state finder-state--default' }, [
@@ -298,7 +299,8 @@ export function createBikeFinder() {
         resultState.hidden = true;
         resultState.replaceChildren();
         if (!matches.length) {
-          resultGrid.replaceChildren(emptyState({
+          resultGrid.classList.remove('finder-results__grid--odd');
+        resultGrid.replaceChildren(emptyState({
             iconName: 'search',
             title: 'No compatible products found',
             text: `No RD Essentials products are currently listed for the ${make.label} ${state.model} with the selected model year.`,
@@ -306,6 +308,7 @@ export function createBikeFinder() {
           }));
           return;
         }
+        resultGrid.classList.toggle('finder-results__grid--odd', matches.length % 2 === 1);
         resultGrid.replaceChildren(...matches.map(resultCard));
         setBikeSelection({
           make: state.make,

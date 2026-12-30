@@ -1,5 +1,6 @@
 // Product detail page (/product/:slug): gallery, variants, cart/wishlist, tabs, related products.
 import { el } from '../utils/dom.js';
+import { clientVariantImage } from '../data/clientImages.js';
 import { icon } from '../components/icons.js';
 import {
   button,
@@ -254,7 +255,7 @@ export function renderProduct({ params = {} } = {}) {
 
   /* ---------- Gallery ---------- */
   const imageCount = product.images.length;
-  const mainImg = productImage(product, { index: imageIndex, eager: true, alt: product.title, className: 'product-hero__main-img' });
+  const mainImg = productImage(product, { index: imageIndex, eager: true, alt: product.title, className: 'product-hero__main-img', src: clientVariantImage(product, variant) });
   mainImg.setAttribute('fetchpriority', 'high');
   const mainFrame = el('button', { type: 'button', class: `product-hero__main${product.hasAlpha ? ' is-alpha' : ' is-photo'}`, 'aria-label': 'Zoom product image' }, [
     mainImg,
@@ -327,6 +328,14 @@ export function renderProduct({ params = {} } = {}) {
           stockChip.textContent = v.available === false ? 'Out of Stock' : 'In Stock';
           stockChip.className = `chip ${v.available === false ? 'chip--red' : 'chip--green'} product-hero__stock`;
           syncSku();
+          const variantImg = clientVariantImage(product, v);
+          if (variantImg && !mainImg.src.endsWith(variantImg)) {
+            mainImg.classList.remove('is-switching');
+            void mainImg.offsetWidth;
+            mainImg.classList.add('is-switching');
+            mainImg.src = variantImg;
+            setTimeout(() => mainImg.classList.remove('is-switching'), 360);
+          }
           if (purchaseSync) purchaseSync();
           renderVariants();
         });
