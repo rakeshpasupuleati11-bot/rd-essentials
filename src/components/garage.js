@@ -112,7 +112,9 @@ export function createGarage() {
         activateGarageBike(bike);
         toast(`${bikeLabel(bike)} selected from My Garage`);
         close();
-        if (window.location.pathname.startsWith('/find-my-bike')) {
+        if (window.location.pathname === '/') {
+          navigate('/find-my-bike');
+        } else if (window.location.pathname.startsWith('/find-my-bike')) {
           window.history.replaceState({}, '', withBase('/find-my-bike'));
           window.dispatchEvent(new PopStateEvent('popstate'));
         }
