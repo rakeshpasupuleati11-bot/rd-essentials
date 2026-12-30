@@ -1,3 +1,4 @@
+import { withBase } from '../utils/base.js';
 // Product detail page (/product/:slug): gallery, variants, cart/wishlist, tabs, related products.
 import { el } from '../utils/dom.js';
 import { clientVariantImage } from '../data/clientImages.js';
@@ -33,8 +34,6 @@ import {
   getReviews,
   getReviewStats,
   addReview,
-  getRecentlyViewed,
-  pushRecentlyViewed,
   getUser,
   getBikeSelection,
   subscribe,
@@ -63,19 +62,6 @@ function pinEstimate(raw) {
   return { ok: true, pin };
 }
 
-function recentlyViewedSection(product) {
-  const items = getRecentlyViewed()
-    .filter((s) => s !== product.slug)
-    .map((s) => getProductBySlug(s))
-    .filter(Boolean)
-    .slice(0, 6);
-  if (!items.length) return null;
-  return el('section', { class: 'section section--cream recent', 'aria-label': 'Recently viewed products' }, el('div', { class: 'container' }, [
-    el('div', { class: 'product-related__head' }, el('h2', { class: 'section-title section-title--rule' }, ['Recently ', el('span', { class: 'accent' }, 'Viewed.')])),
-    el('div', { class: 'recent__grid', 'data-reveal-group': 'true' }, items.map((p) => productGrid([p]).firstChild)),
-  ]));
-}
-
 function buildProductSeo(product, productUrl) {
   const origin = window.location.origin;
   const abs = (src) => {
@@ -92,7 +78,7 @@ function buildProductSeo(product, productUrl) {
   const jsonLd = [
     {
       '@type': 'Product',
-      '@id': `${origin}${productUrl}#product`,
+      '@id': `${origin}${withBase(productUrl)}#product`,
       name: product.title,
       description: desc,
       category: product.categoryLabel,
@@ -104,32 +90,24 @@ function buildProductSeo(product, productUrl) {
         priceCurrency: product.currency || 'INR',
         price: low,
         availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-        url: `${origin}${productUrl}`,
+        url: `${origin}${withBase(productUrl)}`,
         seller: { '@type': 'Organization', name: 'RD Essentials' },
       },
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-        { '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}/shop` },
-        { '@type': 'ListItem', position: 3, name: product.categoryLabel, item: `${origin}/shop/${product.category}` },
-        { '@type': 'ListItem', position: 4, name: product.cardTitle || product.title, item: `${origin}${productUrl}` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}${withBase('/')}` },
+        { '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}${withBase('/shop')}` },
+        { '@type': 'ListItem', position: 3, name: product.categoryLabel, item: `${origin}${withBase('/shop')}/${product.category}` },
+        { '@type': 'ListItem', position: 4, name: product.title, item: `${origin}${withBase(productUrl)}` },
       ],
     },
     ...(faqs.length
       ? [{ '@type': 'FAQPage', mainEntity: faqs.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })) }]
       : []),
   ];
-  return { title: product.cardTitle || product.title, description: desc, path: productUrl, type: 'product', image: product.images[0], jsonLd };
-}
-
-function titleNode(title) {
-  if (title.startsWith('FlashX')) {
-    const rest = title.slice('FlashX'.length);
-    return [el('span', {}, ['Fla', el('span', { class: 'accent' }, 's'), 'h', el('span', { class: 'accent' }, 'X')]), rest];
-  }
-  return title;
+  return { title: product.title, description: desc, path: productUrl, type: 'product', image: product.images[0], jsonLd };
 }
 
 // Shared category application banner using the six supplied application visuals,
@@ -164,7 +142,7 @@ function productBanner(product) {
       ]),
       el('figure', { class: 'product-banner__product' }, productImage(product, {
         className: 'product-banner__product-img',
-        alt: `${product.cardTitle || product.title} — genuine catalogue product`,
+        alt: `${product.title} — genuine catalogue product`,
         eager: true,
       })),
     ]),
@@ -250,7 +228,7 @@ export function renderProduct({ params = {} } = {}) {
     { label: 'Home', href: '/' },
     { label: 'Products', href: '/shop' },
     { label: product.categoryLabel, href: `/shop/${product.category}` },
-    { label: shortTitle(product) },
+    { label: product.title },
   ], { light: true })));
 
   /* ---------- Gallery ---------- */
@@ -263,7 +241,7 @@ export function renderProduct({ params = {} } = {}) {
   ]);
   mainFrame.addEventListener('click', () => {
     const content = el('div', { class: 'product-zoom' }, [
-      el('div', { class: 'product-zoom__frame' }, el('img', { src: product.images[imageIndex] || product.images[0], alt: product.title, width: '1200', height: '1200', decoding: 'async' })),
+      el('div', { class: 'product-zoom__frame' }, el('img', { src: mainImg.currentSrc || mainImg.src, alt: product.title, width: '1200', height: '1200', decoding: 'async' })),
       el('p', { class: 'muted small' }, imageCount > 1 ? 'Use the thumbnails on the product page to view other angles.' : product.title),
     ]);
     openModal({ title: product.title, content, size: 'lg' });
@@ -329,13 +307,7 @@ export function renderProduct({ params = {} } = {}) {
           stockChip.className = `chip ${v.available === false ? 'chip--red' : 'chip--green'} product-hero__stock`;
           syncSku();
           const variantImg = clientVariantImage(product, v);
-          if (variantImg && !mainImg.src.endsWith(variantImg)) {
-            mainImg.classList.remove('is-switching');
-            void mainImg.offsetWidth;
-            mainImg.classList.add('is-switching');
-            mainImg.src = variantImg;
-            setTimeout(() => mainImg.classList.remove('is-switching'), 360);
-          }
+          if (variantImg && product.images.includes(variantImg)) selectImage(product.images.indexOf(variantImg));
           if (purchaseSync) purchaseSync();
           renderVariants();
         });
@@ -496,7 +468,7 @@ export function renderProduct({ params = {} } = {}) {
   }
   renderGarageStatus();
   const catEl = el('p', { class: 'product-hero__cat', 'data-hero-anim': 'true' }, [el('span', { class: 'slash', 'aria-hidden': 'true' }, '//'), product.categoryLabel]);
-  const titleEl = el('h1', { class: 'product-hero__title', 'data-hero-anim': 'true' }, titleNode(product.title));
+  const titleEl = el('h1', { class: 'product-hero__title', 'data-hero-anim': 'true' }, product.title);
   const summaryEl = summaryText ? el('p', { class: 'product-hero__sub', 'data-hero-anim': 'true' }, summaryText) : null;
   const pricingEl = el('div', { class: 'product-hero__pricing', 'data-hero-anim': 'true' }, [
     el('div', { class: 'product-hero__price' }, [priceEl, wasEl]),
@@ -557,7 +529,10 @@ export function renderProduct({ params = {} } = {}) {
   ]);
 
   /* ---------- Feature strip ---------- */
-  const features = FAMILY_FEATURES[product.family] || FAMILY_FEATURES[product.category] || FAMILY_FEATURES.flashx;
+  const features = product.slug === 'dp-brake-pads-for-benelli-bn302'
+    ? [{ icon: 'layers', title: 'Organic Brake Pads', text: 'Benelli BN 302' },
+       { icon: 'spark', title: 'Low Dust & Noise', text: 'Organic compound' }]
+    : FAMILY_FEATURES[product.family] || FAMILY_FEATURES[product.category] || FAMILY_FEATURES.flashx;
   const featureStrip = el('section', { class: 'product-features', 'aria-label': 'Product highlights' }, el('div', { class: 'container' }, el('ul', { class: 'product-features__list', 'data-reveal-group': 'true' }, features.map((f) => el('li', { class: 'product-features__item' }, [
     el('span', { class: 'product-features__icon' }, icon(f.icon || 'bolt', { size: 22 })),
     el('span', {}, [el('strong', {}, f.title), el('span', {}, f.text)]),
@@ -952,7 +927,7 @@ export function renderProduct({ params = {} } = {}) {
   }
 
   /* ---------- Recently viewed ---------- */
-  const recentSection = recentlyViewedSection(product);
+
 
   /* ---------- Related ---------- */
   const related = getRelatedProducts(product, 4);
@@ -965,7 +940,7 @@ export function renderProduct({ params = {} } = {}) {
       ]))
     : null;
 
-  const root = el('div', { class: 'product-view' }, [topBar, productBanner(product), hero, featureStrip, tabsSection, kitSection, recentSection, relatedSection, el('div', { class: 'container product-demo' }, demoNote('Demo prototype — cart, wishlist, reviews and orders are stored in this browser only.')), mobileBar]);
+  const root = el('div', { class: 'product-view' }, [topBar, productBanner(product), hero, featureStrip, tabsSection, kitSection, relatedSection, el('div', { class: 'container product-demo' }, demoNote('Demo prototype — cart, wishlist, reviews and orders are stored in this browser only.')), mobileBar]);
 
   const unsubscribeGarage = subscribe((type) => {
     if (type === 'bike') renderGarageStatus();
@@ -974,10 +949,9 @@ export function renderProduct({ params = {} } = {}) {
 
   return {
     element: root,
-    title: product.cardTitle || product.title,
+    title: product.title,
     seo: buildProductSeo(product, productUrl),
     init() {
-      pushRecentlyViewed(product.slug);
       mainFrame.querySelector('img').addEventListener('error', () => {}, { once: true });
       if (typeof IntersectionObserver === 'function') {
         mobileBar.hidden = true;

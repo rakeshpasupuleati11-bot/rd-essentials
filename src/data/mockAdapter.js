@@ -8,10 +8,17 @@ import {
   getMakeByLabel,
   modelMatches,
   formatYearRange,
-  rangeOverlaps,
 } from './bikes.js';
 
-const PRODUCTS = catalogue.products.slice();
+import { clientCardImage, clientVariantImage } from './clientImages.js';
+
+function catalogueProduct(product) {
+  const primary = clientCardImage(product);
+  if (!primary) return product;
+  const alternatives = product.variants.map(v => clientVariantImage(product, v)).filter(Boolean);
+  return { ...product, images: [...new Set([primary, ...alternatives, ...product.images])] };
+}
+const PRODUCTS = catalogue.products.map(catalogueProduct);
 const CATEGORIES = catalogue.categories;
 const CATEGORY_COUNTS = catalogue.categoryCounts || {};
 const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
@@ -134,9 +141,9 @@ export function getRelatedProducts(product, limit = 6) {
   sameBike.forEach(push);
   // Companion products from the other families
   getProductsBySlugs(FEATURED_SLUGS).forEach((p) => {
-    if (p.category !== product.category) push(p);
+    if (p.universal && p.category !== product.category) push(p);
   });
-  same.forEach(push);
+  if (product.category === 'merchandise') same.forEach(push);
   PRODUCTS.filter((p) => p.category === 'merchandise').forEach(push);
   return picks.slice(0, limit);
 }
@@ -159,8 +166,12 @@ export function getYearOptions(makeId, model) {
     if (!p.fitment.makes.some((m) => m.key === makeId)) continue;
     if (!modelMatches(p.fitment.bikeText, model)) continue;
     if (p.fitment.years) {
-      const label = formatYearRange(p.fitment.years);
-      ranges.set(label, { value: `${p.fitment.years.min}-${p.fitment.years.max}`, label });
+      const { min, max } = p.fitment.years;
+      if (!Number.isInteger(min) || !Number.isInteger(max) || min < 1900 || max > 2100) continue;
+      for (let year = min; year <= max; year++) {
+        const label = String(year);
+        ranges.set(label, { value: label, label });
+      }
     }
   }
   const options = [{ value: 'any', label: 'Any year' }];
@@ -182,7 +193,7 @@ function matchBike(product, { makeId, model, yearRange }) {
   if (product.universal) return true;
   if (!product.fitment.makes.some((m) => m.key === makeId)) return false;
   if (!model || !modelMatches(product.fitment.bikeText, model)) return false;
-  if (yearRange && product.fitment.years && !rangeOverlaps(product.fitment.years, yearRange)) return false;
+  if (yearRange && (!product.fitment.years || product.fitment.years.min > yearRange.min || product.fitment.years.max < yearRange.max)) return false;
   return true;
 }
 
@@ -249,7 +260,7 @@ export function getFitmentStatus(product, selection = {}) {
     const yearLabel = selection.year && selection.year !== 'any' ? String(selection.year).replace('-', ' – ') : '';
     return {
       status: 'compatible',
-      label: `Fits your ${bikeLabel}${yearLabel ? ` (${yearLabel})` : ''}`,
+      label: yearLabel ? `Fits your ${bikeLabel} (${yearLabel})` : `Listed for ${bikeLabel} · Check model year`,
       detail: yearLabel
         ? 'Listed for your motorcycle and selected model year in the RD Essentials fitment catalogue.'
         : `Listed for your ${bikeLabel} in the RD Essentials fitment catalogue.`,
@@ -265,7 +276,7 @@ export function getFitmentStatus(product, selection = {}) {
       label: `Not listed for your ${bikeLabel} (${selectedYear})`,
       detail: years
         ? `This product is listed for ${bikeLabel} model years ${years}, which does not match the year in your garage.`
-        : 'This product does not match the model year in your garage.',
+        : 'Year not verified. Contact support to confirm fitment before ordering.',
       bikeLabel,
     };
   }

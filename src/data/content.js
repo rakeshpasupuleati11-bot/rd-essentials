@@ -210,9 +210,9 @@ export const FAQ_GROUPS = [
 // Homepage "Shop by Category" showcase (real product images from the local catalogue).
 export const HOME_CATEGORY_TILES = [
   { slug: 'flashx', label: 'FlashX', tagline: 'Hazard flash module', description: 'Plug-and-play hazard flash module with 60 on-board blink patterns and a water-resistant design.', href: '/shop/flashx', imageSlug: 'flashx-for-hero-xpulse-200', variant: 'dark' },
-  { slug: 'dp-brake-pads', label: 'DP Brake Pads', tagline: 'Sintered stopping power', description: 'Sintered and ceramic brake pads for dependable stopping power, low dust and long life.', href: '/shop/dp-brake-pads', imageSlug: 'dp-brake-pads-for-bmw-r1250gs', variant: 'light' },
+  { slug: 'dp-brake-pads', label: 'DP Brake Pads', tagline: 'Motorcycle brake pads', description: 'Sintered and ceramic brake pads for dependable stopping power, low dust and long life.', href: '/shop/dp-brake-pads', imageSlug: 'dp-brake-pads-for-bmw-r1250gs', variant: 'light' },
   { slug: 'the-switch', label: 'The Switch', tagline: 'Universal handlebar switch', description: 'Universal handlebar switch for auxiliary lights, horn and hazard control.', href: '/shop/the-switch', imageSlug: 'the-switch', imageIndex: 1, variant: 'dark' },
-  { slug: 'the-harness', label: 'The Harness', tagline: 'Plug & play wiring harness', description: 'Plug-and-play auxiliary light wiring harness — no splicing or cutting.', href: '/shop/the-harness', imageSlug: 'the-harness', variant: 'light' },
+  { slug: 'the-harness', label: 'The Harness', tagline: 'Plug-and-play wiring harness', description: 'Plug-and-play auxiliary light wiring harness — no splicing or cutting.', href: '/shop/the-harness', imageSlug: 'the-harness', variant: 'light' },
   { slug: 'idle-control-valve', label: 'Idle Control Valve', tagline: 'Tool-free billet adjuster', description: 'Manual idle control valve with a direct-body, tool-free billet adjuster thumb screw.', href: '/shop/idle-control-valve', imageSlug: 'manual-idle-control-valve-for-hero-xpulse-200-2v-xpulse-200-4v-honda-cbr-250', imageIndex: 1, variant: 'light' },
   { slug: 'merchandise', label: 'Merchandise', tagline: 'Official RD riding gear', description: 'Official RD Essentials and Race Dynamics merch — tees, caps and riding essentials.', href: '/merchandise', imageSlug: 'race-dynamics-t-shirt-dark-grey', variant: 'light' },
 ];

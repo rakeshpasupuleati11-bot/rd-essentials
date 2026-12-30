@@ -169,7 +169,7 @@ function createSearchableSelect({ id, label, placeholder, getOptions, getLabel, 
   };
 }
 
-export function createBikeFinder() {
+export function createBikeFinder(heading = 'h2') {
   uid += 1;
   const makes = getMakes();
   const makeById = (id) => makes.find((m) => m.id === id) || null;
@@ -189,6 +189,7 @@ export function createBikeFinder() {
   ]);
 
   function renderDefault() {
+    results.hidden = true;
     resultTitle.textContent = 'Find Products for Your Bike.';
     resultSummary.textContent = '';
     resultGrid.classList.remove('finder-results__grid--odd');
@@ -202,6 +203,7 @@ export function createBikeFinder() {
   }
 
   function renderLoading() {
+    results.hidden = false;
     resultState.hidden = false;
     resultState.replaceChildren(el('div', { class: 'finder-state finder-state--loading', role: 'status' }, [
       el('span', { class: 'finder-spinner', 'aria-hidden': 'true' }),
@@ -230,7 +232,7 @@ export function createBikeFinder() {
     if (product.universal) return 'Universal Fit';
     const make = makeById(state.make);
     const bike = `${make ? make.label : ''} ${state.model}`.trim();
-    if (state.year === 'any' || !state.yearVerified) return `Verified fit for ${bike} · Model year not verified`;
+    if (state.year === 'any' || !state.yearVerified) return `Listed for ${bike} · Check year`;
     return `Verified fit for ${bike} (${state.yearLabel})`;
   }
 
@@ -295,7 +297,7 @@ export function createBikeFinder() {
           : `Products Listed for ${make.label} ${state.model}`;
         resultSummary.textContent = state.yearVerified
           ? `Model year: ${state.yearLabel}`
-          : (state.year === 'any' ? 'Model-year compatibility not verified for this model — showing all listed fits.' : '');
+          : (state.year === 'any' ? 'Confirm your model year before ordering.' : '');
         resultState.hidden = true;
         resultState.replaceChildren();
         if (!matches.length) {
@@ -309,6 +311,7 @@ export function createBikeFinder() {
           return;
         }
         resultGrid.classList.toggle('finder-results__grid--odd', matches.length % 2 === 1);
+        resultGrid.dataset.count = String(matches.length);
         resultGrid.replaceChildren(...matches.map(resultCard));
         setBikeSelection({
           make: state.make,
@@ -351,12 +354,12 @@ export function createBikeFinder() {
       if (!state.make || !state.model) return [];
       const raw = getYearOptions(state.make, state.model);
       if (raw.length <= 1) {
-        return [{ value: 'any', label: 'All listed years (model year not verified)', search: 'all listed years any' }];
+        return [{ value: 'any', label: 'Year not verified', search: 'all listed years any' }];
       }
       return raw.map((o, i) => ({
         value: o.value,
         label: o.value === 'any' ? 'All listed years' : o.label,
-        meta: o.value === 'any' ? '' : 'Verified range',
+        meta: o.value === 'any' ? '' : 'Model year',
       }));
     },
     onSelect: (option) => {
@@ -403,7 +406,7 @@ export function createBikeFinder() {
     const savedYear = saved.year || 'any';
     const valid = opts.some((o) => o.value === savedYear) ? savedYear : 'any';
     const label = valid === 'any'
-      ? (opts.length <= 1 ? 'All listed years (model year not verified)' : 'All listed years')
+      ? (opts.length <= 1 ? 'Year not verified' : 'All listed years')
       : (opts.find((o) => o.value === valid)?.label || '');
     yearSelect.setValue(valid, label);
     state.year = valid;
@@ -419,14 +422,14 @@ export function createBikeFinder() {
     modelSelect.element,
     yearSelect.element,
   ]);
-  const note = el('p', { class: 'finder__note' }, [icon('shield', { size: 15 }), el('span', {}, 'Compatibility uses verified RD Essentials catalogue fitment data. Model-year results are shown only where manufacturing years are verified for that model.')]);
+  const note = el('p', { class: 'finder__note' }, [icon('shield', { size: 15 }), el('span', {}, 'Only catalogue-listed years are shown. If your year is unverified, confirm fitment before ordering.')]);
 
   const section = el('section', { class: 'section section--cream finder', id: 'find-your-bike', 'aria-labelledby': 'finder-heading' }, el('div', { class: 'container' }, [
     el('div', { class: 'finder__head' }, sectionHead({
       label: 'Find Your Bike',
       title: ['Find Products for ', accent('Your Bike.')],
-      text: 'Select your bike manufacturer, model and model year to instantly see every compatible RD Essentials product.',
-      id: 'finder-heading',
+      text: 'Choose your manufacturer, model and year to see matching products.',
+      id: 'finder-heading', heading,
     })),
     panel,
     note,

@@ -36,7 +36,7 @@ const PRICE_PRESETS = [
 
 const CATEGORY_BLURBS = {
   flashx: 'Plug-and-play hazard flash modules for a wide range of motorcycles.',
-  'dp-brake-pads': 'Sintered and ceramic brake pads for dependable stopping power.',
+  'dp-brake-pads': 'Find brake pads for your motorcycle and riding needs.',
   'idle-control-valve': 'Manual idle control valves with a tool-free billet adjuster.',
   'fuelx-powertronic': 'Fuel-injection optimizers and performance ECUs from Race Dynamics.',
   'the-switch': 'Universal handlebar switch for auxiliary lights, horn and hazard control.',
@@ -401,7 +401,7 @@ export function renderShop({ params = {}, query = {} } = {}) {
         if (state.model && !modelMatches(p.fitment.bikeText, state.model)) return false;
         if (state.year !== 'any') {
           const range = parseYearValue(state.year);
-          if (p.fitment.years && range && !overlaps(p.fitment.years, range)) return false;
+          if (range && (!p.fitment.years || !overlaps(p.fitment.years, range))) return false;
         }
         return true;
       });

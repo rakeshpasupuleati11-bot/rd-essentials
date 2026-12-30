@@ -456,38 +456,6 @@
 }
 
 /* Simple, clean backgrounds (no decorative photography) */
-.home-hero__bg { background: none !important; }
-.home-hero--static {
-  background: linear-gradient(135deg, #111214 0%, #1b1b1e 60%, #2a1518 100%) !important;
-}
-.page-hero,
-.product-banner,
-.shop-page,
-.merch-final,
-.support-install,
-.about-intro,
-.about-families,
-.shop-cats,
-.home-blog,
-.support-strip,
-.product-hero,
-.product-tabs,
-.product-related,
-.recent,
-.kit { background-image: none !important; }
-.product-banner__bg { display: none !important; }
-.product-banner {
-  background: linear-gradient(120deg, #151517 0%, #202023 100%) !important;
-}
-.about-intro, .support-install, .merch-final, .shop-cats, .home-blog, .support-strip { background-color: var(--cream) !important; }
-.about-families { background-color: var(--ink) !important; }
-.blog-view .page-hero { background: var(--cream) !important; background-image: none !important; }
-.shop-page { background-color: var(--cream) !important; }
-.product-hero, .product-tabs, .product-related, .recent { background-color: var(--cream) !important; }
-@media (min-width: 768px) {
-  .shop-hero { background: var(--ink) !important; }
-  .page-hero--picker { background: var(--ink) !important; }
-}
 /* Product image containment + consistent media boxes */
 .product-card__media { aspect-ratio: 1 / 1 !important; }
 .product-card__media .product-img,
@@ -507,11 +475,3 @@
     width: calc(50% - 6px);
   }
 }
-
-/* Strong-specificity background cleanup */
-.home-hero--static .home-hero__bg { background: none !important; background-image: none !important; }
-.section.shop-page { background-image: none !important; background-color: var(--cream) !important; }
-.section.support-install,
-.section.about-intro { background-image: none !important; background-color: var(--cream) !important; }
-.section.about-families { background-image: none !important; background-color: var(--ink) !important; }
-.section.merch-final { background-image: none !important; background-color: var(--cream) !important; }

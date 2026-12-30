@@ -130,7 +130,7 @@ def run(base_url: str, headed: bool) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
 
     with sync_playwright() as play:
-        browser = play.chromium.launch(headless=not headed)
+        browser = play.chromium.launch(headless=not headed, channel=os.getenv('RD_BROWSER') or None)
         # Reduced motion keeps GSAP reveal elements visible immediately so assertions and
         # screenshots are deterministic; the GSAP layer is progressive enhancement.
         context = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
@@ -234,12 +234,12 @@ def run(base_url: str, headed: bool) -> int:
         expect(page.locator(".hero-benefits").count() == 0, "Home: hero benefits strip still present")
         expect(page.locator(".hero-strip, .feature-bar").count() == 0, "Home: extra strip present")
         expect(page.locator(".best-sellers, .merch-editorial, .flashx-feature").count() == 0, "Home: removed showcase sections still present")
-        expect(page.locator(".cat-showcase").count() == 1, "Home: interactive category showcase missing")
-        expect(page.locator(".cat-showcase__tab").count() == 6, "Home: category showcase should list six categories")
+        expect(page.locator(".race-grid").count() == 1, "Home: interactive category showcase missing")
+        expect(page.locator(".race-card").count() == 6, "Home: category showcase should list six categories")
         expect(page.locator(".finder").count() == 1 and page.locator(".finder__panel").count() == 1, "Home: Find Your Bike finder missing")
         expect(page.locator(".trust-section").count() == 1, "Home: shop with confidence section missing")
         home_order = page.evaluate("Array.from(document.querySelectorAll('main .home > section')).map(s => s.className)")
-        expect(len(home_order) == 5 and "home-hero" in home_order[0] and "finder" in home_order[1] and "shop-cats" in home_order[2] and "home-blog" in home_order[3] and "trust-section" in home_order[4], f"Home: section order wrong ({home_order})")
+        expect(len(home_order) == 5 and "home-hero" in home_order[0] and "finder" in home_order[1] and "race" in home_order[2] and "home-blog" in home_order[3] and "trust-section" in home_order[4], f"Home: section order wrong ({home_order})")
         page.locator(".site-nav__link", has_text="Shop").first.click()
         page.wait_for_url(re.compile(r"/shop$"))
         expect(wait_heading("Shop All Products"), "Nav click: /shop heading wrong")
@@ -622,7 +622,7 @@ def run(base_url: str, headed: bool) -> int:
         expect(badge_after == badge_before + kit_items, f"Kit: add-all added {badge_after - badge_before}, expected {kit_items}")
         expect("no bundle discount" in page.locator(".kit__note").inner_text().lower(), "Kit: no-discount note missing")
         page.locator(".product-related").scroll_into_view_if_needed()
-        expect(page.locator(".recent__grid").count() == 1, "Recently viewed: section missing after visiting another product")
+        expect(page.locator(".recent__grid").count() == 0, "Recently viewed must stay removed")
         check_clean("Product enhancements")
 
         # 16f. Cart coupon: invalid, apply, discount, remove.

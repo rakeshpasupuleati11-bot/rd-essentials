@@ -1,3 +1,4 @@
+import { clientVariantImage } from '../data/clientImages.js';
 // Demo client-side store for the approval prototype.
 // All state lives in localStorage under rd_demo_* keys and is explicitly demo-only:
 // there is no backend, no real payment and no real account system.
@@ -64,7 +65,7 @@ export function cartLines() {
       cardTitle: shortTitle(product),
       price: variant.price,
       qty: Math.min(10, Math.max(1, line.qty)),
-      image: product.images[0],
+      image: clientVariantImage(product, variant) || product.images[0],
       hasAlpha: product.hasAlpha,
       category: product.category,
       lineTotal: variant.price * Math.min(10, Math.max(1, line.qty)),

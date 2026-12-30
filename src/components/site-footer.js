@@ -124,7 +124,7 @@ export function createSiteFooter() {
     el('ul', { class: 'footer-contact', id: 'footer-col-contact' }, [
       el('li', {}, [icon('mail', { size: 16 }), el('a', { href: `mailto:${CONTACT.email}` }, CONTACT.email)]),
       ...CONTACT.phones.map((phone) => el('li', {}, [icon('phone', { size: 16 }), el('a', { href: `tel:${phone.replace(/\s+/g, '')}` }, phone)])),
-      el('li', {}, [icon('mapPin', { size: 16 }), el('span', {}, CONTACT.addressLines.join(', '))]),
+      el('li', {}, [icon('mapPin', { size: 16 }), el('span', {}, CONTACT.addressLines.map(line => line.replace(/,+$/, '')).join(', '))]),
       el('li', {}, [icon('clock', { size: 16 }), el('span', {}, 'Mon–Sat, 10 AM – 6 PM')]),
     ]),
   ]);

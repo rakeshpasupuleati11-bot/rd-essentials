@@ -4,7 +4,7 @@ import { icon } from '../components/icons.js';
 import { createBikeFinder } from '../components/bike-finder.js';
 
 export function renderFindMyBike() {
-  const finder = createBikeFinder();
+  const finder = createBikeFinder('h1');
   const support = el('section', { class: 'section section--paper fmb-support', 'aria-label': 'Fitment and rider support' }, el('div', { class: 'container' }, supportCards()));
   return { element: el('div', { class: 'fmb-view' }, [finder.element, support]), title: 'Find My Bike' };
 }
