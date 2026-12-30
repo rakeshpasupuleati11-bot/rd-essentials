@@ -1,4 +1,5 @@
 // Shop listing (/shop and /shop/:category): sidebar filters, sorting, search-in-shop, load more.
+import { packageArt } from '../components/catalogue-media.js';
 import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
 import { button, sectionHead, emptyState, breadcrumbs, toast } from '../components/ui.js';
@@ -93,9 +94,14 @@ export function renderShop({ params = {}, query = {} } = {}) {
   const images = category ? [category.slug] : ['flashx', 'the-switch', 'dp-brake-pads'];
   const display = el('div', { class: 'shop-display', 'aria-hidden': 'true' });
   for (const key of images) {
+    const art = packageArt(key);
+    if (art) {
+      display.append(art);
+      continue;
+    }
     const tile = HOME_CATEGORY_TILES.find(t => t.slug === key);
     const sources = key === 'fuelx-powertronic' ? [CLIENT_IMAGES.fuelx, CLIENT_IMAGES.powertronic]
-      : tile ? [getProductBySlug(tile.imageSlug).images[key === 'the-switch' ? 0 : tile.imageIndex || 0]] : [];
+      : tile ? [getProductBySlug(tile.imageSlug).images[tile.imageIndex || 0]] : [];
     for (const src of sources) display.append(el('img', { src, alt: '', decoding: 'async' }));
   }
   hero.querySelector('.container').append(display);

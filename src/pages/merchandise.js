@@ -1,4 +1,5 @@
 // Official Merchandise (/merchandise): hero + policy note + full merch grid.
+import { CLIENT_IMAGES } from '../data/clientImages.js';
 import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
 import { breadcrumbs, button, demoNote } from '../components/ui.js';
@@ -20,7 +21,10 @@ export function renderMerchandise() {
         ]),
         el('p', { class: 'merch-hero__note' }, [icon('info', { size: 16 }), el('span', {}, 'Please note: no exchange and no refund on merch.')]),
       ]),
-      el('figure', { class: 'merch-final__media', 'data-reveal': 'true' }, el('img', { src: '/assets/images/hero/merch-hero.webp', alt: 'Official RD Essentials merchandise — T-shirt, cap and balaclava', width: '900', height: '570', loading: 'eager', decoding: 'async' })),
+      el('figure', { class: 'merch-final__media', 'data-reveal': 'true' }, [
+        el('img', { src: CLIENT_IMAGES.apparel, alt: 'RD Essentials T-shirts', decoding: 'async' }),
+        el('img', { src: CLIENT_IMAGES.merchandise, alt: 'Race Dynamics cap and face covering', decoding: 'async' }),
+      ]),
     ]),
   ]);
 
@@ -33,7 +37,7 @@ export function renderMerchandise() {
       el('p', { class: 'merch-page__policy' }, [icon('info', { size: 16 }), el('span', {}, 'No exchange and no refund on merch.')]),
     ]),
     productGrid(merch),
-    el('div', { class: 'merch-page__foot' }, demoNote('Demo prototype — merchandise orders are simulated in this browser only. No exchange and no refund on merch.')),
+    el('div', { class: 'merch-page__foot' }, demoNote('Demo prototype â€” merchandise orders are simulated in this browser only. No exchange and no refund on merch.')),
   ]));
 
   return { element: el('div', { class: 'merch-view' }, [hero, gridSection]), title: 'Merchandise' };

@@ -10,13 +10,14 @@ import {
   formatYearRange,
 } from './bikes.js';
 
-import { clientCardImage, clientVariantImage } from './clientImages.js';
+import { CLIENT_IMAGES, clientCardImage, clientVariantImage } from './clientImages.js';
 
 function catalogueProduct(product) {
   const primary = clientCardImage(product);
-  if (!primary) return product;
+  const poster = product.category === 'flashx' ? CLIENT_IMAGES.flashProducts : null;
+  if (!primary && !poster) return product;
   const alternatives = product.variants.map(v => clientVariantImage(product, v)).filter(Boolean);
-  return { ...product, images: [...new Set([primary, ...alternatives, ...product.images])] };
+  return { ...product, images: [...new Set([primary, ...alternatives, ...product.images, poster].filter(Boolean))] };
 }
 const PRODUCTS = catalogue.products.map(catalogueProduct);
 const CATEGORIES = catalogue.categories;

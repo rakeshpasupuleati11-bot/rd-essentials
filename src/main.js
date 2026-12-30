@@ -1,4 +1,5 @@
 import './styles/index.css';
+import { applyStudioMask } from './components/catalogue-media.js';
 import { ROUTES } from './data/routes.js';
 import { createRouter } from './utils/router.js';
 import { applySeo, PAGE_DESCRIPTIONS } from './utils/seo.js';
@@ -8,6 +9,8 @@ import { closeModal } from './components/ui.js';
 import { initMotion, refreshMotion } from './animations/motion.js';
 import { loadFullCatalogue } from './data/index.js';
 import { el } from './utils/dom.js';
+
+document.addEventListener('load', applyStudioMask, true);
 
 // Route-level code splitting: each page module is fetched on first visit, then cached.
 const LOADERS = {

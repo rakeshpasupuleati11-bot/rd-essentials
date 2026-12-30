@@ -1,4 +1,5 @@
 // Homepage — recreated in HTML/CSS from the approved performance-riding homepage reference.
+import { packageArt } from '../components/catalogue-media.js';
 import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
 import { accent, sectionHead, button } from '../components/ui.js';
@@ -43,7 +44,7 @@ function categorySection() {
       : product.images[tile.imageIndex || 0] || product.images[0];
     return el('a', { class: 'race-card', href: CATEGORY_ROUTES[tile.slug] || tile.href || CATEGORY_FALLBACK_ROUTE }, [
       el('span', { class: 'race-photo race-photo--' + tile.slug },
-        el('img', { src, alt: '', width: '220', height: '160', loading: 'lazy', decoding: 'async' })),
+        packageArt(tile.slug) || el('img', { src, alt: '', width: '220', height: '160', loading: 'lazy', decoding: 'async' })),
       el('div', {}, [
         el('h3', {}, tile.slug === 'idle-control-valve' ? 'Manual Idle Control Valve' : tile.label),
         el('p', {}, tile.tagline),

@@ -197,3 +197,57 @@ body :is(.blog-card,.blog-article-page) :is(.blog-card__media,.blog-article__med
   body .blog-view .blog-card--featured .blog-card__media {height:100%!important;max-height:none!important;aspect-ratio:auto!important;position:relative;align-self:stretch}
   body .blog-card--featured .blog-card__media img {position:absolute;inset:0}
 }
+
+/* All shared mastheads now sit on light silver, including legacy dark themes. */
+body main .page-hero.theme-dark {
+  color:#111419!important;
+  --dark-text:#111419;
+  --dark-muted:#39424b;
+}
+body main .page-hero.theme-dark :is(.page-hero__title,.page-hero__title *, .eyebrow,.eyebrow span,.crumbs,.crumbs *,.page-hero__text,.page-hero__text *, .page-hero__notice) {
+  color:#16191d!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+body main .page-hero.theme-dark :is(.page-hero__text,.crumbs,.crumbs *) {color:#37404a!important;opacity:1!important}
+body main .page-hero.theme-dark .crumbs a:hover {color:#af1021!important}
+body main .page-hero.theme-dark :focus-visible {outline-color:#ba1324}
+body main .page-hero.theme-dark::before,body main .page-hero.theme-dark::after {content:none!important}
+body main .page-hero .watermark {opacity:.04!important}
+body .shop-display {mix-blend-mode:normal}
+.shop-display > :is(img,.pack-window) {flex:1 1 0;min-width:0;max-width:100%}
+.pack-window {position:relative;display:block;container-type:size;height:100%;width:100%;overflow:hidden}
+body :is(.shop-display,.race-photo,.product-banner__product) .pack-window img {
+  position:absolute;top:50%;left:50%;width:min(350cqw,315cqh);height:auto;
+  max-height:none;max-width:none;rotate:none;filter:none;mix-blend-mode:normal;
+  translate:-50% -45%;clip-path:polygon(40.8% 16.5%,59.6% 16.5%,59.6% 31%,60.3% 32%,60% 73%,40.2% 73%,40% 32%,40.8% 31%);
+}
+body :is(.shop-display,.race-photo,.product-banner__product) .pack-window--the-switch img {
+  width:min(470cqw,350cqh);translate:-60% -40.3%;clip-path:polygon(52.2% 15%,67.75% 15.3%,67.75% 65.5%,52.2% 65.5%);
+}
+body :is(.shop-display,.race-photo,.product-banner__product) .pack-window--the-harness img {
+  width:min(390cqw,340cqh);translate:-38.1% -40.7%;clip-path:polygon(27% 14.5%,49.2% 14.5%,49.2% 66.7%,27% 66.7%);
+}
+.pack-window {filter:drop-shadow(0 4px 4px #0002)}
+.product-banner .product-banner__product {grid-template: minmax(0,1fr)/minmax(0,1fr);align-self:center}
+.product-banner .product-banner__product-img {width:100%;height:100%;max-height:100%;background:transparent!important}
+body :is(.product-banner__product,.shop-display,.product-zoom__frame,.product-hero__main,.race-photo,.quick-view__media,.kit__media) img {
+  mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-origin:content-box;
+}
+body .product-view .product-hero__main.is-photo,body .product-zoom .product-zoom__frame {
+  background:radial-gradient(ellipse at center,#fff,#eff2f5)!important;
+}
+body .product-hero__main img,body .product-zoom__frame img {background:transparent!important}
+
+@media(max-width:767px) {
+  .product-banner .product-banner__product {height:clamp(88px,25vw,122px)}
+  .product-banner .product-banner__inner {padding-right:32%}
+}
+
+body .merch-final .merch-final__media {
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  aspect-ratio:2.08;width:100%;overflow:hidden;border-radius:14px;
+  padding:0;min-height:0;background:#da1926;
+}
+body .merch-final .merch-final__media img {
+  width:100%;height:100%;min-width:0;min-height:0;max-height:none;object-fit:cover;
+  object-position:center;filter:none;background:transparent!important;
+}

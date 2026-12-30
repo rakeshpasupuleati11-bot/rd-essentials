@@ -1,3 +1,4 @@
+import { packageArt } from '../components/catalogue-media.js';
 import { withBase } from '../utils/base.js';
 // Product detail page (/product/:slug): gallery, variants, cart/wishlist, tabs, related products.
 import { el } from '../utils/dom.js';
@@ -147,7 +148,7 @@ function productBanner(product) {
         el('p', { class: 'product-banner__title' }, cfg.title),
         el('p', { class: 'product-banner__note' }, 'Illustrative context · Genuine product shown'),
       ]),
-      el('figure', { class: 'product-banner__product' }, productImage(product, {
+      el('figure', { class: 'product-banner__product' }, packageArt(product.category, 'product-banner__product-img') || productImage(product, {
         className: 'product-banner__product-img',
         alt: `${product.title} — genuine catalogue product`,
         eager: true,
