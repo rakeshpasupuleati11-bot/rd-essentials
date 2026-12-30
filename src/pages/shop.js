@@ -2,7 +2,7 @@
 import { packageArt } from '../components/catalogue-media.js';
 import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
-import { button, sectionHead, emptyState, breadcrumbs, toast } from '../components/ui.js';
+import { button, sectionHead, emptyState, breadcrumbs, toast, accent } from '../components/ui.js';
 import {
   getProductBySlug,
   listProducts,
@@ -582,7 +582,27 @@ export function renderShop({ params = {}, query = {} } = {}) {
       ]))
     : null;
 
-  const root = el('div', { class: 'shop-view' }, [hero, el('div', { class: 'cat-pills-wrap' }, el('div', { class: 'container' }, pillRow)), clientShowcase, body]);
+  const rangeItems = [
+    ['DieselTRONIC', CLIENT_IMAGES.dieseltronic, ''],
+    ['R200', CLIENT_IMAGES.r200, ''],
+    ['Dyno', CLIENT_IMAGES.dyno, ''],
+    ['FFM', CLIENT_IMAGES.ffm, ''],
+    ['Speed Adapter', CLIENT_IMAGES.speedAdapter, ''],
+    ['Speed Governor', CLIENT_IMAGES.speedGovernor, ''],
+    ['Track', CLIENT_IMAGES.track, ''],
+    ['VPMS', CLIENT_IMAGES.vpmsWide, ' range-card--wide'],
+  ];
+  const rangeShowcase = !slug
+    ? el('section', { class: 'section section--cream range-showcase', 'aria-label': 'RD performance product range' }, el('div', { class: 'container' }, [
+        sectionHead({ label: 'RD Performance Range', title: ['More from ', accent('Race Dynamics.')], text: 'Additional performance products from the RD Essentials range. Contact RD Essentials for availability and vehicle compatibility.' }),
+        el('div', { class: 'range-showcase__grid' }, rangeItems.map(([name, src, mod]) => el('figure', { class: `range-card${mod}` }, [
+          el('span', { class: 'range-card__media' }, el('img', { src, alt: `${name} by Race Dynamics`, loading: 'lazy', decoding: 'async' })),
+          el('figcaption', {}, name),
+        ]))),
+      ]))
+    : null;
+
+  const root = el('div', { class: 'shop-view' }, [hero, el('div', { class: 'cat-pills-wrap' }, el('div', { class: 'container' }, pillRow)), clientShowcase, rangeShowcase, body]);
 
   const unsubscribe = subscribe((type) => {
     if (type === 'bike') renderGarageApply();
