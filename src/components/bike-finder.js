@@ -6,9 +6,11 @@ import { icon } from './icons.js';
 import { button, toast, sectionHead, accent, emptyState } from './ui.js';
 import { getMakes, getYearOptions, getFitmentMatches, formatPrice, getProductBySlug } from '../data/index.js';
 import { clientCardImage } from '../data/clientImages.js';
-import { addToCart, getBikeSelection, setBikeSelection } from '../state/store.js';
+import { addToCart, getBikeSelection, clearBikeSelection, saveGarageBike, activateGarageBike, isBikeSaved } from '../state/store.js';
 
 let uid = 0;
+// Temporary finder selection survives SPA navigation but never localStorage/refresh.
+let tempFinderSelection = null;
 
 function createSearchableSelect({ id, label, placeholder, getOptions, getLabel, onSelect, onSearch }) {
   const listId = `${id}-listbox`;
@@ -187,7 +189,61 @@ export function createBikeFinder(heading = 'h2') {
     resultGrid,
   ]);
 
+  const saveBtn = button('Save to My Garage', { variant: 'outline', size: 'sm', iconName: 'shield', iconRight: false, attrs: { class: 'btn btn--outline btn--sm finder__save' } });
+  const clearBtn = button('Clear Selection', { variant: 'ghost', size: 'sm', iconName: 'refresh', iconRight: false, attrs: { class: 'btn btn--ghost btn--sm finder__clear' } });
+  const actions = el('div', { class: 'finder__actions', hidden: true }, [saveBtn, clearBtn]);
+
+  function currentSelection() {
+    const make = makeById(state.make);
+    if (!make || !state.model || !state.year) return null;
+    return { make: state.make, makeLabel: make.label, model: state.model, year: state.year, label: `${make.label} ${state.model}` };
+  }
+
+  function updateActions() {
+    const any = Boolean(state.make || state.model || state.year);
+    const sel = currentSelection();
+    actions.hidden = !any;
+    saveBtn.hidden = !sel;
+    if (sel) {
+      const saved = isBikeSaved(sel);
+      saveBtn.disabled = saved;
+      saveBtn.classList.toggle('is-saved', saved);
+      saveBtn.querySelector('span').textContent = saved ? 'Saved to My Garage' : 'Save to My Garage';
+      saveBtn.setAttribute('aria-label', saved ? `${sel.label} is saved to My Garage` : `Save ${sel.label} to My Garage`);
+    }
+  }
+
+  saveBtn.addEventListener('click', () => {
+    const sel = currentSelection();
+    if (!sel) return;
+    saveGarageBike(sel);
+    activateGarageBike(sel);
+    updateActions();
+    toast(`${sel.label} saved to My Garage`);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    resultToken += 1;
+    state.make = '';
+    state.model = '';
+    state.year = '';
+    state.yearLabel = '';
+    state.yearVerified = false;
+    tempFinderSelection = null;
+    makeSelect.clear();
+    modelSelect.clear();
+    yearSelect.clear();
+    modelSelect.setDisabled(true);
+    yearSelect.setDisabled(true);
+    clearBikeSelection();
+    needle.style.setProperty('--dial-angle', '-155deg');
+    renderDefault();
+    updateActions();
+    toast('Bike selection cleared');
+  });
+
   function renderDefault() {
+    updateActions();
     results.hidden = true;
     resultTitle.textContent = 'Find Products for Your Bike.';
     resultSummary.textContent = '';
@@ -284,6 +340,7 @@ export function createBikeFinder(heading = 'h2') {
     needle.style.setProperty('--dial-angle', angle + 'deg');
     const make = makeById(state.make);
     if (!make || !state.model || !state.year) {
+      tempFinderSelection = null;
       renderDefault();
       return;
     }
@@ -296,6 +353,8 @@ export function createBikeFinder(heading = 'h2') {
         resultTitle.textContent = state.yearVerified
           ? `Compatible Products for ${make.label} ${state.model}`
           : `Products Listed for ${make.label} ${state.model}`;
+        tempFinderSelection = selection;
+        updateActions();
         resultSummary.textContent = state.yearVerified
           ? `Model year: ${state.yearLabel}`
           : (state.year === 'any' ? 'Confirm your model year before ordering.' : '');
@@ -314,13 +373,6 @@ export function createBikeFinder(heading = 'h2') {
         resultGrid.classList.toggle('finder-results__grid--odd', matches.length % 2 === 1);
         resultGrid.dataset.count = String(matches.length);
         resultGrid.replaceChildren(...matches.map(resultCard));
-        setBikeSelection({
-          make: state.make,
-          makeLabel: make.label,
-          model: state.model,
-          year: state.year,
-          label: `${make.label} ${state.model}`,
-        });
       } catch {
         if (token !== resultToken) return;
         renderError();
@@ -394,7 +446,7 @@ export function createBikeFinder(heading = 'h2') {
   yearSelect.setDisabled(true);
 
   // Restore previous selection where available.
-  const saved = getBikeSelection();
+  const saved = tempFinderSelection || getBikeSelection();
   if (saved && makeById(saved.make) && makeById(saved.make).models.includes(saved.model)) {
     const make = makeById(saved.make);
     makeSelect.setValue(make.id, make.label);
@@ -417,11 +469,13 @@ export function createBikeFinder(heading = 'h2') {
   } else {
     renderDefault();
   }
+  updateActions();
 
   const panel = el('div', { class: 'finder__panel' }, [
     makeSelect.element,
     modelSelect.element,
     yearSelect.element,
+    actions,
   ]);
   const note = el('p', { class: 'finder__note' }, [icon('shield', { size: 15 }), el('span', {}, 'Only catalogue-listed years are shown. If your year is unverified, confirm fitment before ordering.')]);
 

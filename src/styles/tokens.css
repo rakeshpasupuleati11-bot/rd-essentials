@@ -27,6 +27,9 @@
   /* Brand */
   --red: #e3222d;
   --brand-red: var(--red);
+  --rd-red: #e3222d;
+  --primary: var(--rd-red);
+  --accent: var(--rd-red);
   --red-dark: #b81a23;
   --brand-red-dark: var(--red-dark);
   --red-deep: #8a1118;

@@ -339,26 +339,104 @@ export function removeAddress(id) {
   emit('address');
 }
 
-/* ---------------- Bike selection ---------------- */
-export function getBikeSelection() {
-  const sel = read(STORAGE_KEYS.bike, null);
-  if (!sel || !sel.make || !sel.model) return null;
-  return sel;
+/* ---------------- Bike selection / My Garage ----------------
+   Temporary finder selection is in-memory only (cleared on refresh).
+   Explicitly saved garage bikes persist in localStorage under STORAGE_KEYS.garage.
+   Saved bikes are never auto-activated after refresh. */
+let activeBikeSelection = null;
+
+function validBike(sel) {
+  return Boolean(sel && typeof sel === 'object' && sel.make && sel.model);
 }
 
+function sameBike(a, b) {
+  if (!validBike(a) || !validBike(b)) return false;
+  return String(a.make) === String(b.make) && String(a.model) === String(b.model) && String(a.year || 'any') === String(b.year || 'any');
+}
+
+function normalizeBike(sel) {
+  return {
+    make: sel.make,
+    makeLabel: sel.makeLabel || '',
+    model: sel.model,
+    year: sel.year || 'any',
+    label: sel.label || '',
+  };
+}
+
+export function getBikeSelection() {
+  return validBike(activeBikeSelection) ? activeBikeSelection : null;
+}
+
+// Sets only the in-memory active selection (not persisted).
 export function setBikeSelection(selection) {
-  write(STORAGE_KEYS.bike, selection);
+  activeBikeSelection = validBike(selection) ? normalizeBike(selection) : null;
   emit('bike');
 }
 
 export function clearBikeSelection() {
-  write(STORAGE_KEYS.bike, null);
+  activeBikeSelection = null;
   emit('bike');
+}
+
+export function getGarageBikes() {
+  const list = read(STORAGE_KEYS.garage, []);
+  return Array.isArray(list) ? list.filter(validBike).map(normalizeBike) : [];
+}
+
+export function isBikeSaved(selection) {
+  return getGarageBikes().some((b) => sameBike(b, selection));
+}
+
+export function saveGarageBike(selection) {
+  if (!validBike(selection)) return null;
+  const entry = normalizeBike(selection);
+  const list = getGarageBikes();
+  const idx = list.findIndex((b) => sameBike(b, entry));
+  if (idx >= 0) list[idx] = { ...list[idx], ...entry };
+  else list.push(entry);
+  write(STORAGE_KEYS.garage, list.slice(0, 8));
+  emit('garage');
+  return entry;
+}
+
+export function removeGarageBike(selection) {
+  if (!validBike(selection)) return;
+  write(STORAGE_KEYS.garage, getGarageBikes().filter((b) => !sameBike(b, selection)));
+  if (sameBike(activeBikeSelection, selection)) {
+    activeBikeSelection = null;
+    emit('bike');
+  }
+  emit('garage');
+}
+
+export function activateGarageBike(selection) {
+  if (!validBike(selection)) return;
+  activeBikeSelection = normalizeBike(selection);
+  emit('bike');
+}
+
+export function clearActiveBikeSelection() {
+  clearBikeSelection();
 }
 
 export function bikeMatches(selection) {
   return selection ? getFitmentMatches(selection) : [];
 }
+
+// One-time migration: legacy persisted active bike becomes a saved garage bike,
+// never an auto-active selection after refresh.
+try {
+  const legacy = read(STORAGE_KEYS.bike, null);
+  if (validBike(legacy)) {
+    const list = getGarageBikes();
+    if (!list.some((b) => sameBike(b, legacy))) {
+      list.push(normalizeBike(legacy));
+      write(STORAGE_KEYS.garage, list.slice(0, 8));
+    }
+    try { localStorage.removeItem(STORAGE_KEYS.bike); } catch { /* ignore */ }
+  }
+} catch { /* ignore storage errors */ }
 
 /* ---------------- Demo enquiries (contact / installation / warranty) ---------------- */
 function pushDemoRecord(key, record) {

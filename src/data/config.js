@@ -16,6 +16,7 @@ export const STORAGE_KEYS = {
   user: 'rd_demo_user_v1',
   orders: 'rd_demo_orders_v1',
   bike: 'rd_demo_bike_v1',
+  garage: 'rd_demo_garage_v1',
   address: 'rd_demo_address_v1',
   contacts: 'rd_demo_contacts_v1',
   warranty: 'rd_demo_warranty_v1',
