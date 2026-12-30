@@ -26,7 +26,9 @@
 :root {
   /* Brand */
   --red: #e3222d;
+  --brand-red: var(--red);
   --red-dark: #b81a23;
+  --brand-red-dark: var(--red-dark);
   --red-deep: #8a1118;
   --red-soft: rgba(227, 34, 45, 0.08);
   --red-line: rgba(227, 34, 45, 0.28);

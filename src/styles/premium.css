@@ -438,11 +438,11 @@
   color: rgba(245, 241, 236, 0.66);
 }
 .bike-picker .bike-picker__hint.is-error {
-  color: #ffb0b4;
+  color: #fff;
   font-weight: 600;
 }
 .bike-picker__selects .field.has-error .bike-combo__control {
-  border-color: #ff7b82;
+  border-color: var(--red);
   box-shadow: 0 0 0 3px rgba(255, 123, 130, 0.16);
 }
 .bike-picker select {
@@ -2165,7 +2165,7 @@ img {
   --rd-env-graphite: #1b1d20;
   --rd-env-graphite-deep: #111316;
   --rd-env-red: #e3222d;
-  --rd-env-red-deep: #b51923;
+  --rd-env-red-deep: var(--red-dark);
 }
 
 /* 02. FIND MY BIKE ? graphite showroom architecture */
@@ -2317,7 +2317,7 @@ img {
   width: auto !important;
   height: auto !important;
   z-index: -1;
-  background: radial-gradient(70% 90% at 22% 20%, #ef4a52 0%, #e3222d 38%, #b31822 100%) !important;
+  background: radial-gradient(70% 90% at 22% 20%, var(--red) 0%, #e3222d 38%, var(--red-dark) 100%) !important;
   clip-path: polygon(54% 0, 100% 0, 100% 100%, 36% 100%) !important;
   opacity: 0.97 !important;
   pointer-events: none;
@@ -2403,7 +2403,7 @@ img {
   height: 62% !important;
   border-radius: 0 !important;
   clip-path: polygon(0 0, 100% 0, 94% 100%, 16% 100%) !important;
-  background: linear-gradient(152deg, #ef4a52 0%, #e3222d 42%, #b31822 100%) !important;
+  background: linear-gradient(152deg, var(--red) 0%, #e3222d 42%, var(--red-dark) 100%) !important;
   opacity: 0.94 !important;
   filter: none !important;
   z-index: 0 !important;
@@ -2615,7 +2615,7 @@ img {
   background: linear-gradient(120deg, #191a1d 0%, #121315 55%, #1c0c0e 100%) !important;
 }
 .shop-hero--flashx::before {
-  background: linear-gradient(152deg, #ef4a52 0%, #e3222d 48%, #9f131b 100%) !important;
+  background: linear-gradient(152deg, var(--red) 0%, #e3222d 48%, var(--red-dark) 100%) !important;
   clip-path: polygon(72% 0, 100% 0, 100% 100%, 56% 100%);
   opacity: 0.9;
 }
@@ -2662,7 +2662,7 @@ img {
   background: linear-gradient(124deg, #1b1c1f 0%, #151618 56%, #190d0f 100%) !important;
 }
 .shop-hero--fuelx-powertronic::before {
-  background: linear-gradient(150deg, #f0565d 0%, #e3222d 44%, #991219 100%) !important;
+  background: linear-gradient(150deg, var(--red) 0%, #e3222d 44%, var(--red-dark) 100%) !important;
   clip-path: polygon(76% 0, 100% 0, 100% 100%, 62% 100%);
   opacity: 0.55;
 }
@@ -2670,7 +2670,7 @@ img {
   background: linear-gradient(118deg, #1d1e21 0%, #151618 52%, #190c0e 100%) !important;
 }
 .shop-hero--merchandise::before {
-  background: linear-gradient(152deg, #ef4a52 0%, #e3222d 44%, #a6151e 100%) !important;
+  background: linear-gradient(152deg, var(--red) 0%, #e3222d 44%, var(--red-dark) 100%) !important;
   clip-path: polygon(64% 0, 100% 0, 100% 100%, 44% 100%);
   opacity: 0.92;
 }
@@ -3615,7 +3615,7 @@ img {
   clip-path: none !important;
   opacity: 1 !important;
 }
-.merch-final::after { background: radial-gradient(70% 90% at 22% 20%, #ef4a52 0%, #e3222d 38%, #b31822 100%) !important; }
+.merch-final::after { background: radial-gradient(70% 90% at 22% 20%, var(--red) 0%, #e3222d 38%, var(--red-dark) 100%) !important; }
 .merch-final > .container { position: relative; z-index: 1; }
 
 /* ---------- 15. Blogs: warm ivory editorial + supplied gallery texture ---------- */

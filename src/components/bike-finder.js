@@ -355,7 +355,7 @@ export function createBikeFinder(heading = 'h2') {
       if (!state.make || !state.model) return [];
       const raw = getYearOptions(state.make, state.model);
       if (raw.length <= 1) {
-        return [{ value: 'any', label: 'Year not verified', search: 'all listed years any' }];
+        return [{ value: 'any', label: 'All listed years', meta: 'Year not verified', search: 'all listed years any' }];
       }
       return raw.map((o, i) => ({
         value: o.value,
@@ -407,7 +407,7 @@ export function createBikeFinder(heading = 'h2') {
     const savedYear = saved.year || 'any';
     const valid = opts.some((o) => o.value === savedYear) ? savedYear : 'any';
     const label = valid === 'any'
-      ? (opts.length <= 1 ? 'Year not verified' : 'All listed years')
+      ? 'All listed years'
       : (opts.find((o) => o.value === valid)?.label || '');
     yearSelect.setValue(valid, label);
     state.year = valid;

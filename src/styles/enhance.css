@@ -858,7 +858,7 @@
   box-shadow: 0 0 0 3px rgba(227, 34, 45, 0.3);
 }
 .footer-newsletter__input[aria-invalid="true"] {
-  border-color: #ff8a90;
+  border-color: var(--red);
 }
 .footer-newsletter__btn {
   flex: none;
@@ -881,7 +881,7 @@
   font-weight: 600;
 }
 .footer-newsletter__msg.is-error {
-  color: #ff9aa0;
+  color: #fff;
   font-weight: 600;
 }
 .footer-newsletter__note {

@@ -161,7 +161,10 @@
   color: var(--red-dark);
 }
 .auth-link--light {
-  color: #ff6b73;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
 }
 .auth-link--light:hover {
   color: #fff;
@@ -3805,7 +3808,7 @@
   border-top: 1px solid var(--dark-line);
 }
 .policy-side__links .auth-link {
-  color: #ff6b73;
+  color: var(--red);
   font-size: var(--fs-sm);
 }
 .policy-side__links .auth-link:hover {
@@ -4168,7 +4171,7 @@
   margin-top: 0.5rem;
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: #ff6b73;
+  color: var(--red);
 }
 .about-family:hover .about-family__cta .icon {
   transform: translateX(3px);
