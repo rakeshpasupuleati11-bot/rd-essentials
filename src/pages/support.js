@@ -88,7 +88,7 @@ function renderSupportCentre() {
   const steps = [
     { n: '01', icon: 'search', title: 'Find Your Fitment', text: 'Select your motorcycle in Find My Bike to see compatible upgrades.' },
     { n: '02', icon: 'cart', title: 'Choose Your Upgrade', text: 'Shop by category or build a complete setup with the configurator.' },
-    { n: '03', icon: 'sliders', title: 'Configure My Ride', text: 'Pick compatible products for your bike and add the full build to your cart.' },
+    { n: '03', icon: 'bike', title: 'Find Products for Your Bike', text: 'Select your bike to see compatible RD Essentials products.' },
     { n: '04', icon: 'shield', title: 'Register Your Warranty', text: 'Register FlashX for 2 years additional warranty after purchase.' },
   ];
 

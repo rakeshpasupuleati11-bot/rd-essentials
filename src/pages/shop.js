@@ -16,6 +16,7 @@ import {
 import { getBikeSelection, subscribe } from '../state/store.js';
 import { pageHero, productGrid, go } from './shared.js';
 import { withBase } from '../utils/base.js';
+import { CLIENT_IMAGES } from '../data/clientImages.js';
 
 const PAGE_SIZE = 12;
 
@@ -551,7 +552,20 @@ export function renderShop({ params = {}, query = {} } = {}) {
     ...categories.filter((c) => c.slug !== 'merchandise').map((c) => el('a', { href: `/shop/${c.slug}`, class: state.category === c.slug ? 'is-active' : '' }, c.label)),
   ]);
 
-  const root = el('div', { class: 'shop-view' }, [hero, el('div', { class: 'cat-pills-wrap' }, el('div', { class: 'container' }, pillRow)), body]);
+  const clientShowcase = slug === 'fuelx-powertronic'
+    ? el('section', { class: 'section section--cream client-showcase', 'aria-label': 'FuelX and PowerTRONIC product range' }, el('div', { class: 'container client-showcase__grid' }, [
+        el('figure', { class: 'client-showcase__item' }, [
+          el('img', { src: CLIENT_IMAGES.fuelxWide, alt: 'FuelX fuel-injection optimizer range', width: '1200', height: '600', loading: 'lazy', decoding: 'async' }),
+          el('figcaption', {}, 'FuelX'),
+        ]),
+        el('figure', { class: 'client-showcase__item' }, [
+          el('img', { src: CLIENT_IMAGES.powertronicWide, alt: 'PowerTRONIC performance ECU range', width: '1200', height: '600', loading: 'lazy', decoding: 'async' }),
+          el('figcaption', {}, 'PowerTRONIC'),
+        ]),
+      ]))
+    : null;
+
+  const root = el('div', { class: 'shop-view' }, [hero, el('div', { class: 'cat-pills-wrap' }, el('div', { class: 'container' }, pillRow)), clientShowcase, body]);
 
   const unsubscribe = subscribe((type) => {
     if (type === 'bike') renderGarageApply();

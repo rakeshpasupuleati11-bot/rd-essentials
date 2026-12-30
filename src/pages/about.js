@@ -80,7 +80,7 @@ export function renderAbout() {
     }),
     el('div', { class: 'about-values__grid' }, [
       { icon: 'bike', title: 'Find My Bike', text: 'Check compatibility for your motorcycle make, model and year before you buy.', href: '/find-my-bike', cta: 'Check Fitment' },
-      { icon: 'sliders', title: 'Configure Your Ride', text: 'Build a compatible setup across product families for your bike in one place.', href: '/configure', cta: 'Open Configurator' },
+      { icon: 'bike', title: 'Find Your Bike', text: 'Discover every RD Essentials product verified for your motorcycle in one place.', href: '/find-my-bike', cta: 'Find Products' },
       { icon: 'tool', title: 'Doorstep Installation', text: 'Installation support available in Bengaluru, Monday to Saturday. Charges apply.', href: '/installation', cta: 'Book Installation' },
       { icon: 'shield', title: 'Warranty Registration', text: 'Register your FlashX for 2 years additional warranty and review warranty by product.', href: '/warranty', cta: 'Register Warranty' },
     ].map((v) => el('a', { class: 'about-value', href: v.href }, [

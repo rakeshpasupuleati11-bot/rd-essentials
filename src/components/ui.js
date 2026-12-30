@@ -2,6 +2,7 @@
 import { el } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { formatPrice } from '../data/index.js';
+import { clientCardImage } from '../data/clientImages.js';
 import { addToCart, toggleWishlist, isWishlisted, shortTitle, getReviewStats } from '../state/store.js';
 
 /* ---------- Typography helpers ---------- */
@@ -51,8 +52,8 @@ export function arrowButton(direction, label, onClick, extraClass = '') {
 }
 
 /* ---------- Media ---------- */
-export function productImage(product, { className = '', index = 0, eager = false, alt = '' } = {}) {
-  const src = product.images[Math.min(index, product.images.length - 1)] || product.images[0];
+export function productImage(product, { className = '', index = 0, eager = false, alt = '', src: srcOverride = '' } = {}) {
+  const src = srcOverride || product.images[Math.min(index, product.images.length - 1)] || product.images[0];
   return el('img', {
     class: `product-img ${product.hasAlpha ? 'product-img--alpha' : 'product-img--photo'} ${className}`.trim(),
     src,
@@ -93,7 +94,7 @@ export function productCard(product, { badge = null, quickAdd = true, compact = 
   const fit = fitmentLabel(product);
   const media = el('a', { class: `product-card__media${product.hasAlpha ? ' is-alpha' : ' is-photo'}`, href, 'aria-label': product.title, tabindex: '-1' }, [
     badge ? el('span', { class: 'product-card__badge' }, badge) : null,
-    productImage(product),
+    productImage(product, { src: clientCardImage(product) }),
   ]);
   const priceRow = el('div', { class: 'product-card__price' }, [
     el('span', { class: 'price' }, formatPrice(product.price)),

@@ -115,7 +115,6 @@ export const PAGE_DESCRIPTIONS = {
   shop: 'Browse the full RD Essentials catalogue — FlashX hazard flash modules, DP brake pads, FuelX & PowerTRONIC, idle control valves, The Switch, The Harness and official merchandise.',
   category: 'Shop RD Essentials products by category — filter by bike, price and availability.',
   compatibility: 'Find RD Essentials products that fit your motorcycle. Select your brand, model and year to see compatible upgrades and accessories.',
-  configurator: 'Configure your RD Essentials ride setup with compatible products for your motorcycle.',
   merchandise: 'Official RD Essentials and Race Dynamics merchandise — apparel, caps and riding gear.',
   search: 'Search RD Essentials products, fitment and accessories.',
   wishlist: 'Your saved RD Essentials products.',

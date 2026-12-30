@@ -117,7 +117,10 @@ function initCinematic(root, addCleanup) {
       if (split) wordEls.push(split);
     });
 
-    // Homepage: Find Your Bike
+    // Homepage: Find Your Bike (new finder)
+    armOne('.finder__head', 'up', 0);
+    armOne('.finder__panel', 'up', 60);
+    armOne('.finder__note', 'up', 100);
     armAll('.find-bike .bike-picker__step', 'left', { stagger: 60 });
     armAll('.find-bike .make-chip', 'up', { stagger: 50, max: 5 });
     armAll('.find-bike .bike-picker__selects .bike-combo__control, .find-bike .bike-picker__selects select', 'left', { stagger: 90, start: 60 });

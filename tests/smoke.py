@@ -38,8 +38,7 @@ ROUTES = [
     ("/shop/flashx", "FlashX", True),
     ("/product/unknown-prototype-slug", "Product not found", True),
     ("/product/flashx-for-hero-xpulse-200", "FlashX for Hero Xpulse 200", True),
-    ("/find-my-bike", "Choose Your Bike.", True),
-    ("/configure", "Configure Your Ride.", True),
+    ("/find-my-bike", "Find Products", True),
     ("/merchandise", "Ride in Your Style.", True),
     ("/search", "Search Products.", True),
     ("/wishlist", "My Wishlist.", True),
@@ -71,7 +70,6 @@ MOBILE_ROUTES = [
     "/shop",
     "/product/flashx-for-hero-xpulse-200",
     "/find-my-bike",
-    "/configure",
     "/merchandise",
     "/search",
     "/wishlist",
@@ -238,10 +236,10 @@ def run(base_url: str, headed: bool) -> int:
         expect(page.locator(".best-sellers, .merch-editorial, .flashx-feature").count() == 0, "Home: removed showcase sections still present")
         expect(page.locator(".cat-showcase").count() == 1, "Home: interactive category showcase missing")
         expect(page.locator(".cat-showcase__tab").count() == 6, "Home: category showcase should list six categories")
-        expect(page.locator(".config-showcase").count() == 1, "Home: configurator showcase missing")
+        expect(page.locator(".finder").count() == 1 and page.locator(".finder__panel").count() == 1, "Home: Find Your Bike finder missing")
         expect(page.locator(".trust-section").count() == 1, "Home: shop with confidence section missing")
         home_order = page.evaluate("Array.from(document.querySelectorAll('main .home > section')).map(s => s.className)")
-        expect(len(home_order) == 6 and "home-hero" in home_order[0] and "find-bike" in home_order[1] and "shop-cats" in home_order[2] and "config-showcase" in home_order[3] and "home-blog" in home_order[4] and "trust-section" in home_order[5], f"Home: section order wrong ({home_order})")
+        expect(len(home_order) == 5 and "home-hero" in home_order[0] and "finder" in home_order[1] and "shop-cats" in home_order[2] and "home-blog" in home_order[3] and "trust-section" in home_order[4], f"Home: section order wrong ({home_order})")
         page.locator(".site-nav__link", has_text="Shop").first.click()
         page.wait_for_url(re.compile(r"/shop$"))
         expect(wait_heading("Shop All Products"), "Nav click: /shop heading wrong")
@@ -428,24 +426,10 @@ def run(base_url: str, headed: bool) -> int:
         expect(page.evaluate("localStorage.getItem('rd_demo_bike_v1')") in (None, "null"), "My Garage: removal did not clear storage")
         check_clean("My Garage")
 
-        # ---------- 10. Configurator ----------
-        page.goto(base_url + "/configure", wait_until="networkidle")
-        page.locator(".config-left").get_by_role("button", name="BMW", exact=True).click()
-        page.locator(".config-left #bike-model").fill("R 1250 GS")
-        page.locator(".config-left .bike-combo__option", has_text="R 1250 GS").first.click()
-        page.wait_for_timeout(250)
-        compatible = page.locator('.config-tile[data-status="compatible"]')
-        expect(compatible.count() >= 1, "Configurator: no compatible tiles after bike selection")
-        compatible.first.locator(".config-tile__toggle").click()
-        expect(page.locator(".build-summary__item").count() >= 1, "Configurator: build summary did not add item")
-        page.locator(".build-summary__cta").click()
-        page.wait_for_url(re.compile(r"/cart$"))
-        page.locator(".cart-row").first.wait_for(timeout=5000)
-        expect(page.locator(".cart-row").count() >= 1, "Configurator: build not added to cart")
-        check_clean("Configurator")
-        page.screenshot(path=str(OUT / "journey-cart.png"), full_page=True)
+        # ---------- 10. Configure flow removed; save demo bike for shop garage filter ----------
+        page.evaluate("localStorage.setItem('rd_demo_bike_v1', JSON.stringify({make:'bmw', model:'R 1250 GS', year:'any'}))")
 
-        # Shop filters connected to My Garage (bike saved by configurator).
+        # Shop filters connected to My Garage.
         page.goto(base_url + "/shop", wait_until="networkidle")
         apply_btn = page.locator(".shop-garage__apply")
         expect(apply_btn.count() == 1, "Shop: My Garage apply control missing")
@@ -693,7 +677,7 @@ def run(base_url: str, headed: bool) -> int:
             overflow = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
             expect(not overflow, f"Mobile 390px overflow on {path}")
             check_clean(f"Mobile {path}")
-        for shot in ("/", "/shop", "/product/flashx-for-hero-xpulse-200", "/find-my-bike", "/configure", "/cart", "/checkout", "/faq", "/contact", "/support", "/merchandise", "/about"):
+        for shot in ("/", "/shop", "/product/flashx-for-hero-xpulse-200", "/find-my-bike", "/cart", "/checkout", "/faq", "/contact", "/support", "/merchandise", "/about"):
             page.goto(base_url + shot, wait_until="networkidle")
             scroll_through()
             slug = shot.strip("/").replace("/", "-") or "home"

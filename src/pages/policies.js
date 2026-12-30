@@ -222,7 +222,7 @@ function renderWarranty() {
     ]),
     el('div', { class: 'warranty-info__card warranty-info__card--dark theme-dark' }, [
       el('h3', {}, 'FlashX Owners'),
-      el('p', {}, 'Get 2 years additional warranty — register your FlashX here.'),
+      el('p', {}, 'Get 2 additional years of warranty — register your FlashX here.'),
       el('a', { class: 'auth-link auth-link--light', href: '/shop/flashx' }, [el('span', {}, 'View FlashX'), icon('arrowRight', { size: 15 })]),
     ]),
   ]);

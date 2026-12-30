@@ -23,7 +23,7 @@ export function activeNavLabel(pathname) {
   const p = pathname || '/';
   if (p === '/' || p === '/about') return null;
   if (p.startsWith('/product/') || p.startsWith('/shop') || p === '/search' || p === '/wishlist' || p === '/cart' || p === '/checkout' || p === '/order-confirmation' || p === '/merchandise') return 'Shop';
-  if (p.startsWith('/find-my-bike') || p.startsWith('/configure')) return 'Find My Bike';
+  if (p.startsWith('/find-my-bike')) return 'Find My Bike';
   if (p.startsWith('/support') || p.startsWith('/faq') || p.startsWith('/contact') || p.startsWith('/installation') || p.startsWith('/warranty') || p.startsWith('/policies')) return 'Support';
   if (p.startsWith('/blog')) return 'Blogs';
   if (p.startsWith('/account') || p === '/login' || p === '/register' || p === '/reset-password') return null;

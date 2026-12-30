@@ -33,3 +33,11 @@
 - Physical Android/iOS device testing unavailable (Playwright Chromium emulation)
 - Lighthouse not re-run after final CSS-only fixes
 - Prototype backend/payments/auth remain simulated
+
+
+## Final client feedback pass (local, not deployed)
+- Find Your Bike section redesigned: heading "Find Your Bike", title "Find Products for Your Bike.", 3 searchable connected fields (Bike Manufacturer, Bike Model, Model Year), auto results on year selection, loading/empty/error/default states, saved selection restore, product cards with images, concise descriptions, verified compatibility indicator, price, View Product + Add to Cart; no bike images in results.
+- Configure/Customize Your Ride removed: homepage section removed, /configure route/page removed, nav/about/support/find-my-bike/product references cleaned; legacy CSS retained but unused.
+- Client images: all 24 copied to public/assets/images/client/; FuelX/PowerTRONIC square posters mapped to FuelX & PowerTRONIC cards/results; wide FuelX/PowerTRONIC posters on /shop/fuelx-powertronic; harness-switch/merchandise images mapped on homepage category tiles.
+- Content audit: warranty copy grammar corrected; headings/capitalization updated; old Configure references removed.
+- Tests: npm run build PASS; python tests/smoke.py PASS (30 routes, 20 mobile routes); new finder tested at 320/375/390/430/768/1024/1280/1440/1920: 6 BMW R1250GS results, 0 bike images, 0 overflow. Not deployed (explicit instruction).

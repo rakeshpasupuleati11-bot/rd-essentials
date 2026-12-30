@@ -58,7 +58,7 @@ export function renderFindMyBike({ query = {} } = {}) {
             heading: 'h1',
             label: 'Find Your Bike',
             light: true,
-            title: ['Choose Your Bike. ', el('br'), el('span', { class: 'accent' }, 'Find Compatible Products.')],
+            title: ['Find Products ', el('br'), el('span', { class: 'accent' }, 'for Your Bike.')],
             text: 'Pick your motorcycle brand, model and year to see the RD Essentials products listed for your bike. Your selection is saved to My Garage. The Switch and The Harness are universal fits.',
           }),
           picker.element,
@@ -88,7 +88,6 @@ export function renderFindMyBike({ query = {} } = {}) {
           el('p', { class: 'section-text' }, 'Choose a brand, model and year above — your selection is saved to My Garage and reused across product fitment checks, shop filters and the configurator.'),
           el('div', { class: 'fmb-prompt__actions' }, [
             button('Browse All Products', { href: '/shop', variant: 'primary', iconName: 'arrowRight' }),
-            button('Configure Your Ride', { href: '/configure', variant: 'outline', iconName: 'sliders', iconRight: false }),
           ]),
         ]),
         supportCards(),

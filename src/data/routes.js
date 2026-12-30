@@ -8,7 +8,6 @@ export const ROUTES = [
   { id: 'category', path: '/shop/:category', template: 'category', title: 'Shop' },
   { id: 'product', path: '/product/:slug', template: 'product', title: 'Product' },
   { id: 'find-my-bike', path: '/find-my-bike', template: 'compatibility', title: 'Find My Bike' },
-  { id: 'configure', path: '/configure', template: 'configurator', title: 'Configure Your Ride' },
   { id: 'merchandise', path: '/merchandise', template: 'merchandise', title: 'Merchandise' },
   { id: 'search', path: '/search', template: 'search', title: 'Search' },
   { id: 'wishlist', path: '/wishlist', template: 'wishlist', title: 'Wishlist' },
@@ -52,7 +51,6 @@ export const NAV_ITEMS = [
     path: '/find-my-bike',
     dropdown: [
       { label: 'Find My Bike', href: '/find-my-bike' },
-      { label: 'Configure Your Ride', href: '/configure' },
     ],
   },
   {

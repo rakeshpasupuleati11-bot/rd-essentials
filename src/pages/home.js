@@ -3,10 +3,10 @@ import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
 import { accent, sectionHead, button } from '../components/ui.js';
 import { BLOG_POSTS } from '../data/blog.js';
-import { createBikePicker } from '../components/bike-picker.js';
+import { createBikeFinder } from '../components/bike-finder.js';
+import { CLIENT_IMAGES } from '../data/clientImages.js';
 import { getProductBySlug, listCategories } from '../data/index.js';
 import { HOME_CATEGORY_TILES } from '../data/content.js';
-import { setBikeSelection, getBikeSelection } from '../state/store.js';
 import { withBase } from '../utils/base.js';
 
 function go(path) {
@@ -46,53 +46,6 @@ function heroSection() {
   ]);
 }
 
-/* ---------------- Find Your Bike ---------------- */
-function findBikeSection() {
-  const saved = getBikeSelection() || {};
-  const picker = createBikePicker({
-    initial: { make: saved.make || 'bmw', model: saved.model || '', year: saved.year || 'any' },
-    defaultLabel: 'BMW R 1250 GS',
-    counts: true,
-    onSubmit(sel) {
-      setBikeSelection(sel);
-      const params = new URLSearchParams({ make: sel.make, model: sel.model, year: sel.year });
-      go(`/find-my-bike?${params.toString()}#results`);
-    },
-  });
-
-  const howBtn = el('button', { type: 'button', class: 'link-arrow find-bike__how', 'aria-expanded': 'false' }, [icon('info', { size: 16 }), el('span', {}, 'How It Works?')]);
-  const howPanel = el('div', { class: 'find-bike__how-panel', hidden: true }, el('ol', {}, [
-    el('li', {}, [el('strong', {}, 'Choose your brand and model'), el('span', {}, 'Pick your motorcycle brand, model and model year.')]),
-    el('li', {}, [el('strong', {}, 'We check real fitment'), el('span', {}, 'Matching uses the fitment data published with each RD Essentials product.')]),
-    el('li', {}, [el('strong', {}, 'See compatible products'), el('span', {}, 'You get a list of compatible products for your bike, plus universal-fit accessories.')]),
-  ]));
-  howBtn.addEventListener('click', () => {
-    const open = howPanel.hidden;
-    howPanel.hidden = !open;
-    howBtn.setAttribute('aria-expanded', String(open));
-    howBtn.querySelector('span').textContent = open ? 'Hide How It Works' : 'How It Works?';
-  });
-
-  return el('section', { class: 'section section--dark find-bike theme-dark', id: 'find-your-bike' }, [
-    el('span', { class: 'watermark watermark--dark', 'aria-hidden': 'true' }, 'RD'),
-    el('div', { class: 'container relative z-1' }, [
-      el('div', { class: 'find-bike__grid' }, [
-        el('div', { class: 'find-bike__panel', 'data-reveal': 'true' }, [
-          sectionHead({
-            label: 'Find Your Bike',
-            light: true,
-            title: ['Choose Your Bike. ', el('br'), accent('Find Compatible Products.')],
-            text: 'Select your brand, model and year to see every RD Essentials product that fits your motorcycle.',
-          }),
-          picker.element,
-          el('div', { class: 'find-bike__foot' }, [howBtn, el('p', { class: 'find-bike__note' }, 'Every match comes from published fitment data.')]),
-          howPanel,
-        ]),
-      ]),
-    ]),
-  ]);
-}
-
 /* ---------------- Shop by category (interactive editorial showcase) ---------------- */
 function categorySection() {
   const cats = listCategories();
@@ -106,7 +59,7 @@ function categorySection() {
       href: CATEGORY_ROUTES[tile.slug] || tile.href || CATEGORY_FALLBACK_ROUTE,
       product,
       count: countFor(tile.slug),
-      src: product.images[Math.max(0, index)] || product.images[0],
+      src: ({ 'the-switch': CLIENT_IMAGES.harnessSwitch, 'the-harness': CLIENT_IMAGES.harnessSwitch, merchandise: CLIENT_IMAGES.merchandise }[tile.slug]) || product.images[Math.max(0, index)] || product.images[0],
     };
   }).filter(Boolean);
   if (!items.length) return null;
@@ -267,41 +220,6 @@ function categorySection() {
   return section;
 }
 
-/* ---------------- Configure Your Ride ---------------- */
-function configPromo() {
-  const selection = getBikeSelection();
-  const hasBike = Boolean(selection && selection.model);
-  const steps = [
-    ['01', 'bike', 'Select Bike', 'Pick your motorcycle brand, model and year.'],
-    ['02', 'shield', 'Pick Upgrades', 'We show only products listed for your motorcycle.'],
-    ['03', 'sliders', 'Build Ride', 'Build your setup and add it to the cart.'],
-  ];
-  return el('section', { class: 'section config-showcase' }, [
-    el('span', { class: 'config-showcase__watermark', 'aria-hidden': 'true' }, 'RD'),
-    el('div', { class: 'container config-showcase__grid' }, [
-      el('div', { class: 'config-showcase__copy' }, [
-        el('p', { class: 'eyebrow', 'data-reveal': 'true' }, [el('span', { class: 'eyebrow__slash', 'aria-hidden': 'true' }), 'Customize Your Ride']),
-        el('h2', { class: 'section-title', 'data-reveal': 'true' }, ['Configure ', accent('Your Ride.')]),
-        el('p', { class: 'section-text', 'data-reveal': 'true' }, 'Add performance, protection and style, your way. Pick your bike and build a setup from compatible RD Essentials products.'),
-        el('p', { class: 'config-showcase__hint', 'data-reveal': 'true' }, hasBike ? 'Your selected motorcycle will be used to check compatibility.' : 'No motorcycle selected yet — choose your bike to check compatibility before configuring.'),
-        el('ol', { class: 'config-steps' }, steps.map(([n, ic, title, text]) => el('li', { class: 'config-step' }, [
-          el('span', { class: 'config-step__num' }, n),
-          el('span', { class: 'config-step__icon' }, icon(ic, { size: 20 })),
-          el('span', {}, [el('strong', {}, title), el('span', {}, text)]),
-        ]))),
-        el('div', { class: 'config-showcase__actions', 'data-reveal': 'true' }, [
-          button('Start Configuring', { href: '/configure', variant: 'primary', size: 'lg', iconName: 'arrowRight', attrs: { class: 'btn btn--primary btn--lg' } }),
-          button('Find My Bike', { href: '/find-my-bike', variant: 'outline', size: 'lg', iconName: 'bike', iconRight: false }),
-        ]),
-      ]),
-      el('figure', { class: 'config-showcase__media' }, [
-        el('div', { class: 'config-showcase__accent', 'aria-hidden': 'true' }),
-        el('img', { src: '/assets/images/bikes/triumph.webp', alt: 'Triumph Scrambler 400 X — representative motorcycle for configuration', width: '1422', height: '1066', loading: 'lazy', decoding: 'async' }),
-      ]),
-    ]),
-  ]);
-}
-
 /* ---------------- Shop with Confidence ---------------- */
 function supportStrip() {
   const items = [
@@ -346,11 +264,11 @@ function blogTeaser() {
 
 export function renderHome() {
   const categories = categorySection();
+  const finder = createBikeFinder();
   const root = el('div', { class: 'home' }, [
     heroSection(),
-    findBikeSection(),
+    finder.element,
     categories,
-    configPromo(),
     blogTeaser(),
     supportStrip(),
   ]);

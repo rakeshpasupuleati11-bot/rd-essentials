@@ -154,7 +154,7 @@ export const INSTALLATION = {
 
 export const WARRANTY_REGISTRATION = {
   title: 'Warranty Registration',
-  intro: 'Get 2 years additional warranty, register your FlashX here.',
+  intro: 'Get 2 additional years of warranty — register your FlashX here.',
   purchaseSources: ['Please select', 'Amazon', 'Retailer', 'RDessentials.com', 'Other'],
   warrantyByFamily: {
     flashx: '3-year warranty (as listed on FlashX product information). Register your FlashX here for 2 years additional warranty.',

@@ -664,7 +664,7 @@ export function renderProduct({ params = {} } = {}) {
     }
     const actions = el('div', { class: 'product-tabs__actions' }, [
       button('Check Compatibility For Your Bike', { href: '/find-my-bike', variant: 'primary', iconName: 'bike', iconRight: false }),
-      button('Configure Your Ride', { href: '/configure', variant: 'outline', iconName: 'arrowRight' }),
+      button('Find Products for Your Bike', { href: '/find-my-bike', variant: 'outline', iconName: 'arrowRight' }),
     ]);
     rows.push(actions);
     rows.push(el('p', { class: 'muted small' }, 'Fitment is based on the RD Essentials catalogue fitment list. Confirm your exact model and year using Find My Bike before ordering.'));

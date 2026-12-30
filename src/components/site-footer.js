@@ -82,7 +82,7 @@ export function createSiteFooter() {
     socials,
     el('div', { class: 'footer-warranty' }, [
       el('strong', {}, 'Registered your FlashX?'),
-      el('p', {}, 'Get 2 years additional warranty by registering your FlashX purchase.'),
+      el('p', {}, 'Get 2 additional years of warranty by registering your FlashX purchase.'),
       el('a', { href: '/warranty' }, ['Register warranty', icon('arrowRight', { size: 14 })]),
     ]),
   ]);

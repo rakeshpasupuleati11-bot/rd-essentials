@@ -16,7 +16,6 @@ const LOADERS = {
   category: () => import('./pages/shop.js').then((m) => m.renderShop),
   product: () => import('./pages/product.js').then((m) => m.renderProduct),
   compatibility: () => import('./pages/find-my-bike.js').then((m) => m.renderFindMyBike),
-  configurator: () => import('./pages/configure.js').then((m) => m.renderConfigure),
   merchandise: () => import('./pages/merchandise.js').then((m) => m.renderMerchandise),
   search: () => import('./pages/search.js').then((m) => m.renderSearch),
   wishlist: () => import('./pages/wishlist.js').then((m) => m.renderWishlist),
@@ -110,17 +109,6 @@ function buildPagePlaceholder(pathname = '/') {
         ]),
       ]),
       el('div', { class: 'ph-body' }, [el('div', { class: 'ph-panel' }, [phLine('ph-line--lg'), phLine('ph-line--md')])]),
-    ]);
-  }
-  if (path === '/configure') {
-    return el('div', { class: 'page-placeholder page-placeholder--configure', 'aria-hidden': 'true' }, [
-      phHero(true),
-      el('div', { class: 'ph-body' }, [
-        el('div', { class: 'ph-split' }, [
-          el('div', { class: 'ph-panel' }, [phLine('ph-line--lg'), phLine('ph-line--md'), el('span', { class: 'ph-field' }), el('span', { class: 'ph-field' })]),
-          el('div', { class: 'ph-panel' }, [phLine('ph-line--lg'), phLine('ph-line--md'), phLine('ph-line--md'), el('span', { class: 'ph-field' })]),
-        ]),
-      ]),
     ]);
   }
   if (path.startsWith('/product/')) {
@@ -248,7 +236,7 @@ const router = createRouter(ROUTES, {
     const seq = ++routeSeq;
 
     const template = state.route ? state.route.template : null;
-    const needsFullCatalogue = ['home', 'shop', 'category', 'product', 'search', 'compatibility', 'configurator', 'wishlist', 'cart', 'checkout', 'confirmation', 'account'].includes(template);
+    const needsFullCatalogue = ['home', 'shop', 'category', 'product', 'search', 'compatibility', 'wishlist', 'cart', 'checkout', 'confirmation', 'account'].includes(template);
     const rendererPromise = getRenderer(template);
     const cataloguePromise = needsFullCatalogue
       ? loadFullCatalogue().catch((error) => { console.error('[RD] Failed to load catalogue data', error); })
