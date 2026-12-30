@@ -29,6 +29,7 @@ export const CLIENT_IMAGES = {
 
 export function clientCardImage(product) {
   if (!product) return '';
+  if (product.slug === 'the-harness') return '/assets/images/client/harness-studio.jpg';
   const hay = `${product.title || ''} ${product.slug || ''}`.toLowerCase();
   if (hay.includes('powertronic') && product.category === 'fuelx-powertronic') {
     const variants = (product.variants || []).map((v) => String(v.title || '').toLowerCase());

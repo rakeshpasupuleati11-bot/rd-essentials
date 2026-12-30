@@ -44,7 +44,10 @@
   padding:14px clamp(16px,2vw,36px) 14px 14px;
   transition:box-shadow .25s,border-color .25s
 }
-.race-card img {width:34%;height:clamp(116px,10vw,174px);object-fit:contain;mix-blend-mode:multiply;transition:transform .36s}
+.race-photo {width:34%;height:clamp(116px,10vw,174px);overflow:hidden;isolation:isolate;border-radius:9px;background:radial-gradient(ellipse,#fff 42%,#f1f2f4)}
+.race-card img {width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .36s}
+.race-photo--idle-control-valve img {scale:1.45}
+.race-photo--merchandise img {padding:5px}
 .race-card div {flex:1;min-width:0}
 .race-card h3 {font:400 clamp(24px,2vw,36px)/1.05 var(--font-display);color:black;text-transform:uppercase}
 .race-card p {font-size:14px;line-height:1.4;margin:6px 0 0;color:#51545a}
@@ -60,7 +63,7 @@
  .race-grid {grid-template-columns:1fr;gap:12px}
  .race-head {flex-wrap:wrap;margin-bottom:18px}
  .race-card {gap:10px;padding:10px 14px 10px 8px}
- .race-card img {width:30%;height:96px}
+ .race-photo {width:30%;height:96px}
  .race-card p {font-size:12px}
  .race-card h3 {font-size:22px}
  .race:before {left:-42%}
@@ -81,9 +84,12 @@ body .finder-combo__control .finder-combo__input:focus {outline:none!important;b
 @media(prefers-reduced-motion:no-preference){
  @keyframes rdCardIn {from{transform:translateY(10px);opacity:.82}to{transform:none;opacity:1}}
  .finder .finder-card {animation:rdCardIn .34s ease-out backwards;animation-delay:calc(var(--i,0)*35ms)}
- @supports(animation-timeline:view()){
-  .race-card {animation:rdCardIn linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+ .race-card {transition:box-shadow .3s,border-color .3s,translate .3s}
+ @media(hover:hover){
+  .race-card:hover {translate:0 -3px}
+  .race-card:hover img {transform:scale(1.04)}
  }
+ .race-card:active {translate:0 1px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -93,3 +99,23 @@ body .finder-combo__control .finder-combo__input:focus {outline:none!important;b
   .race:before {left:calc(-305px + 21vw)}
   .race-head .section-head {background:white;box-shadow:0 0 12px 8px white}
 }
+
+/* White studio: soft edges with enough room for the complete product. */
+body :is(.product-card__media,.finder-card__media,.product-hero__main,.quick-view__media,.cart-row__media,.product-thumb,.search-results__thumb) {
+  background:radial-gradient(ellipse at 50% 43%,#fff 35%,#fafafa 70%,#eeeff1) !important;
+  isolation:isolate;
+}
+body :is(.product-card__media,.finder-card__media,.product-hero__main,.quick-view__media,.cart-row__media,.product-thumb,.search-results__thumb) img {
+  object-fit:contain !important;
+  object-position:center;
+  mix-blend-mode:multiply;
+}
+body .product-card .product-card__media img.product-img,
+body .finder .finder-card__media img,
+body .product-view .product-hero__main .product-hero__main-img,
+body .quick-view__media img {
+  width:100%;height:100%;max-width:100%;max-height:100%;
+  padding:var(--photo-padding,4%) !important;
+}
+img:is([src*="the-switch/01.webp"],[src*="harness-studio"]) {--photo-padding:1.5%}
+body .race-card {background:#fff}

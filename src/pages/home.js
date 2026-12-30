@@ -6,7 +6,6 @@ import { BLOG_POSTS } from '../data/blog.js';
 import { createBikeFinder } from '../components/bike-finder.js';
 import { getProductBySlug } from '../data/index.js';
 import { HOME_CATEGORY_TILES } from '../data/content.js';
-import { CLIENT_IMAGES } from '../data/clientImages.js';
 
 // Explicit, verified category destinations from the existing router/route manifest.
 const CATEGORY_ROUTES = {
@@ -39,10 +38,12 @@ function heroSection() {
 function categorySection() {
   const cards = HOME_CATEGORY_TILES.map((tile) => {
     const product = getProductBySlug(tile.imageSlug);
-    const src = tile.slug === 'merchandise' ? CLIENT_IMAGES.merchandise
+    const src = tile.slug === 'merchandise' ? '/assets/images/products/rd-merch/cutouts/tee-grey.webp'
+      : tile.slug === 'the-switch' ? product.images[0]
       : product.images[tile.imageIndex || 0] || product.images[0];
     return el('a', { class: 'race-card', href: CATEGORY_ROUTES[tile.slug] || tile.href || CATEGORY_FALLBACK_ROUTE }, [
-      el('img', { src, alt: '', width: '220', height: '160', loading: 'lazy', decoding: 'async' }),
+      el('span', { class: 'race-photo race-photo--' + tile.slug },
+        el('img', { src, alt: '', width: '220', height: '160', loading: 'lazy', decoding: 'async' })),
       el('div', {}, [
         el('h3', {}, tile.slug === 'idle-control-valve' ? 'Manual Idle Control Valve' : tile.label),
         el('p', {}, tile.tagline),

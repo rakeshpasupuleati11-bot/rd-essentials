@@ -264,8 +264,9 @@ function initCinematic(root, addCleanup) {
 
   // Safety: content must never stay hidden if intersection callbacks are delayed/unavailable.
   const safety = window.setTimeout(() => {
-    animEls.forEach(reveal);
-    wordEls.forEach(reveal);
+    [...animEls, ...wordEls].forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) reveal(el);
+    });
   }, 2200);
 
   // Dynamic product lists (filters, sort, load more, configurator/cart rerenders).
@@ -329,7 +330,9 @@ function initReveals(root, addCleanup) {
   }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
   nodes.forEach((el) => io.observe(el));
   const safety = window.setTimeout(() => {
-    nodes.forEach((el) => el.classList.add('is-inview'));
+    nodes.forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-inview');
+    });
   }, 1800);
   addCleanup(() => {
     io.disconnect();
@@ -395,11 +398,51 @@ function initJournalReveal(root, gsap) {
   cleanups.push(() => observers.forEach((io) => io.disconnect()));
 }
 
+function initStudioMotion(root) {
+  if (!window.IntersectionObserver || !Element.prototype.animate) return;
+  const running = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const el = entry.target;
+      if (!entry.isIntersecting || entry.intersectionRatio < .12) continue;
+      observer.unobserve(el);
+      if (prefersReducedMotion()) continue;
+      const card = el.matches('.race-card');
+      const index = Array.from(el.parentElement.children).indexOf(el);
+      const delay = card ? (index % 2) * 100 : 0;
+      const play = (target, start, duration, offset = 0) => {
+        if (!target) return;
+        const anim = target.animate([start, { translate: '0px 0px', scale: '1', opacity: 1 }], {
+          duration, delay: delay + offset, fill: 'backwards', easing: 'cubic-bezier(.19,1,.22,1)'
+        });
+        running.add(anim);
+        anim.onfinish = anim.oncancel = () => running.delete(anim);
+      };
+      if (card) {
+        play(el, {translate:'0px 28px', opacity:.58}, 720);
+        play(el.querySelector('.race-photo'), {translate:'-12px 0px', scale:'.83', opacity:.7}, 860, 75);
+        play(el.querySelector('svg'), {translate:'-18px 0px', opacity:.4}, 600, 160);
+      } else if (el.matches('.finder__panel')) {
+        el.querySelectorAll('.finder-field').forEach((field,i) =>
+          play(field, { translate:'0px 14px', opacity:.6 }, 550, i * 90));
+      } else {
+        play(el, {translate:'0px 20px', opacity:.55}, 720);
+      }
+    }
+  }, { threshold: .12 });
+  root.querySelectorAll('.race-card,.race-head,.finder__panel,.finder__head,.product-hero__main-img,.product-hero__title,.hero__title,.shop-hero h1').forEach(el => observer.observe(el));
+  cleanups.push(() => {
+    observer.disconnect();
+    running.forEach(anim => anim.cancel());
+  });
+}
+
 export async function initMotion(root) {
   disposeMotion();
   if (!root) return;
   initRails(root, (fn) => cleanups.push(fn));
   if (prefersReducedMotion()) return;
+  initStudioMotion(root);
   const seq = motionSeq;
   initCinematic(root, (fn) => cleanups.push(fn));
   initReveals(root, (fn) => cleanups.push(fn));
