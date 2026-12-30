@@ -3,6 +3,7 @@ import { el } from '../utils/dom.js';
 import { icon } from '../components/icons.js';
 import { button, sectionHead, emptyState, breadcrumbs, toast } from '../components/ui.js';
 import {
+  getProductBySlug,
   listProducts,
   listCategories,
   getCategoryBySlug,
@@ -16,6 +17,7 @@ import {
 import { getBikeSelection, subscribe } from '../state/store.js';
 import { pageHero, productGrid, go } from './shared.js';
 import { withBase } from '../utils/base.js';
+import { HOME_CATEGORY_TILES } from '../data/content.js';
 import { CLIENT_IMAGES } from '../data/clientImages.js';
 
 const PAGE_SIZE = 12;
@@ -88,6 +90,15 @@ export function renderShop({ params = {}, query = {} } = {}) {
     compact: true,
   });
   hero.classList.add('shop-hero', category ? `shop-hero--${category.slug}` : 'shop-hero--all');
+  const images = category ? [category.slug] : ['flashx', 'the-switch', 'dp-brake-pads'];
+  const display = el('div', { class: 'shop-display', 'aria-hidden': 'true' });
+  for (const key of images) {
+    const tile = HOME_CATEGORY_TILES.find(t => t.slug === key);
+    const sources = key === 'fuelx-powertronic' ? [CLIENT_IMAGES.fuelx, CLIENT_IMAGES.powertronic]
+      : tile ? [getProductBySlug(tile.imageSlug).images[key === 'the-switch' ? 0 : tile.imageIndex || 0]] : [];
+    for (const src of sources) display.append(el('img', { src, alt: '', decoding: 'async' }));
+  }
+  hero.querySelector('.container').append(display);
   if (slug && !category) {
     hero.querySelector('.container').append(el('p', { class: 'page-hero__notice' }, `“${slug}” is not a product category — showing all products instead.`));
   }

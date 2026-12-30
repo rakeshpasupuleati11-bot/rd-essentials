@@ -407,6 +407,7 @@ function initStudioMotion(root) {
       if (!entry.isIntersecting || entry.intersectionRatio < .12) continue;
       observer.unobserve(el);
       if (prefersReducedMotion()) continue;
+      if (el.matches('.finder__head')) el.classList.add('dial-ready');
       const card = el.matches('.race-card');
       const index = Array.from(el.parentElement.children).indexOf(el);
       const delay = card ? (index % 2) * 100 : 0;

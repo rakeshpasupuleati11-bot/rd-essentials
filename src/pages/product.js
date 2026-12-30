@@ -1,7 +1,7 @@
 import { withBase } from '../utils/base.js';
 // Product detail page (/product/:slug): gallery, variants, cart/wishlist, tabs, related products.
 import { el } from '../utils/dom.js';
-import { clientVariantImage } from '../data/clientImages.js';
+import { CLIENT_IMAGES, clientCardImage, clientVariantImage } from '../data/clientImages.js';
 import { icon } from '../components/icons.js';
 import {
   button,
@@ -123,6 +123,13 @@ const CATEGORY_BANNERS = {
 };
 
 function productBanner(product) {
+  if (product.category === 'fuelx-powertronic') {
+    const power = clientCardImage(product) === CLIENT_IMAGES.powertronic;
+    return el('div', { class: 'container tuning-banner' }, el('img', {
+      src: power ? CLIENT_IMAGES.powertronicWide : CLIENT_IMAGES.fuelxWide,
+      alt: power ? 'PowerTRONIC' : 'FuelX', decoding: 'async',
+    }));
+  }
   const cfg = CATEGORY_BANNERS[product.category];
   if (!cfg) return null;
   const bg1600 = `${BANNER_ASSET_BASE}${cfg.image}-1600.webp`;

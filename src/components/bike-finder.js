@@ -425,12 +425,12 @@ export function createBikeFinder(heading = 'h2') {
   const note = el('p', { class: 'finder__note' }, [icon('shield', { size: 15 }), el('span', {}, 'Only catalogue-listed years are shown. If your year is unverified, confirm fitment before ordering.')]);
 
   const section = el('section', { class: 'section section--cream finder', id: 'find-your-bike', 'aria-labelledby': 'finder-heading' }, el('div', { class: 'container' }, [
-    el('div', { class: 'finder__head' }, sectionHead({
+    el('div', { class: 'finder__head' }, [sectionHead({
       label: 'Find Your Bike',
       title: ['Find Products for ', accent('Your Bike.')],
       text: 'Choose your manufacturer, model and year to see matching products.',
       id: 'finder-heading', heading,
-    })),
+    }), el('div', { class: 'finder-dial', 'aria-hidden': 'true' }, el('i'))]),
     panel,
     note,
     results,
